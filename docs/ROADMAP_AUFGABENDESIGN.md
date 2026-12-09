@@ -1,10 +1,10 @@
 # Roadmap Aufgaben- und Interaktionsdesign
 
 > **Projekt:** Nico's Snake App  
-> **Arbeitsbranch:** \`deutsch\`  
+> **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
 > **Status:** Anforderungen und Entscheidungen erfasst; Umsetzung der Designpakete offen  
-> **Schutzregel:** \`main\` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
+> **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
 
@@ -51,8 +51,8 @@ Ein nicht zutreffender Punkt wird mit Begründung dokumentiert, nicht kommentarl
 
 ### 1.4 Änderungs- und Wahrheitsregel
 
-1. Produktregeln stehen in \`docs/REWARD_SYSTEM.md\`.
-2. Fachliche Inhalte und der vereinbarte Deutsch-Umfang stehen in \`docs/DEUTSCH_KONZEPT.md\`.
+1. Produktregeln stehen in `docs/REWARD_SYSTEM.md`.
+2. Fachliche Inhalte und der vereinbarte Deutsch-Umfang stehen in `docs/DEUTSCH_KONZEPT.md`.
 3. Diese Roadmap ist die Quelle für Aufgaben, Reihenfolge, Zuständigkeiten und Umsetzungsstatus.
 4. Gemeinsame visuelle Regeln stehen im zentralen Designsystem und werden dort nach Abschluss der Designarbeit konsolidiert.
 5. Der Code beschreibt den tatsächlichen Implementierungsstand, darf aber nicht stillschweigend eine Produktentscheidung ersetzen.
@@ -91,7 +91,7 @@ Die folgenden IDs dienen der Rückverfolgbarkeit. Sie werden in den Arbeitspaket
 | DEC-009 | Wiederverwendbare Interaktionsmuster werden fachübergreifend eingesetzt. Ein Lernfeld darf trotzdem einen eigenen konsistenten Mini-Stil haben. | Freigegeben |
 | DEC-010 | Bilder werden als eigenständige Assets produziert, nicht als generierte Screenshots. | Freigegeben |
 | DEC-011 | Die Reihenfolge wird durch ChatGPT innerhalb des Umfangs festgelegt. Die gewählte Reihenfolge ist Arbeitsorganisation und ändert nicht den vereinbarten Umfang. | Freigegeben |
-| DEC-012 | Die Arbeit erfolgt auf Branch \`deutsch\`; \`main\` bleibt unangetastet. | Freigegeben |
+| DEC-012 | Die Arbeit erfolgt auf Branch `deutsch`; `main` bleibt unangetastet. | Freigegeben |
 
 ### 2.1 Aktueller MVP-Umfang
 
@@ -114,13 +114,13 @@ Die folgenden IDs dienen der Rückverfolgbarkeit. Sie werden in den Arbeitspaket
 - Änderung der bestehenden Futter-, Münz-, Wachstums- oder Reliktlogik.
 - Änderungen an Mathe A–C.
 - Allgemeiner Fachwechsel / neue Navigation, sofern nicht als gesonderter Auftrag freigegeben.
-- Merge nach \`main\`.
+- Merge nach `main`.
 
 ---
 
 ## 3. Freigegebene Sternkriterien – Lernfeld DEV Verben
 
-Die fachlichen Kriterien wurden von Nina am 09.12.2026 freigegeben und sind in \`docs/REWARD_SYSTEM.md\` sowie \`docs/DEUTSCH_KONZEPT.md\` festgehalten.
+Die fachlichen Kriterien wurden von Nina am 09.12.2026 freigegeben und sind in `docs/REWARD_SYSTEM.md` sowie `docs/DEUTSCH_KONZEPT.md` festgehalten.
 
 | Stern | Schwierigkeit | Aufgabentypen | Treffer im ersten Versuch | Abgeschlossene Runden |
 |---|---|---:|---:|---:|
@@ -138,7 +138,7 @@ Zusätzliche Regeln:
 - Die geforderte Aufgabentyp-Vielfalt und Rundenzahl müssen ebenfalls erfüllt sein.
 - Knifflige Aufgaben sind freiwilliger Bonus und keine Voraussetzung für einen Stern.
 - Diese Kriterien gelten nur für DEV. Andere Lernfelder benötigen eigene fachliche Freigaben.
-- Die technische Übereinstimmung mit \`src/logic/config.ts\`, \`src/logic/kompetenz.ts\` und den Tests muss noch verifiziert werden.
+- Die technische Übereinstimmung mit `src/logic/config.ts`, `src/logic/kompetenz.ts` und den Tests muss noch verifiziert werden.
 
 ---
 
@@ -154,7 +154,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
 
 - [x] DEC-001 bis DEC-012 aus dem Gespräch in dieser Roadmap festhalten.
-- [x] Sternkriterien in \`DEUTSCH_KONZEPT.md\` und \`REWARD_SYSTEM.md\` als freigegeben dokumentieren.
+- [x] Sternkriterien in `DEUTSCH_KONZEPT.md` und `REWARD_SYSTEM.md` als freigegeben dokumentieren.
 - [ ] Aktuelle DEV1–DEV3-Implementierung und tatsächliche UI-Zustände im Branch erneut prüfen.
 - [ ] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen.
 - [ ] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren.
@@ -187,7 +187,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Arbeitsschritte:**
 
-- [ ] Ist-UI und bestehende \`woerter\`-Eingabe untersuchen.
+- [ ] Ist-UI und bestehende `woerter`-Eingabe untersuchen.
 - [ ] Zielzustand als kleines Wireframe / Interaktionskonzept festlegen.
 - [ ] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definieren.
 - [ ] Verhalten bei Tipp auf falsches Wort und richtiges Verb definieren.
@@ -482,5 +482,5 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 | Datum | Änderung |
 |---|---|
 | 09.12.2026 | Erstfassung nach Abstimmung mit Nina. DEV1–DEV3, Mathe D1–D5, Sternkriterien, Prompt-Freigabe, Rollen, Branch-Schutz, Out-of-Scope und Abnahmeregeln festgehalten. |
-| 09.12.2026 | Sternkriterien DEV zusätzlich in \`docs/REWARD_SYSTEM.md\` und \`docs/DEUTSCH_KONZEPT.md\` als freigegeben dokumentiert. |
+| 09.12.2026 | Sternkriterien DEV zusätzlich in `docs/REWARD_SYSTEM.md` und `docs/DEUTSCH_KONZEPT.md` als freigegeben dokumentiert. |
 
