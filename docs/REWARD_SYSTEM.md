@@ -125,7 +125,7 @@ Nina hat diese fünf Stufen am 09.12.2026 ausdrücklich freigegeben. Sie gelten 
 - Der Denkimpuls bleibt gemäß der allgemeinen Regel in Abschnitt 4 zulässig und schließt einen Kompetenznachweis nicht aus.
 - Die geforderte Typenvielfalt und Rundenzahl müssen ebenfalls erfüllt sein; Sterne werden nacheinander vergeben.
 - Knifflige Aufgaben sind freiwilliger Bonus und für keinen Stern erforderlich.
-- Die technische Übereinstimmung dieser Kriterien mit `src/logic/config.ts` und `src/logic/kompetenz.ts` ist separat zu verifizieren. Bis dahin ist die fachliche Produktentscheidung freigegeben, die Implementierungsabnahme aber offen.
+- Die Zahlenwerte in `src/logic/config.ts` wurden am 09.12.2026 per Quelltextabgleich geprüft und stimmen mit dieser Tabelle überein. `CONFIG.kompetenz` ist derzeit global und wird von allen Lernfeldern verwendet. Diese Freigabe dokumentiert die fachlichen Kriterien für DEV; sie ist keine neue Freigabe abweichender Kriterien für andere oder künftige Lernfelder. Eine spätere Differenzierung je Lernfeld benötigt eine eigene Produktentscheidung und eine passende technische Konfiguration. Automatisierte Tests und Laufzeitverhalten sind im Rahmen der Roadmap weiterhin zu prüfen.
 
 ## 5. Münzen – Terrarium-Währung
 
