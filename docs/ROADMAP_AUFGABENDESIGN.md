@@ -284,8 +284,11 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Bild und Wortauswahl sind auf Smartphone im Hochformat gut lesbar.
 - Keine Schrift, Beschriftungen oder Antwortoptionen in das Bild rendern lassen.
 - Kein dekorativer Hintergrund darf die Handlung verdecken oder mehrere Interpretationen erzeugen.
-- Die Illustrationen erhalten einen zusammenhängenden Mini-Stil für DEV1; dieser darf sich vom allgemeinen App-Stil unterscheiden, muss aber hochwertig und konsistent sein.
+- Die Illustrationen folgen verbindlich der gemeinsamen Art Direction aus docs/DESIGN_SYSTEM.md: hochwertige stilisierte 3D-Fantasy-Spielgrafik, plastische Figuren, räumliche Tiefe, warme Lichtführung, konsistente Materialqualität und gezielte biolumineszente Akzente. Kein abweichender DEV1-Mini-Stil.
 - Schlangen- und Reptilienbezug darf genutzt werden, sofern er das Lernziel unterstützt.
+- Nico bleibt der zentrale, bereits implementierte Schlangenbegleiter und darf selbst Handlungen ausführen (z. B. „Die Schlange zischt“); menschliche Figuren dürfen andere Situationen darstellen (z. B. „Emma isst einen Apfel“).
+- Junge und Mädchen kommen gleichwertig und vielfältig vor; Hauttöne, Haarstrukturen und Erscheinungsbilder variieren. Tätigkeiten werden nicht stereotyp nach Geschlecht verteilt.
+- Nico muss seiner kanonischen Referenz und Schlangen-Anatomie entsprechen; Kinder sind Lernmotiv-Figuren, keine neuen Maskottchen oder Fachwelten.
 
 **Prompt-Freigabe – Pflicht vor jeder Bildgenerierung:**
 
@@ -294,7 +297,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Figurenentscheidung ergänzt: Der Junge aus der ersten Bildstudie bleibt als wiederkehrende Lernmotiv-Figur; ein Mädchen kommt gleichwertig hinzu. Die Figuren werden vielfältig und frei von stereotypen Zuordnungen gestaltet. Sie sind keine Maskottchen und verändern nicht Nicos Schlangenwelt.
 - [x] Nina hat am 09.12.2026 ausdrücklich bestätigt, dass die hier dokumentierten Motivideen und Promptvorgaben freigegeben sind. Diese Freigabe ist in `docs/CHATGPT_PROMPTS_LERNBILDER.md` festgehalten.
 - [ ] Bilder der freigegebenen Serie generieren und jedes Einzelbild auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
-- [x] Erste Produktionsrunde als vier separate WebP-Kandidaten erzeugt: `lesen`, `schlafen`, `essen`, `lachen` (je 512 × 512 px). Die Dateien liegen zunächst außerhalb des Repositories im Paket `DEV1_Motivkandidaten_01.zip`; sie sind noch nicht als Produktionsassets freigegeben oder in die App integriert.
+- [ ] Erste Bildstudie mit vier Kinder-Motiven (`lesen`, `schlafen`, `essen`, `lachen`) liegt als externer Kandidatensatz vor. Sie ist noch nicht gegen die verbindliche Nico-Art-Direction abgenommen und gilt nicht als Produktionsasset; vor Integration ist eine Neuproduktion bzw. stilistische Angleichung anhand der echten Referenzbilder erforderlich.
 - [ ] Generierte Motive auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
 - [ ] Freigegebene Einzelassets mit Dateinamen, Format, Abmessungen und Einsatzort dokumentieren.
 
@@ -536,7 +539,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | Bestandsaufnahme erledigt; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2 und Testausführung offen |
 | EPIC-01 DEV3 | Visuell abgenommen; technische Verifikation offen | Nina hat DEV3 visuell abgenommen; automatisierte Tests und technische Nachweise noch offen |
-| EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
+| EPIC-02 DEV1 | Motivkonzept freigegeben; Produktion läuft | 20 Verben und Figurenregeln freigegeben; Einzelassets und Integration offen |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
 | EPIC-04 Mathe D1–D5 | Offen | Nicht begonnen |
 | EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
@@ -552,3 +555,4 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 
 | 09.12.2026 | Nina hat DEV3 visuell abgenommen. Roadmap-Status angepasst: DEV3-Sichtprüfung geschlossen; DEV1/DEV2-Sichtprüfung und Ausführung der automatisierten Tests bleiben offen. |
+| 09.12.2026 | DEV1-Bildsprache präzisiert: keine separate Mini-Stilwelt. Nico bleibt zentraler Schlangenbegleiter und darf selbst Handlungen ausführen; Kinder (Jungen und Mädchen, vielfältig dargestellt) verdeutlichen weitere Situationen. Maßgeblich ist DESIGN_SYSTEM.md. Erste vier Bildkandidaten sind noch nicht als Produktionsassets abgenommen. |
