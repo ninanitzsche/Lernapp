@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import type { Response, Task } from '../logic/tasks.ts'
 import { VisualView, Zahlbild, Zahlenstrahl } from './Visuals.tsx'
 import { sprich } from './stimme.ts'
@@ -173,7 +173,7 @@ function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: R
     <div className="satzkarte">
       <p className="satztext">
         {woerter.map((wort, index) => (
-          <span className="satzwort" key={index}>
+          <Fragment key={index}>
             {index > 0 ? ' ' : null}
             <button
               className="wort-im-satz"
@@ -183,7 +183,7 @@ function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: R
             >
               {wort}
             </button>
-          </span>
+          </Fragment>
         ))}
         <span aria-hidden="true">.</span>
       </p>
