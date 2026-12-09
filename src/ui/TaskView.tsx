@@ -174,6 +174,7 @@ function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: R
       <p className="satztext">
         {woerter.map((wort, index) => (
           <span className="satzwort" key={index}>
+            {index > 0 ? ' ' : null}
             <button
               className="wort-im-satz"
               type="button"
@@ -183,7 +184,6 @@ function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: R
               {wort}
             </button>
           </span>
-          {index < woerter.length - 1 ? ' ' : null}
         ))}
         <span aria-hidden="true">.</span>
       </p>
