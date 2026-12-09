@@ -1,7 +1,7 @@
 # ChatGPT-Prompts für Lernbilder (Deutsch und Mathe)
 
-> **Status:** Die Motivideen und Promptvorgaben für DEV1 (Abschnitt 2: 20 Verben) sind von Nina am 09.12.2026 ausdrücklich freigegeben. Die übrigen Abschnitte dieses Dokuments gehören nicht automatisch zu EPIC-02 und behalten ihren jeweils dokumentierten Entscheidungs-/Prüfstatus.
-> **Arbeitsauftrag:** Die freigegebene DEV1-Serie wird jetzt produziert und anschließend als Einzelassets geprüft und integriert. Die Freigabe betrifft Motive und Promptkonzept, nicht automatisch die Qualität noch nicht erzeugter Bilder.
+> **Status:** Die Motivideen für DEV1 und die hier ergänzten Figuren-/Nico-Regeln sind von Nina freigegeben. Produktionsmaßstab ist verbindlich docs/DESIGN_SYSTEM.md; dieses Dokument konkretisiert dessen Anwendung auf Lernbilder. Die übrigen Abschnitte gehören nicht automatisch zu EPIC-02 und behalten ihren jeweils dokumentierten Entscheidungs-/Prüfstatus.
+> **Arbeitsauftrag:** Die freigegebenen DEV1-Motive werden in der bestehenden Luminous-Fantasy-Bildsprache produziert. Die Motivfreigabe ersetzt nicht die Qualitätsprüfung der erzeugten Einzelassets.
 > **Grundlage:** [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md), [AI_COLLABORATION_SPEC.md](./AI_COLLABORATION_SPEC.md), [VISUELLES_WELTENKONZEPT.md](./VISUELLES_WELTENKONZEPT.md), [DEUTSCH_KONZEPT.md](./DEUTSCH_KONZEPT.md)
 
 ## 0. So wird es benutzt
@@ -11,7 +11,7 @@
 3. Für DEV1 sind die 20 Motive freigegeben. Die verbindliche Stilreferenz ist `DESIGN_SYSTEM.md`; der Junge aus der ersten Bildstudie bleibt als ergänzende Figurenreferenz, ein Mädchen kommt hinzu. Jedes erzeugte Einzelbild wird auf Handlungseindeutigkeit, Stiltreue, Anatomie und technische Qualität geprüft, bevor es als Produktionsasset integriert wird.
 4. Dateinamen und Format: PNG oder WebP mit transparentem Hintergrund, 1024 x 1024 Pixel, Motiv mittig mit etwa 8 Prozent Rand.
 
-**Einordnung:** Das Weltenkonzept begrenzt Phase 2 auf Nico und die Schlangenwelt. Die Motive hier sind neutrale Lernbilder (Kinder, Tiere, Gegenstände), keine neue Fachwelt und kein neuer Begleiter. Nina hat entschieden, dass Deutsch dieselbe Schlange nutzt. Ob ChatGPT sie im Katalog führt, entscheidet der Creative Director.
+**Einordnung:** Für Deutsch bleibt Nico die bereits implementierte Schlange und der zentrale Begleiter der App. In Aufgaben dürfen sowohl Nico als auch menschliche Figuren Situationen und Handlungen darstellen. Kinder sind Lernmotiv-Figuren, keine neuen Maskottchen oder Fachwelten. Andere Tiere können dort vorkommen, wo sie das Verb eindeutig darstellen (z. B. Frosch hüpft, Biene summt).
 
 ## 1. Stilblock (immer zuerst einfügen)
 
@@ -60,7 +60,21 @@ Harte Regeln:
 
 Zweck: Zu einem Bild das passende Verb wählen. Der Text (Verb, Antwortkarten) kommt in der App als echte Komponente, das Bild enthält keinen Text.
 
-Wichtig für die Eindeutigkeit: Jedes Bild muss genau ein Verb zeigen. Ähnliche Paare müssen klar unterscheidbar sein (weinen und lachen, hüpfen und tanzen, schlafen und dösen, frieren und niesen). Kinder und Tiere in eigener Komposition zeigen, nicht die Zeichnungen aus dem Schulmaterial nachbauen.
+Wichtig für die Eindeutigkeit: Jedes Bild muss genau ein Verb zeigen. Ähnliche Paare müssen klar unterscheidbar sein (weinen und lachen, hüpfen und tanzen, schlafen und dösen, frieren und niesen). Kinder, Nico und andere Tiere werden in der verbindlichen Luminous-Fantasy-Bildsprache gestaltet – keine flachen Cliparts und kein abweichender Illustrationsstil. Kinder dürfen die Handlung ausführen; Nico darf selbst als handelnde Schlange auftreten. Keine Zeichnungen aus Schulmaterial nachbauen.
+
+**Figurenregeln für die Serie:**
+- Der Junge aus der ersten Bildstudie darf als wiederkehrende menschliche Figur ergänzt werden; ein Mädchen kommt gleichwertig hinzu.
+- Die Kinder werden vielfältig dargestellt (z. B. unterschiedliche Hauttöne, Haarstrukturen und Frisuren). Vielfalt wird selbstverständlich und nicht als Sondermotiv umgesetzt.
+- Figuren und Tätigkeiten werden nicht stereotyp zugeordnet: Mädchen und Jungen dürfen lesen, essen, schreiben, lachen, tragen, tanzen usw.
+- Nicht jedes Motiv braucht ein Kind. Nico kann selbst das Subjekt sein, z. B. „Die Schlange zischt“ (Nico als eindeutig erkennbare Schlange nach den Referenzen in PHASE2_NICO_REFERENZ.md).
+- Nico behält seine Schlangen-Anatomie und Identität: langer zusammenhängender Körper, keine Beine, Flossen oder Flügel. Seine erwachsene/legendäre Form orientiert sich am Logo; die Aufgabenbilder erfinden keine neue Nico-Version.
+
+**Verbindliche Bildsprache (nicht optional):**
+- Maßgeblich ist docs/DESIGN_SYSTEM.md, nicht ein separater DEV1-Mini-Stil.
+- Hochwertige stilisierte 3D-Fantasy-Spielgrafik, plastische Figuren, räumliche Tiefe, konsistente Materialqualität und warme Lichtführung.
+- Biolumineszente giftgrüne Akzente gezielt und sparsam einsetzen; Markenpalette und goldene Akzente beachten.
+- Lernbilder bleiben ruhig, hell und eindeutig. Dekoration darf die Handlung nicht überlagern.
+- Einzelmotive ohne Text, Buchstaben, Zahlen oder UI; bevorzugt freigestellt mit sauberem transparentem Hintergrund, sofern das Motiv dadurch verständlich bleibt.
 
 **Freigegebene erste Serie (20 Verben; Nina, 09.12.2026):**
 
@@ -74,13 +88,13 @@ Prompt pro Motiv (Platzhalter ersetzen):
 ```text
 [Stilblock hier einfügen]
 
-Motiv: Ein Kind (Alter etwa 7 Jahre, [Haarfarbe/Hautton variieren]) macht klar erkennbar: [VERB, z. B. "lesen"].
-Pose und Gegenstände zeigen die Tätigkeit eindeutig, auch ohne Text. Ganzkörper oder Halbfigur, freundlicher Ausdruck.
-Dateiname-Vorschlag: deutsch_verb_[verb].png
-Zeige nur diese eine Tätigkeit. Keine zweite Handlung im Hintergrund.
+Motiv: [FIGUR: z. B. ein Mädchen, ein Junge oder Nico] macht klar erkennbar: [VERB].
+Die Figur ist im verbindlichen Luminous-Fantasy-3D-Stil gestaltet. Pose und nötige Gegenstände zeigen die Tätigkeit eindeutig, auch ohne Text. Ganzkörper oder passende Halbfigur; freundlicher, natürlicher Ausdruck.
+Dateiname-Vorschlag: deutsch_verb_[verb].webp
+Zeige nur diese eine Tätigkeit. Keine zweite Handlung im Hintergrund. Bei Nico die kanonische Schlangenreferenz verwenden und seine Anatomie unverändert korrekt halten.
 ```
 
-Für Tiere dieselbe Vorlage, aber "Ein [Tier] macht klar erkennbar: [VERB]".
+Für andere Tiere dieselbe Vorlage, z. B. „Ein Frosch hüpft“. Für Nico ausdrücklich „Nico, die Schlange, zischt“ oder eine andere passende Handlung verwenden; die vorhandenen Nico-Referenzen als Bildreferenz nutzen.
 
 Checkliste für Nina:
 
