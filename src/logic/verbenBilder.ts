@@ -31,8 +31,12 @@ export const DEV1_FREIGEGEBENE_VERBEN: readonly string[] = [
   'schwitzen', 'schreiben', 'hüpfen', 'summen', 'quaken', 'fliegen', 'tauchen', 'piepsen', 'muhen', 'blöken',
 ]
 
-/** Gelieferte Dateien, die vorerst nicht zum freigegebenen 20er-Pool gehören. Sie bleiben als Assets erhalten. */
+/** Freigegebenes Lernziel, für das noch kein eindeutiges Bild vorliegt. */
+export const DEV1_NOCH_OHNE_BILD: readonly string[] = ['tanzen']
+
+/** Gelieferte Dateien, die vorerst nicht zum aktiven DEV1-Pool gehören. Sie bleiben als Assets erhalten. */
 export const DEV1_ZURUECKGESTELLTE_BILDER: readonly string[] = [
+  'a_06_tanzenHuepfen_junge.webp',
   'a_16_singenFliegen_vogel.webp',
   'b_01_schlafen_katze-korb.webp',
   'b_02_liegen_hund-ball.webp',
@@ -52,7 +56,6 @@ export const VERB_BILDER: readonly VerbBild[] = [
   { id: 'a_03', datei: 'a_03_essen_maedchen-apfel.webp', verb: 'essen', nomenAusschluss: [...KIND, 'Apfel'], alt: 'Ein Mädchen beißt in einen roten Apfel.' },
   { id: 'a_04', datei: 'a_04_weinen_junge.webp', verb: 'weinen', nomenAusschluss: KIND, alt: 'Ein Junge mit Tränen auf den Wangen und verzogenem Gesicht.' },
   { id: 'a_05', datei: 'a_05_lachen_maedchen.webp', verb: 'lachen', nomenAusschluss: KIND, alt: 'Ein Mädchen mit geschlossenen Augen und weit geöffnetem Mund strahlt.' },
-  { id: 'a_06', datei: 'a_06_tanzenHuepfen_junge.webp', verb: 'tanzen', nomenAusschluss: KIND, alt: 'Ein Junge mit ausgestreckten Armen, ein Fuß ist vom Boden gelöst, im Wald.' },
   { id: 'a_07', datei: 'a_07_tragen_maedchen-kiste.webp', verb: 'tragen', nomenAusschluss: KIND, alt: 'Ein Mädchen hält eine große Holzkiste in den Armen.' },
   { id: 'a_08', datei: 'a_08_sitzen_junge-hocker.webp', verb: 'sitzen', nomenAusschluss: [...KIND, 'Stuhl'], alt: 'Ein Junge auf einem Holzhocker im Wald.' },
   { id: 'a_09', datei: 'a_09_niesenHusten_maedchen.webp', verb: 'niesen', nomenAusschluss: KIND, alt: 'Ein Mädchen hält sich den Arm vor Mund und Nase.' },
