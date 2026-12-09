@@ -205,7 +205,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Festgelegtes Zielbild / Wireframe DEV3:**
 
-\`\`\`text
+```text
 ┌──────────────────────────────────────────────┐
 │ Tippe das Verb im Satz an.                   │  Aufgabenprompt
 ├──────────────────────────────────────────────┤
@@ -215,7 +215,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 │       jedes Wort einzeln antippbar           │
 │                                              │
 └──────────────────────────────────────────────┘
-\`\`\`
+```
 
 **Verbindliche Interaktionsdetails für den Entwurf:**
 
@@ -226,7 +226,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die gesamte Wortfläche ist antippbar. Zielgröße mindestens 44 px in der Höhe; die Schrift bleibt deutlich größer als Fließtext.
 - Neutraler Zustand: Textfarbe auf heller Fläche, keine dauerhaften Button-Hintergründe oder Schatten pro Wort.
 - Fokuszustand: klarer, kontrastreicher Fokusrahmen für Tastaturbedienung.
-- Aktivierung: das angetippte Wort wird direkt über das bestehende \`onSubmit(index)\` ausgewertet. Kein zusätzlicher „Prüfen“-Schritt und keine Mehrfachauswahl.
+- Aktivierung: das angetippte Wort wird direkt über das bestehende `onSubmit(index)` ausgewertet. Kein zusätzlicher „Prüfen“-Schritt und keine Mehrfachauswahl.
 - Richtig/falsch und der zweite Versuch bleiben in der bestehenden Rückmelde- und Hinweislogik. Diese Logik wird in diesem Arbeitspaket nicht neu erfunden.
 - Bei schmalen Viewports darf der Satz auf mehrere Zeilen umbrechen; einzelne Wörter dürfen nicht auseinandergerissen werden.
 
