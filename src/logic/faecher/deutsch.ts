@@ -12,7 +12,7 @@ export const DEUTSCH_KATALOG = {
   ],
   typen: [
     { id: 'DEV1', lernfeld: 'DEV', name: 'Verb erkennen' },
-    { id: 'DEV2', lernfeld: 'DEV', name: 'Verb oder Nomen schreiben' },
+    { id: 'DEV2', lernfeld: 'DEV', name: 'Schreibweise im Satz' },
     { id: 'DEV3', lernfeld: 'DEV', name: 'Verb im Satz finden' },
   ],
 } as const satisfies FachKatalog

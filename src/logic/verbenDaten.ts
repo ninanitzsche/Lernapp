@@ -8,6 +8,8 @@ export const VERBEN: readonly string[] = [
   'tanzen', 'sitzen', 'schreiben', 'laufen', 'malen', 'singen', 'springen', 'trinken', 'spielen', 'rufen', 'baden',
   // Schlangen und Reptilien
   'zischen', 'schleichen', 'kriechen', 'züngeln', 'klettern', 'schwimmen', 'häuten',
+  // Verben, die nur über ein Bild in DEV1 vorkommen (verbenBilder.ts)
+  'niesen', 'schwitzen', 'piepen', 'muhen', 'blöken', 'liegen',
 ]
 
 /** Nomen in der Einzahl, groß geschrieben. */
@@ -20,6 +22,9 @@ export const NOMEN: readonly string[] = [
 
 /** Kleine Wörter, die weder Verb noch Nomen sind. Sie stehen klein und nehmen dem Kind den Hinweis "groß = Nomen". */
 export const KLEINWOERTER: readonly string[] = ['und', 'im', 'mit', 'in', 'am', 'auf', 'dann']
+
+/** Eigennamen in den Sätzen. Sie werden immer großgeschrieben und sind deshalb nie die Lücke in DEV2. */
+export const NAMEN: readonly string[] = ['Mia', 'Nico', 'Nina', 'Toni', 'Oma', 'Mama', 'Papa']
 
 /** Ein Satz mit genau einem Verb. `verb` ist der Index des Verbs in `woerter`. Satzzeichen werden von der Oberfläche angezeigt. */
 export interface VerbSatz { woerter: readonly string[]; verb: number }

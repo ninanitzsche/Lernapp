@@ -109,7 +109,37 @@ function Pfeil({ px, farbe }: { px: number; farbe: string }) {
   return <polygon points={`${px - 11},18 ${px + 11},18 ${px},52`} fill={farbe} />
 }
 
-export function VisualView({ visual }: { visual: Visual }) {
+/** Satz mit Lücke (DEV2). Mit `fuelle` steht das Lösungswort in der Lücke, zum Beispiel im Lösungsbild. */
+export function LueckenSatz({ davor, danach, fuelle }: { davor: string[]; danach: string[]; fuelle?: string }) {
+  return (
+    <div className="satzkarte">
+      <p className="satztext">
+        {davor.join(' ')}{davor.length > 0 ? ' ' : ''}
+        {fuelle === undefined
+          ? <span className="luecke" role="img" aria-label="Lücke">{'\u00a0'}</span>
+          : <span className="luecke gefuellt">{fuelle}</span>}
+        {danach.length > 0 ? ' ' : ''}{danach.join(' ')}
+        <span aria-hidden="true">.</span>
+      </p>
+    </div>
+  )
+}
+
+/** Illustration einer Handlung (DEV1) auf einer Pergamenttafel. Das Bild zeigt keine Schrift, die Antworten bleiben echte Knöpfe. */
+export function VerbBildKarte({ datei, alt, tafel }: { datei: string; alt: string; tafel: string }) {
+  const basis = import.meta.env.BASE_URL
+  return (
+    <div className="pergament" style={{ backgroundImage: `url(${basis}images/hintergruende/${tafel})` }}>
+      <div className="pergament-inhalt">
+        <img className="verbbild" src={`${basis}images/verben/${datei}`} alt={alt} width={302} height={254} draggable={false} />
+      </div>
+    </div>
+  )
+}
+
+export function VisualView({ visual, verdeckteKanten = false, zaehlhilfe }: { visual: Visual; verdeckteKanten?: boolean; zaehlhilfe?: 'ecken' | 'seiten' }) {
+  if (visual.kind === 'luecke') return <LueckenSatz davor={visual.davor} danach={visual.danach} />
+  if (visual.kind === 'bild') return <VerbBildKarte datei={visual.datei} alt={visual.alt} tafel={visual.tafel} />
   if (visual.kind === 'zahlbilder') {
     return (
       <div className="zahlbilder">
@@ -120,7 +150,7 @@ export function VisualView({ visual }: { visual: Visual }) {
     )
   }
   if (visual.kind === 'stellentafel') return <Stellentafel tens={visual.tens} ones={visual.ones} />
-  if (visual.kind === 'figuren') return <FigurenReihe items={visual.items} />
+  if (visual.kind === 'figuren') return <FigurenReihe items={visual.items} verdeckt={verdeckteKanten} zaehlhilfe={zaehlhilfe} />
   return <Zahlenstrahl {...visual} />
 }
 
@@ -135,7 +165,13 @@ export function LoesungsBild({ task }: { task: Task }) {
   } else if (i.kind === 'pair' && task.type === 'A2') {
     inhalt = <Stellentafel tens={i.answer[0]} ones={i.answer[1]} />
   } else if (i.kind === 'figuren') {
-    inhalt = <FigurenReihe items={[i.karten[i.answer]]} />
+    inhalt = <FigurenReihe items={[i.karten[i.answer]]} verdeckt={task.type === 'D3'} />
+  } else if (task.visual?.kind === 'luecke' && i.kind === 'choice') {
+    inhalt = <LueckenSatz davor={task.visual.davor} danach={task.visual.danach} fuelle={i.options[i.answer]} />
+  } else if (task.visual?.kind === 'figuren') {
+    // Im Lösungsbild von D3 und D4 sind die verdeckten Kanten gestrichelt, bei D4 mit Frage nach Ecken sind alle acht Ecken markiert.
+    const koerper = task.type === 'D3' || task.type === 'D4'
+    inhalt = <FigurenReihe items={task.visual.items} verdeckt={koerper} eckenMarkieren={task.type === 'D4' && task.prompt.includes('Ecken')} />
   } else if (task.visual) {
     inhalt = <VisualView visual={task.visual} />
   }

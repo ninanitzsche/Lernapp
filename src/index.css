@@ -933,6 +933,16 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
 .figur .fig-flaeche, .figur .fig-hell { fill: var(--color-detail-d5e6dc); }
 .figur .fig-mittel { fill: var(--color-detail-8fb7a1); }
 .figur .fig-dunkel { fill: var(--color-detail-6c8a7c); }
+.figur .fig-verdeckt line { stroke: var(--color-deep-forest); stroke-width: 3; stroke-dasharray: 5 4; stroke-linecap: round; }
+.figur .fig-ecken circle { fill: var(--color-warm-gold); stroke: var(--color-deep-forest); stroke-width: 2; }
+.zaehl-ziel { cursor: pointer; outline: none; }
+.figur .zaehl-treffer { fill: transparent; stroke: transparent; stroke-width: 16; }
+.figur .zaehl-punkt { fill: var(--papier); stroke: var(--color-deep-forest); stroke-width: 3; }
+.figur .zaehl-punkt.markiert { fill: var(--color-warm-gold); }
+.figur .zaehl-seite.markiert { stroke: var(--color-warm-gold); stroke-width: 8; stroke-linecap: round; }
+.zaehl-ziel:focus-visible .zaehl-punkt { stroke-width: 5; }
+.zaehl-ziel:focus-visible .zaehl-treffer { stroke: var(--color-deep-forest); stroke-width: 3; stroke-dasharray: 3 3; }
+.zaehl-stand { flex-basis: 100%; margin: 0; text-align: center; font-weight: 700; color: var(--tinte); }
 .figuren { display: flex; gap: var(--space-8); justify-content: center; align-items: center; flex-wrap: wrap; background: var(--papier); padding: var(--space-3-5) var(--space-5); border-radius: 20px; }
 .figurenkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-3-5); width: 100%; }
 .figurenkarte { position: relative; min-height: calc(var(--touch-target) * 2); padding: var(--space-3); display: flex; align-items: center; justify-content: center; background: var(--papier); border: 3px solid var(--papier-kante); border-radius: var(--radius-card); transition: var(--transition-press); }
@@ -963,7 +973,7 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
   display: inline-block;
   min-height: 44px;
   margin: 0;
-  padding: 2px 3px;
+  padding: 0 var(--space-1);
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -992,4 +1002,47 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
 @media (max-width: 360px) {
   .satzkarte { padding: var(--space-3); }
   .satztext { font-size: 1.25rem; line-height: 1.85; }
+}
+
+/* DEV1: Illustration auf Pergamenttafel. Die Tafel (653 mal 599 Pixel) wird als Hintergrund gezeigt, das Bild liegt in der Pergamentfläche. */
+.pergament {
+  position: relative;
+  width: min(100%, 420px, calc(38dvh * 1.09));
+  aspect-ratio: 653 / 599;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: var(--radius-card);
+}
+.pergament-inhalt {
+  position: absolute;
+  left: 33%;
+  right: 6%;
+  top: 12%;
+  bottom: 14%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.verbbild {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+/* DEV2: Lücke im Satz. Die Lösung wird in der Lücke nur im Lösungsbild gezeigt. */
+.luecke {
+  display: inline-block;
+  min-width: 4.5em;
+  margin: 0 var(--space-1);
+  border-bottom: 3px solid var(--color-ink);
+  text-align: center;
+}
+.luecke.gefuellt {
+  border-bottom-color: var(--color-deep-forest);
+  color: var(--color-deep-forest);
+  font-weight: 800;
 }

@@ -133,9 +133,19 @@ export function genD4(rng: Rng, stufe: Stufe = 2): Task {
 // D5: Lage beschreiben (RF-10). Links und rechts gelten aus Sicht des Kindes vor dem Bildschirm (U6).
 const LAGE_FIGUREN: FigurId[] = ['kreis', 'dreieck', 'quadrat', 'kugel', 'wuerfel', 'quader']
 
+/** Ähnlich wirkende Paare, die in der Schule gern verwechselt werden (Q-005): rund flach und rund räumlich, Quadrat und Würfel, Quadrat und Quader. */
+const AEHNLICHE_PAARE: [FigurId, FigurId][] = [['kreis', 'kugel'], ['quadrat', 'wuerfel'], ['quadrat', 'quader']]
+
 export function genD5(rng: Rng, stufe: Stufe = 2): Task {
   const anzahl = stufe === 1 ? 3 : stufe === 2 ? 4 : 5
-  const reihe = shuffle(rng, LAGE_FIGUREN).slice(0, anzahl)
+  // Knifflig: Die Reihe enthält immer ein ähnliches Paar. Leicht und mittel bleiben wie bisher zufällig.
+  const reihe = stufe === 3
+    ? (() => {
+        const paar = pick(rng, AEHNLICHE_PAARE)
+        const rest = shuffle(rng, LAGE_FIGUREN.filter((f) => !paar.includes(f))).slice(0, anzahl - 2)
+        return shuffle(rng, [...paar, ...rest])
+      })()
+    : shuffle(rng, LAGE_FIGUREN).slice(0, anzahl)
   const nicht = LAGE_FIGUREN.filter((f) => !reihe.includes(f))
   let frage: string
   let antwort: FigurId

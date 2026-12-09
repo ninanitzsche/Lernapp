@@ -27,6 +27,7 @@ function parseZahl(text: string): number | null {
 }
 
 export function TaskView({ task, attempt, onSubmit }: Props) {
+  const tipp = attempt === 2
   const kannSprechen = 'speechSynthesis' in window
   const [auto, setAuto] = useState(autoVorlesenAn)
 
@@ -61,13 +62,13 @@ export function TaskView({ task, attempt, onSubmit }: Props) {
         )}
       </div>
       {attempt === 2 && <p className="hinweis"><span className="gluehbirne" aria-hidden="true">💡</span> Tipp: {task.hint}</p>}
-      {task.visual && <VisualView visual={task.visual} />}
-      <Eingabe task={task} onSubmit={onSubmit} />
+      {task.visual && <VisualView visual={task.visual} verdeckteKanten={tipp && (task.type === 'D3' || task.type === 'D4')} zaehlhilfe={tipp && task.type === 'D2' ? (task.prompt.includes('Ecken') ? 'ecken' : 'seiten') : undefined} />}
+      <Eingabe task={task} onSubmit={onSubmit} verdeckt={tipp && task.type === 'D3'} />
     </div>
   )
 }
 
-function Eingabe({ task, onSubmit }: { task: Task; onSubmit: (r: Response) => void }) {
+function Eingabe({ task, onSubmit, verdeckt = false }: { task: Task; onSubmit: (r: Response) => void; verdeckt?: boolean }) {
   const input = task.input
   switch (input.kind) {
     case 'number': return <ZahlEingabe onSubmit={onSubmit} />
@@ -77,7 +78,7 @@ function Eingabe({ task, onSubmit }: { task: Task; onSubmit: (r: Response) => vo
     case 'build': return <Legen onSubmit={onSubmit} />
     case 'line': return <StrahlEingabe input={input} onSubmit={onSubmit} />
     case 'cards': return <Karten pool={input.pool} laenge={input.answer.length} onSubmit={onSubmit} />
-    case 'figuren': return <FigurenKarten karten={input.karten} onSubmit={onSubmit} />
+    case 'figuren': return <FigurenKarten karten={input.karten} onSubmit={onSubmit} verdeckt={verdeckt} />
     case 'woerter': return <WoerterSatz woerter={input.woerter} onSubmit={onSubmit} />
   }
 }
@@ -271,7 +272,7 @@ function Karten({ pool, laenge, onSubmit }: { pool: string[]; laenge: number; on
 }
 
 /** Große Figurenkarten: Auswahl mit dickerer Kontur und Haken (nicht nur Farbe), dann Prüfen. */
-function FigurenKarten({ karten, onSubmit }: { karten: Extract<Task['input'], { kind: 'figuren' }>['karten']; onSubmit: (r: Response) => void }) {
+function FigurenKarten({ karten, onSubmit, verdeckt = false }: { karten: Extract<Task['input'], { kind: 'figuren' }>['karten']; onSubmit: (r: Response) => void; verdeckt?: boolean }) {
   const [gewaehlt, setGewaehlt] = useState<number | null>(null)
   return (
     <div className="eingabe spalte">
@@ -281,7 +282,7 @@ function FigurenKarten({ karten, onSubmit }: { karten: Extract<Task['input'], { 
             key={i} type="button" className={gewaehlt === i ? 'figurenkarte gewaehlt' : 'figurenkarte'}
             aria-pressed={gewaehlt === i} onClick={() => setGewaehlt(i)}
           >
-            <Figur figur={k.figur} variante={k.variante} label={k.label} />
+            <Figur figur={k.figur} variante={k.variante} label={k.label} verdeckt={verdeckt} />
             {gewaehlt === i && <span className="haken" aria-hidden="true">✓</span>}
           </button>
         ))}

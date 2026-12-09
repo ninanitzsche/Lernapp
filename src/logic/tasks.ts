@@ -60,6 +60,10 @@ export type Visual =
   | { kind: 'strahl'; from: number; to: number; tickStep: number; labelStep: number; marker?: number }
   | { kind: 'stellentafel'; tens: number | null; ones: number | null }
   | { kind: 'figuren'; items: FigurRef[] }
+  /** Satz mit einer Lücke (Deutsch). `davor` und `danach` sind die Wörter vor und nach der Lücke, das Lösungswort steht nicht darin. */
+  | { kind: 'luecke'; davor: string[]; danach: string[] }
+  /** Illustration einer Handlung (DEV1). `datei` liegt in `images/verben/`, `tafel` ist die Pergamenttafel in `images/hintergruende/`. */
+  | { kind: 'bild'; datei: string; alt: string; tafel: string }
 
 export type Input =
   | { kind: 'number'; answer: number }

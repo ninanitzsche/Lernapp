@@ -9,7 +9,7 @@ import type { RoundAnswer } from './game.ts'
 import { nachtragen } from './meilensteine.ts'
 import { parseRunde, serializeRunde } from './runde.ts'
 import { typenDesFeldes } from './kompetenz.ts'
-import { FIGUR_VARIANTEN } from './raumform.ts'
+import { FIGUR_NAMEN, FIGUR_VARIANTEN } from './raumform.ts'
 
 const D_TYPEN = TASK_TYPES.filter((t) => TOPIC_OF[t] === 'D')
 const STUFEN: Stufe[] = [1, 2, 3]
@@ -143,4 +143,112 @@ test('Sterne und Pokal für D entstehen über das vorhandene System, ohne Doppel
 test('topicStars: D ohne Fortschritt hat 0 Sterne, mit allen Typen auf Stufe 3 drei', () => {
   assert.equal(topicStars(skill0, 'D'), 0)
   assert.equal(topicStars({ ...skill0, D1: 3, D2: 3, D3: 3, D4: 3, D5: 3 }, 'D'), 3)
+})
+
+// Fachliche Korrektheit der Zahlen (Roadmap EPIC-04): Die Antwort muss zur gezeigten Figur und zur Frage passen.
+const NAME_ZU_FIGUR = Object.fromEntries(Object.entries(FIGUR_NAMEN).map(([id, name]) => [name, id]))
+const ECKEN_JE_FIGUR: Record<string, number> = { dreieck: 3, quadrat: 4, rechteck: 4, viereck: 4 }
+
+test('D1: Die gesuchte Figur im Prompt ist die Karte mit der richtigen Antwort', () => {
+  for (const stufe of STUFEN) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const t = generateTask('D1', createRng(seed), stufe)
+      const genannt = t.prompt.match(/ein ([A-ZÄÖÜa-zäöüß]+)\?/)?.[1]
+      assert.ok(genannt, t.prompt)
+      assert.equal(t.input.kind, 'figuren')
+      if (t.input.kind !== 'figuren') continue
+      const richtig = t.input.karten[t.input.answer]
+      assert.equal(richtig.label, genannt, `Seed ${seed}`)
+      assert.equal(richtig.figur, NAME_ZU_FIGUR[genannt], `Seed ${seed}`)
+      for (const [i, k] of t.input.karten.entries()) if (i !== t.input.answer) assert.notEqual(k.label, genannt)
+    }
+  }
+})
+
+test('D2: Ecken und Seiten stimmen mit den gezeigten Figuren überein (Viereck-Arten haben je 4, Dreieck 3)', () => {
+  for (const stufe of STUFEN) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const t = generateTask('D2', createRng(seed), stufe)
+      const items = t.visual?.kind === 'figuren' ? t.visual.items : []
+      assert.equal(items.length, stufe === 3 ? 2 : 1, `Stufe ${stufe} Seed ${seed}`)
+      assert.equal(new Set(items.map((f) => f.figur)).size, items.length, 'zwei gleiche Figuren in einer Summenaufgabe')
+      assert.ok(items.every((f) => f.figur in ECKEN_JE_FIGUR), 'nur ebene Vielecke')
+      if (stufe === 1) assert.ok(items.every((f) => f.figur === 'dreieck' || f.figur === 'quadrat'))
+      assert.equal(t.input.kind, 'number')
+      if (t.input.kind !== 'number') continue
+      assert.equal(t.input.answer, items.reduce((s, f) => s + ECKEN_JE_FIGUR[f.figur], 0), `Stufe ${stufe} Seed ${seed}: ${t.prompt}`)
+      assert.match(t.prompt, /Ecken|Seiten/)
+    }
+  }
+})
+
+test('D3: Der gezeigte Körper oder die Beschreibung passt zur richtigen Antwort', () => {
+  const BESCHREIBUNG: Record<string, string> = {
+    'Welcher Körper hat keine Ecken und kann rollen?': 'kugel',
+    'Welcher Körper hat nur gleich große Quadrate als Flächen?': 'wuerfel',
+    'Welcher Körper sieht aus wie ein Schuhkarton?': 'quader',
+  }
+  for (const stufe of STUFEN) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const t = generateTask('D3', createRng(seed), stufe)
+      const i = t.input
+      if (stufe === 3) {
+        assert.equal(i.kind, 'figuren')
+        if (i.kind !== 'figuren') continue
+        assert.equal(i.karten[i.answer].figur, BESCHREIBUNG[t.prompt], t.prompt)
+        assert.deepEqual(i.karten.map((k) => k.figur).sort(), ['kugel', 'quader', 'wuerfel'])
+      } else {
+        assert.equal(i.kind, 'choice')
+        if (i.kind !== 'choice') continue
+        const gezeigt = t.visual?.kind === 'figuren' ? t.visual.items[0].figur : ''
+        assert.equal(i.options[i.answer], FIGUR_NAMEN[gezeigt as keyof typeof FIGUR_NAMEN], `Stufe ${stufe} Seed ${seed}`)
+        assert.deepEqual([...i.options].sort(), ['Kugel', 'Quader', 'Würfel'])
+      }
+    }
+  }
+})
+
+test('D4: Würfel und Quader haben 6 Flächen, 8 Ecken und 12 Kanten; Stufen fragen nur das Vorgesehene', () => {
+  const SOLL: Record<string, number> = { Flächen: 6, Ecken: 8, Kanten: 12 }
+  const gesehen: Record<number, Set<string>> = { 1: new Set(), 2: new Set(), 3: new Set() }
+  for (const stufe of STUFEN) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const t = generateTask('D4', createRng(seed), stufe)
+      const m = t.prompt.match(/Wie viele (Flächen|Ecken|Kanten) hat ein (Würfel|Quader)\?/)
+      assert.ok(m, t.prompt)
+      if (!m) continue
+      gesehen[stufe].add(m[1])
+      assert.equal(t.input.kind, 'number')
+      if (t.input.kind === 'number') assert.equal(t.input.answer, SOLL[m[1]], t.prompt)
+      const items = t.visual?.kind === 'figuren' ? t.visual.items : []
+      assert.equal(items.length, 1)
+      assert.equal(FIGUR_NAMEN[items[0].figur], m[2], 'gezeigter Körper passt zur Frage')
+    }
+  }
+  assert.deepEqual([...gesehen[1]], ['Flächen'])
+  assert.deepEqual([...gesehen[2]].sort(), ['Ecken', 'Flächen'])
+  assert.deepEqual([...gesehen[3]].sort(), ['Ecken', 'Kanten'])
+})
+
+test('Mathe D: Jeder Typ ist in leicht, mittel und knifflig erzeugbar und die Eingabeart bleibt je Typ und Stufe stabil', () => {
+  for (const typ of D_TYPEN) {
+    for (const stufe of STUFEN) {
+      const arten = new Set<string>()
+      for (let seed = 1; seed <= 50; seed++) arten.add(generateTask(typ, createRng(seed), stufe).input.kind)
+      assert.equal(arten.size, 1, `${typ} Stufe ${stufe}: ${[...arten].join(', ')}`)
+    }
+  }
+})
+
+test('D5 knifflig: Die Reihe enthält immer ein ähnliches Paar (Kreis und Kugel, Quadrat und Würfel oder Quader)', () => {
+  const paare = [['kreis', 'kugel'], ['quadrat', 'wuerfel'], ['quadrat', 'quader']]
+  const gefunden = new Set<string>()
+  for (let seed = 1; seed <= 300; seed++) {
+    const t = generateTask('D5', createRng(seed), 3)
+    const reihe = t.visual?.kind === 'figuren' ? t.visual.items.map((f) => f.figur as string) : []
+    const treffer = paare.filter(([a, b]) => reihe.includes(a) && reihe.includes(b))
+    assert.ok(treffer.length >= 1, `Seed ${seed}: ${reihe.join(', ')}`)
+    treffer.forEach(([a, b]) => gefunden.add(`${a}+${b}`))
+  }
+  assert.equal(gefunden.size, paare.length, 'Alle drei Paare kommen vor')
 })

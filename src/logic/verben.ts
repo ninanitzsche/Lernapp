@@ -3,7 +3,9 @@
 import { pick, shuffle } from './rng.ts'
 import type { Rng } from './rng.ts'
 import type { Stufe, Task } from './tasks.ts'
-import { KLEINWOERTER, NOMEN, VERBEN, VERB_SAETZE } from './verbenDaten.ts'
+import { KLEINWOERTER, NAMEN, NOMEN, VERB_SAETZE } from './verbenDaten.ts'
+import type { VerbSatz } from './verbenDaten.ts'
+import { TAFELN, VERB_BILDER } from './verbenBilder.ts'
 
 function make(type: Task['type'], rest: Omit<Task, 'type' | 'topic' | 'stufe'>): Task {
   return { type, topic: 'DEV', stufe: 2, ...rest }
@@ -20,48 +22,55 @@ export function falscheSchreibung(wort: string): string {
   return (e === e.toUpperCase() ? e.toLowerCase() : e.toUpperCase()) + wort.slice(1)
 }
 
-// DEV1: Verb erkennen. Welches der Wörter sagt, was jemand tut?
+// DEV1: Verb erkennen. Ein Bild zeigt eine Handlung, das Kind wählt das Wort, das sagt, was passiert.
+// Es kommen nur Verben dran, zu denen es ein Bild gibt (Entscheidung Nina, 09.12.2026, Vorschlag A der Roadmap).
+// Nomen, die auf dem Bild zu sehen sind, werden nie als Distraktor gezogen. Die Tafel wird aus dem Rng gezogen und ist damit je Seed gleich.
 export function genDEV1(rng: Rng, stufe: Stufe = 2): Task {
-  const verb = pick(rng, VERBEN)
-  // Mit mehr Stufe fallen die Großbuchstaben als Hinweis weg: Mehr kleine Wörter, mehr Auswahl.
-  const nomen = stufe === 3 ? 1 : 2
-  const klein = stufe === 1 ? 0 : stufe === 2 ? 1 : 3
-  const optionen = shuffle(rng, [verb, ...ziehe(rng, NOMEN, nomen), ...ziehe(rng, KLEINWOERTER, klein)])
+  const bild = pick(rng, VERB_BILDER)
+  const tafel = pick(rng, TAFELN)
+  const verb = bild.verb
+  // Die Großschreibung soll das Verb nicht verraten (Q-010): Stufe 1 zeigt noch zwei Nomen und kein kleines Wort (leicht),
+  // ab Stufe 2 stehen neben dem Verb mehrere kleine Wörter, sodass nur die Nomen am Großbuchstaben auszuschließen sind.
+  const nomen = stufe === 1 ? 2 : 1
+  const klein = stufe === 1 ? 0 : stufe === 2 ? 2 : 3
+  const optionen = shuffle(rng, [verb, ...ziehe(rng, NOMEN, nomen, bild.nomenAusschluss), ...ziehe(rng, KLEINWOERTER, klein)])
   return make('DEV1', {
     prompt: 'Welches Wort ist ein Verb?',
+    visual: { kind: 'bild', datei: bild.datei, alt: bild.alt, tafel },
     input: { kind: 'choice', options: optionen, answer: optionen.indexOf(verb) },
-    hint: 'Ein Verb sagt, was jemand tut. Frage dich bei jedem Wort: Kann man das tun?',
+    hint: 'Ein Verb sagt, was jemand tut. Schau auf das Bild: Was tut dort jemand? Ein Verb passt dazu.',
     solution: `"${verb}" ist ein Verb. Man kann es tun.`,
   })
 }
 
-// DEV2: Verb oder Nomen schreiben. Verben schreibt man klein, Nomen groß.
-export function genDEV2(rng: Rng, stufe: Stufe = 2): Task {
-  const verbWahl = rng() < 0.5
-  const wort = verbWahl ? pick(rng, VERBEN) : pick(rng, NOMEN)
-  const regel = verbWahl ? 'Verben schreibt man klein.' : 'Nomen schreibt man groß.'
-  const art = verbWahl ? 'Verb' : 'Nomen'
-  const hint = 'Frage dich: Kann man es tun, oder ist es ein Ding, ein Tier oder eine Person? Verben schreibt man klein, Nomen groß.'
-  if (stufe === 3) {
-    // Genau eine von vier Schreibweisen ist richtig. Die anderen drei sind Wörter mit falschem Anfangsbuchstaben.
-    const andere = ziehe(rng, [...VERBEN, ...NOMEN], 3, [wort])
-    const optionen = shuffle(rng, [wort, ...andere.map(falscheSchreibung)])
-    return make('DEV2', {
-      prompt: 'Welches Wort ist richtig geschrieben?',
-      input: { kind: 'choice', options: optionen, answer: optionen.indexOf(wort) },
-      hint,
-      solution: `"${wort}" ist richtig. ${wort.charAt(0) === wort.charAt(0).toUpperCase() ? 'Nomen schreibt man groß.' : 'Verben schreibt man klein.'}`,
+// DEV2: Schreibweise im Lückensatz (DEC-004). Ein Wort mitten im Satz fehlt, das Kind wählt Groß- oder Kleinschreibung.
+// Die Lücke liegt nie am Satzanfang, damit nicht der Satzanfang die Großschreibung vorgibt. Der Aufgabentext erklärt nichts,
+// die Regel steht nur im Tipp (zweiter Versuch). Eigennamen sind nie die Lücke, weil sie immer groß stehen.
+export function luckenKandidaten(satz: VerbSatz, stufe: Stufe): { index: number; verb: boolean }[] {
+  const kandidaten = [{ index: satz.verb, verb: true }]
+  // Leichte Aufgaben fragen nur nach dem Verb. Ab mittel kann auch ein Nomen fehlen.
+  if (stufe > 1) {
+    satz.woerter.forEach((w, i) => {
+      const nomen = i > 0 && i !== satz.verb && w.charAt(0) === w.charAt(0).toUpperCase() && !NAMEN.includes(w)
+      if (nomen) kandidaten.push({ index: i, verb: false })
     })
   }
+  return kandidaten
+}
+
+export function genDEV2(rng: Rng, stufe: Stufe = 2): Task {
+  const satz = pick(rng, VERB_SAETZE.filter((s) => passtZurStufe(s.woerter.length, stufe)))
+  const luecke = pick(rng, luckenKandidaten(satz, stufe))
+  const wort = satz.woerter[luecke.index]
   const optionen = shuffle(rng, [wort, falscheSchreibung(wort)])
-  const frage = stufe === 1
-    ? `Das Wort "${wort.toLowerCase()}" ist ${verbWahl ? 'ein Verb. Es sagt, was jemand tut' : 'ein Nomen. Es ist der Name für ein Ding, ein Tier oder eine Person'}. Wie schreibt man es richtig?`
-    : `Wie schreibt man das Wort "${wort.toLowerCase()}" richtig?`
   return make('DEV2', {
-    prompt: frage,
+    prompt: 'Welche Schreibweise passt in die Lücke?',
+    visual: { kind: 'luecke', davor: satz.woerter.slice(0, luecke.index), danach: satz.woerter.slice(luecke.index + 1) },
     input: { kind: 'choice', options: optionen, answer: optionen.indexOf(wort) },
-    hint: stufe === 1 ? regel : hint,
-    solution: `"${wort}" ist ein ${art}. ${regel}`,
+    hint: luecke.verb
+      ? 'Das Wort in der Lücke sagt, was jemand tut. Solche Wörter schreibt man klein.'
+      : 'Das Wort in der Lücke ist der Name für ein Ding, ein Tier oder eine Person. Solche Wörter schreibt man groß.',
+    solution: `Richtig ist "${wort}". ${luecke.verb ? 'Verben schreibt man klein.' : 'Nomen schreibt man groß.'}`,
   })
 }
 

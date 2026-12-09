@@ -3,7 +3,7 @@
 > **Projekt:** Nico's Snake App  
 > **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
-> **Status:** DEV3 ist von Nina visuell abgenommen; automatisierte Tests und die Sichtprüfung von DEV1/DEV2 sind noch offen  
+> **Status:** DEV3 ist von Nina visuell abgenommen und committet. DEV1 (Bild-Aufgaben mit Pergamenttafeln), DEV2 (Lückensatz) und Teile von Mathe D (verdeckte Kanten, Zählhilfe, Verwechslungspaare) sind implementiert; `npm test` (228 von 228) und `tsc -b` erfolgreich (09.12.2026, Branch `deutsch`). Produktionsbuild sowie Sichtprüfung von DEV1, DEV2 und Mathe D sind offen. Realitätsabgleich siehe Abschnitt 4g  
 > **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
@@ -140,7 +140,7 @@ Zusätzliche Regeln:
 - Die geforderte Aufgabentyp-Vielfalt und Rundenzahl müssen ebenfalls erfüllt sein.
 - Knifflige Aufgaben sind freiwilliger Bonus und keine Voraussetzung für einen Stern.
 - Diese Kriterien gelten nur für DEV. Andere Lernfelder benötigen eigene fachliche Freigaben.
-- Die technische Übereinstimmung mit `src/logic/config.ts`, `src/logic/kompetenz.ts` und den Tests muss noch verifiziert werden.
+- Die technische Übereinstimmung mit `src/logic/config.ts` und `src/logic/kompetenz.ts` ist durch die Tests `DEV-Sterne: ...` in `src/logic/verben.test.ts` gesichert (Lauf vom 09.12.2026 erfolgreich). Die Konfiguration gilt weiterhin global für alle Lernfelder.
 
 ---
 
@@ -152,7 +152,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Ziel:** Vor Änderungen den Ist-Zustand und die Schutzgrenzen kennen.
 
-**Status:** Technische Bestandsaufnahme abgeschlossen. DEV3 ist von Nina visuell abgenommen. Für DEV1/DEV2 steht die Sichtprüfung in der Preview noch aus; außerdem müssen die automatisierten Tests ausgeführt werden. EPIC-00 bleibt bis zu diesen Nachweisen offen.  
+**Status:** In Arbeit. Code-Bestand, Asset-Inventar, Test-Baseline (228 von 228) und Dateiliste sind dokumentiert, DEV3 ist von Nina visuell abgenommen. Offen bleibt die Sichtprüfung der laufenden App für DEV1, DEV2 und Mathe D sowie der Produktionsbuild.  
 **Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
 
 - [x] DEC-001 bis DEC-014 aus dem Gespräch in dieser Roadmap festhalten.
@@ -161,23 +161,23 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] DEV3 in der laufenden App visuell geprüft und von Nina abgenommen.
 - [ ] DEV1 und DEV2 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung.
 - [x] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen: `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` und `src/logic/raumform.test.ts` gelesen. D1/D3 verwenden Figurenkarten, D2/D4 Zahlenantworten mit SVG-Stimuli, D5 eine Lageauswahl mit Figurenreihe. Keine Code- oder Aufgabenänderung vorgenommen.
-- [x] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren: Geometrieformen sind SVG-Komponenten (`src/ui/Figuren.tsx`), Zahlenvisuals liegen in `src/ui/Visuals.tsx`; DEV3 nutzt Text/Inline-Wortbuttons. DEV1 besitzt noch kein Bild-Visual. `docs/PHASE2_ASSETKATALOG.md`, `docs/PHASE2_NICO_REFERENZ.md`, `docs/DESIGN_SYSTEM.md` und `docs/CHATGPT_PROMPTS_LERNBILDER.md` wurden geprüft. Es gibt noch keine für DEV1 freigegebenen oder integrierten Lernbild-Assets; Promptvorschläge sind keine Freigabe. Die Charakter-/Terrarium-Assets sind Bestand und nicht als Aufgabenstimuli umzudeuten.
-- [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testausführung ist noch offen und wird nicht als erfolgreich behauptet.
+- [x] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren: Geometrieformen sind SVG-Komponenten (`src/ui/Figuren.tsx`), Zahlenvisuals liegen in `src/ui/Visuals.tsx`; DEV3 nutzt Text/Inline-Wortbuttons. DEV1 hat inzwischen das Bild-Visual `bild` (siehe EPIC-02). `docs/PHASE2_ASSETKATALOG.md`, `docs/PHASE2_NICO_REFERENZ.md`, `docs/DESIGN_SYSTEM.md` und `docs/CHATGPT_PROMPTS_LERNBILDER.md` wurden geprüft. Die DEV1-Bilder (31) und Pergamenttafeln (4) sind inzwischen integriert (Asset-Katalog 4a); Promptvorschläge sind keine Freigabe. Die Charakter-/Terrarium-Assets sind Bestand und nicht als Aufgabenstimuli umzudeuten.
+- [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testlauf am 09.12.2026: 228 von 228 bestanden (Golden-Test deckt nur A bis C ab, für D und DEV gibt es keinen).
 - [x] Aktuelle Werte in `src/logic/config.ts` mit den freigegebenen DEV-Sternkriterien vergleichen: Zahlenwerte stimmen überein; die Konfiguration ist derzeit global.
-- [x] Kompetenztests geprüft und gezielt ergänzt: `src/logic/kompetenz.test.ts` enthält nun Assertions für die fünf exakt freigegebenen DEV-Schwellen, die Reihenfolge, die drei Aufgabentypen, leichte vs. mittlere Nachweise und die Rundenzahl. Der irreführende Kommentar in `src/logic/config.ts` wurde präzisiert: Freigabe gilt ausschließlich für DEV; die globale technische Verwendung wird ausdrücklich benannt. Keine Zahlenwerte oder Laufzeitlogik geändert. **Ausführung der Tests bleibt offen.**
+- [x] Kompetenztests geprüft und gezielt ergänzt: `src/logic/kompetenz.test.ts` enthält nun Assertions für die fünf exakt freigegebenen DEV-Schwellen, die Reihenfolge, die drei Aufgabentypen, leichte vs. mittlere Nachweise und die Rundenzahl. Der irreführende Kommentar in `src/logic/config.ts` wurde präzisiert: Freigabe gilt ausschließlich für DEV; die globale technische Verwendung wird ausdrücklich benannt. Keine Zahlenwerte oder Laufzeitlogik geändert. Testlauf am 09.12.2026 erfolgreich.
 - [x] Für jedes Arbeitspaket die betroffenen Dateien und technischen Abhängigkeiten ergänzt (siehe Datei-/Abhängigkeitsmatrix direkt unter diesem Epic).
 
 **Datei- und Abhängigkeitsmatrix (Bestandsaufnahme, keine Änderungsliste):**
 
 | Paket | Zentrale Dateien | Tests / Abhängigkeiten |
 |---|---|---|
-| DEV1 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/logic/tasks.ts`, `src/ui/TaskView.tsx` | `src/logic/verben.test.ts`; später Bildstimulus und freigegebene Einzelassets |
-| DEV2 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/ui/TaskView.tsx` | `src/logic/verben.test.ts`; Lückensatzdarstellung ist noch zu spezifizieren |
+| DEV1 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/logic/tasks.ts`, `src/ui/TaskView.tsx` | `src/logic/verben.test.ts`, `src/logic/verbenBilder.test.ts`; Bildzuordnung in `src/logic/verbenBilder.ts` |
+| DEV2 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/ui/TaskView.tsx` | `src/logic/verben.test.ts`; Lückensatz umgesetzt (Visual `luecke`) |
 | DEV3 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/logic/tasks.ts`, `src/ui/TaskView.tsx`, `src/index.css` | `src/logic/verben.test.ts`; bestehendes Antwortmodell `woerter`, `onSubmit(index)` |
 | Mathe D1–D5 | `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` | `src/logic/raumform.test.ts`, `src/logic/faecher.test.ts`; vorhandene SVG-Formen und Eingabearten `figuren`, `choice`, `number` |
 | Gemeinsame Kompetenz-/Spielregeln | `src/logic/config.ts`, `src/logic/kompetenz.ts`, `src/logic/game.ts`, `src/logic/shop.ts` | `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts`, `shop.test.ts`, `golden.test.ts`; Reward-Regeln in `docs/REWARD_SYSTEM.md` |
 
-**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Nina hat DEV3 inzwischen visuell abgenommen; diese Abnahme ersetzt die zuvor offene DEV3-Sichtprüfung. Die manuelle Prüfung von DEV1 und DEV2 auf Smartphone-Hochformat sowie gegebenenfalls Tablet/Desktop steht noch aus. Auch `npm test` wurde nicht ausgeführt. Diese Nachweise dürfen nicht durch Quellcodeprüfung oder einen früheren Buildstatus ersetzt werden.
+**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Nina hat DEV3 inzwischen visuell abgenommen; diese Abnahme ersetzt die zuvor offene DEV3-Sichtprüfung. Die manuelle Prüfung von DEV1 und DEV2 auf Smartphone-Hochformat sowie gegebenenfalls Tablet/Desktop steht noch aus. `npm test` und `tsc -b` sind am 09.12.2026 erfolgreich gelaufen, der Produktionsbuild nicht. Diese Nachweise dürfen nicht durch Quellcodeprüfung oder einen früheren Buildstatus ersetzt werden.
 
 **Abnahmekriterien:**
 
@@ -202,7 +202,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
 - Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
 
-**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente, Styles und ein zusätzlicher Datentest sind auf `deutsch` committet. Der Vercel-Preview-Build für Commit `1fedaccb` ist **READY**; damit sind TypeScript-Prüfung und Produktionsbuild erfolgreich. Die Preview antwortet mit HTTP 200 und ist unter https://lernapp-fz3hzi11g-ninanitzsches-projects.vercel.app erreichbar. Die automatisierten Tests (`npm test`) wurden noch nicht ausgeführt. Eine visuelle Prüfung der laufenden App auf Smartphone sowie Tablet/Desktop steht ebenfalls noch aus. Deshalb ist DEV3 implementiert, aber noch nicht verifiziert oder abgeschlossen.
+**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente, Styles und ein zusätzlicher Datentest sind auf `deutsch` committet. Der Vercel-Preview-Build für Commit `1fedaccb` ist **READY**; damit sind TypeScript-Prüfung und Produktionsbuild erfolgreich. Die Preview antwortet mit HTTP 200 und ist unter https://lernapp-fz3hzi11g-ninanitzsches-projects.vercel.app erreichbar. Die automatisierten Tests wurden danach ausgeführt (siehe Arbeitsschritte unten). Der Preview-Status ist ein Bericht aus der früheren Sitzung und wurde bei der Prüfung vom 09.12.2026 nicht erneut abgefragt. Eine visuelle Prüfung der laufenden App auf Smartphone sowie Tablet/Desktop steht ebenfalls noch aus. Deshalb ist DEV3 implementiert, aber noch nicht verifiziert oder abgeschlossen.
 
 **UX-Anforderungen:**
 
@@ -255,7 +255,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Implementierung im vorhandenen Antwortmodell umsetzen; keine Mehrfachauswahl einführen. `WoerterSatz` rendert jetzt eine helle Satzkarte mit Inline-Wortbuttons; der abschließende Punkt ist nicht antippbarer Text.
 - [x] Einen zusätzlichen Datentest ergänzen, der sicherstellt, dass Satzzeichen nicht Teil der antippbaren Wortdaten sind und der Zielwortindex gültig bleibt.
 - [x] TypeScript-Prüfung und Vite-Produktionsbuild über Vercel Preview erfolgreich (Commit `dcfffabe`).
-- [ ] Automatisierte Tests (`npm test`) ausführen und Ergebnis dokumentieren.
+- [x] Automatisierte Tests ausgeführt: Beim ersten Lauf war ein Designsystem-Test rot (`.wort-im-satz` nutzte `padding: 2px 3px`). Behoben mit `padding: 0 var(--space-1)`. Danach `npm test` 214 von 214 bestanden, `tsc -b` ohne Fehler (nicht-visuelle Prüfung).
 - [ ] Auf Smartphone visuell prüfen; Tablet/Desktop auf Layoutfehler prüfen.
 - [ ] Screenshots und Dokumentation aktualisieren.
 
@@ -303,12 +303,17 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Implementierung und Prüfung:**
 
-- [ ] Geeignete Visual-/Illustrationsdarstellung im bestehenden Aufgabensystem ergänzen oder wiederverwenden.
-- [ ] Bilddarstellung responsiv und ohne Verzerrung integrieren.
-- [ ] Alternativtext bzw. semantische Beschreibung hinterlegen, soweit für die Aufgabe sinnvoll.
-- [ ] Tests für Asset-Zuordnung und Aufgabeninhalt ergänzen.
-- [ ] Smartphone-Sichtprüfung und Ladeverhalten prüfen.
-- [ ] Build, TypeScript und relevante Tests erfolgreich ausführen.
+- [x] Visual `bild` im Aufgabensystem ergänzt (`tasks.ts`, `Visuals.tsx`: `VerbBildKarte`, `index.css`: `.pergament`). Implementiert, nicht visuell geprüft.
+- [x] Bilddarstellung responsiv: Seitenverhältnis bleibt erhalten, Höhe der Tafel auf 38 % der Fensterhöhe begrenzt (`width: min(100%, 420px, calc(38dvh * 1.09))`), `object-fit: contain`. Nicht auf Smartphone geprüft.
+- [x] Alternativtext je Bild hinterlegt (`verbenBilder.ts`). Er beschreibt die Szene, nennt aber das Verb nicht (Abschnitt 5.1); ein Test prüft das.
+- [x] Tests für Asset-Zuordnung und Aufgabeninhalt ergänzt (`src/logic/verbenBilder.test.ts`, 7 Tests): Dateien vorhanden, jede Bilddatei zugeordnet, Verb in `VERBEN`, kein Nomen aus dem Bild als Option, alle Bilder und Tafeln kommen vor, gleiche Seed gleiches Bild.
+- [x] Entscheidungen Nina (09.12.2026): DEV1 fragt nur Verben mit Bild (Vorschlag A aus Q-006); die Pergamenttafel wechselt je Aufgabe reproduzierbar (aus dem Rng gezogen); bei mehrdeutigen Motiven wird ein Verb festgelegt (tanzen, niesen, singen, schwimmen).
+- [x] Aufgabentext von DEV1 bleibt „Welches Wort ist ein Verb?“ (Nina, 09.12.2026: Verb und Adjektiv müssen getrennt bleiben, der Satz aus 4b „sagt, was auf dem Bild passiert“ würde auch auf Adjektive passen und ist verworfen). Die Bildbeschreibung steht nur im Tipp.
+- [x] Die vier mehrdeutigen Motive (tanzen, niesen, singen, schwimmen) sind von Nina bestätigt (09.12.2026).
+- [x] Sechs Verben ergänzt, die nur über Bilder vorkommen (niesen, schwitzen, piepen, muhen, blöken, liegen); `VERBEN` bleibt die Hauptliste, `VERB_BILDER` bestimmt den DEV1-Pool.
+- [ ] Pergamenttafel nur in DEV1 verwendet; Einsatz in DEV2 und DEV3 offen (Fläche der Tafel ist schmal, langer Satz müsste auf Smartphone geprüft werden).
+- [ ] Smartphone-Sichtprüfung und Ladeverhalten prüfen (Bilder nur 302 Pixel breit, Wirkung auf hochauflösenden Displays offen).
+- [x] TypeScript (`tsc -b`) und Tests (`npm test`, 228 von 228) erfolgreich am 09.12.2026. Produktionsbuild (`vite build`) in der Sandbox nicht lauffähig, daher offen.
 
 **Abnahmekriterien:**
 
@@ -321,6 +326,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 ### EPIC-03 – DEV2: Schreibweise im Lückensatz
 
 **Priorität:** 3  
+**Status:** Implementiert (09.12.2026, Entwurf der Inhalte), nicht verifiziert: `npm test` und `tsc -b` erfolgreich, Produktionsbuild und Sichtprüfung auf Smartphone offen.  
 **Ziel:** Die bisherige isolierte Auswahl zur Groß-/Kleinschreibung wird als Satzlücke mit Antwortoptionen umgesetzt.  
 **Verantwortlich:** ChatGPT (Aufgaben- und UX-Konzept), Claude Code (Implementierung).
 
@@ -339,15 +345,15 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Arbeitsschritte:**
 
-- [ ] Bestehende DEV2-Daten und Aufgabenlogik prüfen.
-- [ ] Lückensatz-Komponente und neutrale Aufgabenformulierung spezifizieren.
-- [ ] Regeln für eindeutige Satzkontexte und Distraktoren dokumentieren.
-- [ ] Satz- und Wortlisten redaktionell prüfen.
-- [ ] Hinweise überarbeiten und redundante Prompt-Erklärungen entfernen.
-- [ ] Implementierung und Tests für richtige/falsche Schreibweise umsetzen.
-- [ ] Prüfen, dass Tipp/Hinweis und Feedback nicht doppelt informieren.
-- [ ] Smartphone-Sichtprüfung durchführen.
-- [ ] Dokumentation und Screens aktualisieren.
+- [x] Bestehende DEV2-Daten und Aufgabenlogik geprüft (isolierte Wortauswahl, Erklärung im Aufgabentext auf Stufe 1).
+- [x] Lückensatz-Darstellung und neutrale Aufgabenformulierung umgesetzt: Der Aufgabentext lautet "Welche Schreibweise passt in die Lücke?", die Lücke zeigt `LueckenSatz` (neues Visual `luecke` in `tasks.ts`, `ui/Visuals.tsx`, Stil `.luecke` in `index.css`). Im Lösungsbild steht das Lösungswort in der Lücke.
+- [x] Regeln für eindeutige Satzkontexte umgesetzt und per Test gesichert: Die Lücke liegt nie am Satzanfang, Eigennamen sind nie die Lücke, leicht fragt nur Verben (klein), ab mittel kann auch ein Nomen (groß) fehlen. Pro Aufgabe sind genau zwei Optionen (richtige Schreibweise und dasselbe Wort mit vertauschtem Anfangsbuchstaben), genau eine ist richtig.
+- [x] Satz- und Wortlisten redaktionell geprüft (Claude, 09.12.2026, Abschnitt 4f, keine Korrektur nötig). Die Sätze stammen aus den DEV3-Daten (eigene Entwürfe); fachliche Freigabe durch Nina und Abgleich mit dem Jo-Jo-Material stehen aus.
+- [x] Hinweis überarbeitet: Die Regel steht nur im Tipp (zweiter Versuch), der Aufgabentext erklärt nichts (Test `DEV2: Der Aufgabentext erklärt nichts ...`).
+- [x] Tests für richtige/falsche Schreibweise, Lücke, Namen und Stufen ergänzt (`src/logic/verben.test.ts`).
+- [ ] Prüfen, dass Tipp/Hinweis und Rückmeldung nach der Antwort in der laufenden App nicht doppelt informieren.
+- [ ] Smartphone-Sichtprüfung durchführen (Lücke, Optionen, Lösungsbild).
+- [ ] Screens aktualisieren.
 
 **Abnahmekriterien:**
 
@@ -381,7 +387,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **D2 – Ecken und Seiten zählen**
 
-- [ ] Jede Ecke und jede Seite muss klar sichtbar und zählbar sein.
+- [ ] Jede Ecke und jede Seite muss klar sichtbar und zählbar sein. *Zählhilfe (Q-004) implementiert, nicht verifiziert:* Im Tipp lassen sich Ecken bzw. Seiten antippen und markieren, ein Zähler zeigt die Anzahl der Markierungen; die Antwort wird weiter im Zahlenfeld gegeben. Touch-Ziele und Fokus noch ungeprüft.
 - [ ] Keine verdeckten, doppelt wirkenden oder dekorativ hinzugefügten Linien.
 - [ ] Markierungen dürfen nicht die Lösung vorwegnehmen.
 - [ ] Tests und Sichtprüfung durchführen.
@@ -396,7 +402,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **D4 – Flächen, Ecken und Kanten**
 
 - [ ] Flächen, Ecken und Kanten visuell korrekt darstellen.
-- [ ] Sichtbare und verdeckte Kanten nachvollziehbar behandeln.
+- [ ] Sichtbare und verdeckte Kanten nachvollziehbar behandeln. *Implementiert, nicht verifiziert (09.12.2026), Entscheidung Nina zu Q-001 bis Q-003:* Sichtbare Kanten sind durchgezogen, verdeckte Kanten gestrichelt und erscheinen nur bei Hinweisanfrage (Tipp im zweiten Versuch) sowie im Lösungsbild; das gilt für D3 und D4 (`Figuren.tsx`, Klasse `.fig-verdeckt`). Im D4-Lösungsbild sind bei der Frage nach Ecken alle acht Ecken markiert. Aufgabendaten bleiben unverändert. Sichtprüfung offen.
 - [ ] Keine Dekoration als zusätzliche Kante oder Fläche erscheinen lassen.
 - [ ] Tests und Sichtprüfung durchführen.
 
@@ -405,7 +411,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [ ] Räumliche Beziehungen aus einer eindeutigen Perspektive zeigen.
 - [ ] Links/rechts ist aus der Perspektive des Kindes klar.
 - [ ] „Zwischen“ hat genau zwei erkennbare Bezugspunkte.
-- [ ] Keine symmetrische oder mehrdeutige Anordnung verwenden.
+- [ ] Keine symmetrische oder mehrdeutige Anordnung verwenden. *Q-005 (Nina: Verwechslungspaare gehören dazu):* In knifflig enthält die Reihe jetzt immer Kreis+Kugel, Quadrat+Würfel oder Quadrat+Quader (implementiert, Test vorhanden, nicht visuell geprüft). Die Anordnung bleibt eindeutig, weil jede Figur genau einmal vorkommt.
 - [ ] Tests und Sichtprüfung durchführen.
 
 **Gemeinsame Abnahmekriterien D1–D5:**
@@ -483,6 +489,202 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 ---
 
+## 4a. Offene Fragen und To-dos (Stand 09.12.2026)
+
+Dieser Abschnitt sammelt, was Claude Code nicht allein entscheiden darf oder noch nicht prüfen konnte. Erledigte Punkte werden hier abgehakt, die Entscheidung wird in Abschnitt 2 als DEC-Eintrag übernommen.
+
+### An ChatGPT (UX/Creative Direction)
+
+| ID | Frage | Betrifft | Status |
+|---|---|---|---|
+| Q-001 | Sind gestrichelte verdeckte Kanten bei Würfel und Quader in D4 die gewünschte Darstellung? Alternativen: durchgezogene Kanten, Transparenz-Ansicht, Ecken-Markierungen. | EPIC-04 D4 | Entschieden (Nina, 09.12.2026): sichtbare Linien durchgezogen, verdeckte Kanten gestrichelt, gestrichelt erst bei Hinweisanfrage (Tipp). Umgesetzt, nicht verifiziert. |
+| Q-002 | Sollen die verdeckten Kanten auch in D3 (Körper erkennen) erscheinen oder nur in D4? Aktuell nur D4. | EPIC-04 D3/D4 | Entschieden: ebenfalls erst bei Hinweisanfrage, gilt für D3 und D4. Umgesetzt (Tipp im zweiten Versuch und Lösungsbild), nicht verifiziert. |
+| Q-003 | Soll die Lösung von D4 (Lösungsbild nach falscher Antwort) die Ecken oder Kanten farbig oder nummeriert markieren? Aktuell nur das Bild ohne Markierung. | EPIC-04 D4 | Entschieden: ja, wenn ohne großen Aufwand. Umgesetzt für D4: Lösungsbild zeigt verdeckte Kanten gestrichelt, bei der Frage nach Ecken sind alle acht Ecken markiert. Kanten und Flächen werden nicht nummeriert. Nicht verifiziert. |
+| Q-004 | D2 zeigt die Figur ohne Markierungen. Soll ein optionaler Zählhilfe-Modus (Ecken antippbar) eingeplant werden, oder bleibt D2 reine Eingabe? Das wäre ein neues Antwortmodell und braucht eine Produktentscheidung. | EPIC-04 D2 | Entschieden: ja. Umgesetzt als Zählhilfe im Tipp (zweiter Versuch): Ecken bzw. Seiten antippbar und markierbar, Zähler darunter; die Antwort wird weiter über das Zahlenfeld gegeben. Nicht verifiziert. |
+| Q-005 | D5 zeigt Kreis und Kugel in derselben Auswahlmenge. Ist das für Klasse 2 eindeutig genug, oder sollen 2D- und 3D-Figuren in D5 nicht gemischt werden? | EPIC-04 D5 | Entschieden: Verwechslungspaare gehören in D5. Umgesetzt für knifflig: die Reihe enthält immer Kreis+Kugel, Quadrat+Würfel oder Quadrat+Quader (Test ergänzt). Leicht und mittel bleiben zufällig und können solche Paare enthalten. Nicht verifiziert. |
+| Q-006 | DEV1: Freigabe der Motivliste in Abschnitt 4b (Auswahl, Anzahl, Stil) vor jeder Bildgenerierung. | EPIC-02 | Entschieden: Claude brainstormt (Abschnitt 4b, Erweiterung), ChatGPT setzt die Motive um. Freigabe der Prompts durch Nina bleibt Pflicht (Abschnitt 1.5). |
+| Q-007 | DEV2: redaktionelle Prüfung der Satz- und Wortlisten (Entwurf in `verbenDaten.ts`). | EPIC-03 | Entschieden: umsetzen. Redaktionelle Prüfung durch Claude durchgeführt, Ergebnis in Abschnitt 4f. Fachliche Freigabe durch Nina und Abgleich mit dem Jo-Jo-Material bleiben offen. |
+| Q-008 | DEV2/DEV3: Soll ein Satz mit Eigenname am Satzanfang (z. B. „Mia ...") in DEV3 weiter vorkommen, obwohl Großschreibung dort kein Verbhinweis sein darf? | EPIC-01 | Entschieden (Nina, 09.12.2026): Die Sätze mit Eigennamen am Anfang bleiben drin. Keine Änderung am Code. |
+| Q-009 | Auswahl und Inline-Wortauswahl werten sofort beim Tippen aus, Figurenkarten und Ziffernblock haben einen Prüfen-Schritt. Bleibt das fachbezogen oder soll vereinheitlicht werden (Abschnitt 4d)? | EPIC-05 | Entschieden: kann so bleiben. Die unterschiedlichen Muster (sofortige Auswertung bzw. Prüfen-Schritt) bleiben fachbezogen bestehen. |
+
+### An Nina (Product Owner)
+
+| ID | Frage | Status |
+|---|---|---|
+| Q-101 | Titel und Ausgabe des Jo-Jo-Materials nachreichen (DEC-013), damit Wort- und Satzlisten abgeglichen werden können. | Offen |
+| Q-102 | Abnahme der Preview auf dem Smartphone für DEV2, DEV3 und D4. | Offen |
+| Q-103 | Soll `deutsch` mit den bisher uncommitteten Änderungen jetzt committet werden? Claude committet nicht ohne Auftrag. | Offen |
+
+### Technische To-dos (Claude Code)
+
+- [ ] Produktionsbuild lokal oder per Vercel-Preview für die Änderungen vom 09.12.2026 (DEV2 Lückensatz, D4 verdeckte Kanten). In der Sandbox ist `vite build` nicht lauffähig (fehlende native Bindung); `npm test` (221 von 221) und `tsc -b` sind erfolgreich. Der Produktionsbuild gilt für alle Änderungen nach Commit `0ac5a45`, nicht nur für DEV2 und D4.
+- [ ] Sichtprüfung Smartphone-Hochformat für DEV2, DEV3 und D4 (benötigt laufende Preview).
+- [ ] Mathe D1–D5 und DEV1–DEV3: Regression-Baseline und Bestandsinventur abschließen (EPIC-00). Stand: Code-Inventur und Baseline in Abschnitt 4c dokumentiert; Sichtprüfung offen (Checkliste in 4e).
+- [x] Test ergänzen, der die Zahlen der Mathe-Aufgaben absichert (erledigt 09.12.2026: D1 Prompt gegen Karte, D2 Ecken und Seiten, D3 Körper gegen Beschreibung, D4 6/8/12 je Stufe, Eingabeart je Typ und Stufe stabil). Nicht abgedeckt: die Geometrie der SVG-Punkte selbst (Viereck konvex), da `Figuren.tsx` im Node-Testlauf nicht ladbar ist; per Handrechnung geprüft, nicht automatisiert.
+- [ ] Asset-Einbindung für DEV1: umgesetzt am 09.12.2026 (Visual `bild`, Alt-Text, Zuordnung, Tests); offen bleibt die Sichtprüfung. Platzhalterbilder gibt es nicht, es sind die von Nina gelieferten Bilder.
+- [ ] D3/D4 in `docs/DESIGN_SYSTEM.md` und `FEATURES.md` nachführen (Q-001 bis Q-004 sind entschieden; Eintrag erst nach Abnahme der Sichtprüfung).
+
+---
+
+## 4b. DEV1: Motivliste als Entwurf (Prompt-Freigabegate, nichts generiert)
+
+**Status:** Entwurf zur Prüfung durch Nina und ChatGPT. Es wurde kein Bild erzeugt (Abschnitt 1.5). Auswahlkriterium: Das Verb ist als einzelne Handlung eindeutig abbildbar, und ähnliche Verben (laufen, hüpfen, springen) stehen nicht zusammen in einer Aufgabe.
+
+**Gemeinsame Vorgaben für alle Motive (Vorschlag):**
+
+- Format: quadratisch, Einzelasset, später als WebP abgelegt; Hintergrund ruhig, nicht handlungsrelevant.
+- Perspektive: Seitenansicht, Figur vollständig sichtbar, Handlung im Mittelpunkt.
+- Stil: ein einheitlicher Mini-Stil für DEV1, freundliche flache Illustration mit klarer Kontur, passend zur Schlangenwelt, aber ohne neon-giftigen Glow.
+- Ausschlüsse: keine Schrift, keine Zahlen, keine Antwortoptionen, keine zweite erkennbare Handlung, keine Personen mit Gesicht in Nahaufnahme, keine Elemente, die ein Distraktor-Verb ebenfalls beschreiben könnte.
+
+| Nr. | Verb | Motiv und Handlung | Lernziel | Mögliche Verwechslung, die ausgeschlossen werden muss |
+|---|---|---|---|---|
+| M1 | schlafen | Schlange eingerollt mit geschlossenen Augen, ruhige Haltung, Mond im Hintergrund (kein „Z“ oder anderer Text im Bild) | Verb als Tätigkeit erkennen | „liegen“, „sitzen“ |
+| M2 | schwimmen | Schlange im Wasser, Kopf über der Wasseroberfläche, Wellenlinien | Verb erkennen | „baden“ (nur im Teich, ohne Badewanne und Badesachen darstellen) |
+| M3 | klettern | Gecko an einem Ast, eine Pfote greift nach oben | Verb erkennen | „laufen“, „sitzen“ |
+| M4 | fliegen | Vogel im Flug mit ausgebreiteten Flügeln vor Himmel | Verb erkennen | „springen“, „hüpfen“ |
+| M5 | lesen | Kind oder Schlange mit offenem Buch, Blick aufs Buch | Verb erkennen | „schreiben“ (kein Stift im Bild) |
+| M6 | essen | Schlange mit Apfel oder Maus vor dem Maul, Mund geöffnet | Verb erkennen | „trinken“ (kein Glas, keine Flüssigkeit) |
+| M7 | singen | Frosch mit offenem Maul und Notensymbolen (keine Buchstaben) | Verb erkennen | „quaken“ (daher nur eines der beiden Verben in der Aufgabe verwenden) |
+| M8 | tanzen | Zwei Figuren in Drehbewegung auf einer Wiese | Verb erkennen | „springen“, „hüpfen“ |
+
+**Brainstorm (Q-006, Nina: Claude brainstormt, ChatGPT setzt um; Stand 09.12.2026).** Alles Vorschläge, nichts davon ist freigegeben oder generiert.
+
+*Weitere Motive für einen Pool von 14 bis 16 Bildern:*
+
+| Verb | Motividee | Hinweis zur Eindeutigkeit |
+|---|---|---|
+| malen | Kind oder Gecko mit Pinsel vor einer Staffelei | Pinsel in der Hand, Farbe sichtbar; kein Buch oder Stift im Bild (sonst „schreiben“) |
+| trinken | Schildkröte oder Schlange am Wassernapf, Kopf gesenkt | Kein Essen im Bild (sonst „essen“) |
+| laufen | Kind rennt mit schwingenden Armen, beide Füße nie gleichzeitig am Boden | Kein Hindernis (sonst „springen“) |
+| springen | Frosch in der Luft über einem Stein | Deutlich vom Boden gelöst, kein Wasser (sonst „schwimmen“) |
+| summen | Biene im Flug mit kleinen Notensymbolen | Nur eines von „summen“ und „singen“ im Pool, sonst Verwechslung |
+| lachen | Kind mit offenem Mund und zusammengekniffenen Augen, Tränen der Freude vermeiden | Nicht mit „weinen“ vermischbar halten (keine Tränen) |
+| häuten | Schlange neben ihrer abgestreiften, blassen Haut | Haut klar als leere Hülle erkennbar |
+| baden | Kind in der Badewanne mit Schaum | Nicht gleichzeitig „schwimmen“ im Pool, sonst Verwechslung |
+
+*Verwechslungsgruppen, aus denen höchstens ein Verb im Bildpool stehen sollte:* laufen, springen, hüpfen; singen, summen, quaken; essen, trinken; schwimmen, baden; lesen, schreiben, malen. Das gilt vor allem, falls später Verben als Distraktoren genutzt werden.
+
+*Konzeptfrage (an ChatGPT):* DEV1 stellt heute die Frage „Welches Wort ist ein Verb?“ mit einem Verb und Nomen bzw. kleinen Wörtern als Optionen. Mit einem Bild muss der Aufgabentext festgelegt werden, zum Beispiel „Welches Wort sagt, was auf dem Bild passiert?“. Wichtig: Steht das Tier auch als Nomen in den Optionen (z. B. „Frosch“), beschreibt es ebenfalls das Bild. Vorschlag: Nomen-Distraktoren nie aus dem Bildmotiv ziehen.
+
+*Verben ohne eindeutiges Bild (zischen, züngeln, weinen, frieren, rufen ...):* Vorschlag A: DEV1 zieht nur aus Verben mit Bild (eigener Pool), die übrigen Verben bleiben in DEV2 und DEV3 in Sätzen. Vorschlag B: In knifflig gibt es Aufgaben ohne Bild. Vorschlag A ist technisch einfacher und vermeidet gemischte Darstellung; die Entscheidung liegt bei ChatGPT und Nina.
+
+*Prompt-Vorlage (zur Freigabe, nicht ausgeführt):* Motiv in einem Satz; Handlung als einzelne Pose; Seitenansicht, Figur vollständig; quadratisch; ruhiger einfarbiger heller Hintergrund; freundliche Kontur, wenige flache Farben; keine Schrift, Zahlen oder Zusatzobjekte, die ein anderes Verb nahelegen.
+
+*Technische Übergabe an ChatGPT für spätere Integration:* Dateien als eigenständige WebP-Einzelassets, quadratisch (Vorschlag 512 mal 512 Pixel), Dateigröße möglichst unter 60 kB, Namen nach dem Schema `verb-<grundform>.webp` unter `public/images/verben/`. Claude Code integriert und ergänzt Alt-Text und Test auf vollständige Zuordnung, sobald freigegebene Dateien vorliegen.
+
+**Offene Punkte zur Motivliste:**
+
+- Motive sind Vorschläge; Anzahl und Auswahl entscheidet Nina bzw. ChatGPT (Q-006).
+- Verben ohne eindeutiges Bild (zischen, züngeln, häuten, weinen im Detail) bleiben in DEV1 zunächst ohne Illustration oder werden nur im Bild mit sehr klarer Handlung aufgenommen. Das Verhalten für Verben ohne Bild muss vorab festgelegt werden, damit keine Aufgabe ohne Bild neben solchen mit Bild steht.
+- Der Lernumfang bleibt: genau ein Verb unter den Optionen (DEC-003, `genDEV1`).
+- Nach Freigabe: Dateinamen, Abmessungen und Einsatzort werden im Asset-Katalog (`docs/PHASE2_ASSETKATALOG.md`) dokumentiert.
+
+## 4c. Bestandsinventur (Codestand 09.12.2026, keine Sichtprüfung)
+
+**Regression-Baseline:** `npm test` 221 von 221 bestanden (gemessen am 09.12.2026; Ausgangswert 214, danach Geometrie-Tests, D5-Test und DEV1-Test ergänzt), `tsc -b` ohne Fehler. Golden-Test (`golden.test.ts`, Fixture `golden.fixture.json`) deckt Aufgabenlisten für Mix-, Knobel-, Buch- und Themenrunden ab; D und DEV sind nicht im Mix. Produktionsbuild nur auf dem Mac oder per Vercel prüfbar.
+
+**Bildassets (`public/images`):** Logo (`logo.webp`, `logo/`), Schlangen-Stufen und Gefühlszustände (`snake/app`, Baby, Kleinkind, Kind, Teen, Erwachsen), Shop-Objekte (`snake/app/shop`, laut Asset-Katalog 45 WebP). **Für die Lernaufgaben gibt es keine Illustrationen**: weder für DEV1 noch für DEV2, DEV3 oder Mathe D. Geometrie wird vollständig als SVG-Komponente (`src/ui/Figuren.tsx`) gezeichnet, Sätze als Text. Der Asset-Katalog (`docs/PHASE2_ASSETKATALOG.md`) enthält bisher keine Verben-Motive.
+
+**Betroffene Dateien je Arbeitspaket:**
+
+| Paket | Logik | Darstellung | Tests |
+|---|---|---|---|
+| EPIC-01 DEV3 | `verben.ts`, `verbenDaten.ts` | `TaskView.tsx` (`WoerterSatz`), `index.css` (`.satzkarte`, `.satztext`, `.wort-im-satz`) | `verben.test.ts`, `designSystem.test.ts` |
+| EPIC-02 DEV1 | `verben.ts`, `verbenDaten.ts` (später Asset-Zuordnung) | `Visuals.tsx` (neuer Visual-Typ erst nach Freigabe) | `verben.test.ts` |
+| EPIC-03 DEV2 | `verben.ts`, `tasks.ts` (Visual `luecke`) | `Visuals.tsx` (`LueckenSatz`), `index.css` (`.luecke`) | `verben.test.ts` |
+| EPIC-04 D1–D5 | `raumform.ts` | `Figuren.tsx`, `Visuals.tsx`, `TaskView.tsx` (`FigurenKarten`), `index.css` (`.figur*`) | `raumform.test.ts` |
+| EPIC-05 Designsystem | | `docs/DESIGN_SYSTEM.md` | `designSystem.test.ts` |
+
+## 4d. Zustandsmatrix der Aufgabenmuster (Ist-Stand aus dem Code)
+
+| Muster | Komponente | Genutzt von | Antwortart | Ausgewählt | Deaktiviert |
+|---|---|---|---|---|---|
+| Auswahlknöpfe | `Auswahl` (`.auswahl`, `.knopf.gross`) | DEV1, DEV2, D3 (leicht, mittel), D5 | `choice`, sofortige Auswertung beim Tippen | kein eigener Zustand, Antwort wird sofort abgegeben | nein |
+| Figurenkarten | `FigurenKarten` (`.figurenkarte`) | D1, D3 (knifflig) | `figuren`, Auswahl und dann Prüfen | `.gewaehlt` mit dickerer Kontur und Haken (nicht nur Farbe) | Prüfen-Knopf ohne Auswahl |
+| Ziffernblock | `Ziffernblock` | D2, D4 | `number`, Eingabe und dann Prüfen | aktives Feld `.anzeige.aktiv` | Prüfen-Knopf ohne Eingabe |
+| Inline-Satz | `WoerterSatz` (`.wort-im-satz`) | DEV3 | `woerter`, sofortige Auswertung beim Tippen | kein eigener Zustand | nein |
+| Lückensatz | `LueckenSatz` (`.luecke`) plus `Auswahl` | DEV2 | `choice` | Lücke gefüllt im Lösungsbild (`.luecke.gefuellt`) | nein |
+| Tipp | `.hinweis` in `TaskView` | alle Typen | erscheint nur im zweiten Versuch (`attempt === 2`) | | |
+| Tipp-Zusätze in Mathe D | `FigurenReihe` (`verdeckt`, `zaehlhilfe`) | D2 (Zählhilfe), D3 und D4 (gestrichelte verdeckte Kanten) | nur im Tipp (zweiter Versuch) | D2: markierte Ecken bzw. Seiten (`.zaehl-punkt.markiert`, `.zaehl-seite.markiert`) | |
+| Lösungsbild | `LoesungsBild` in `Visuals.tsx` | Aufgaben mit Zahlen- oder Figurenvisual | | | |
+
+**Noch nicht geprüft:** Richtig-/Falsch-Rückmeldung und Übergang zur nächsten Aufgabe (liegen in `Round.tsx`), Fokuszustand der Wort-Buttons, Reduced-Motion-Verhalten der neuen Elemente (global gilt `prefers-reduced-motion` in `index.css`). Diese Zeilen vor der Konsolidierung in EPIC-05 ergänzen.
+
+**Auffälligkeit zur Prüfung (Q-009, an ChatGPT):** Auswahl und Inline-Wortauswahl werten sofort beim Tippen aus, Figurenkarten und Ziffernblock haben einen Prüfen-Schritt. Beide Muster sind bewusst vorhanden; EPIC-05 muss festlegen, ob das fachbezogen bleibt oder vereinheitlicht werden soll.
+
+## 4e. Checkliste Sichtprüfung (Smartphone-Hochformat)
+
+Zu prüfen in der Vercel-Preview, mindestens bei 360 px und 390 px Breite, danach Tablet und Desktop. Ergebnis je Zeile mit Datum und Prüfer eintragen.
+
+| Aufgabe | Standard | Auswahl | Richtig | Falsch + Tipp | Lösungsbild | Fokus (Tastatur) |
+|---|---|---|---|---|---|---|
+| DEV1 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| DEV2 (Lücke, Optionen) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| DEV3 (Satz, Umbruch bei langen Sätzen) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| D1 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| D2 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| D3 (leicht, mittel, knifflig) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| D4 (verdeckte Kanten gut erkennbar, Strichstärke) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| D5 (fünf Figuren in einer Zeile) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+Zusätzlich prüfen: Tipp wiederholt nicht den Aufgabentext (DEV2), Satzzeichen und Wortumbrüche (DEV3), Figuren ohne Verzerrung und gut erkennbar (D1 bis D5), Touch-Ziele mindestens 44 px, Reduced Motion, vorhandene Spielstände laden ohne Fehler.
+
+## 4f. Redaktionelle Prüfung der Wort- und Satzlisten (Q-007, Claude, 09.12.2026)
+
+Geprüft wurden `VERBEN`, `NOMEN`, `KLEINWOERTER`, `NAMEN` und `VERB_SAETZE` in `verbenDaten.ts` sowie die Generatoren `genDEV1` bis `genDEV3` in `verben.ts`. Das ist eine redaktionelle Vorprüfung, keine fachliche Freigabe und kein Abgleich mit dem Jo-Jo-Material.
+
+**Ergebnis: keine inhaltlichen Korrekturen nötig.** Alle 29 Sätze sind grammatisch korrekt, haben genau ein Verb und sind kindgerecht. Es gibt keine doppelten Wörter in den Verb- und Nomenlisten. Die Satzlängen passen zu den Stufen (kurz 11, mittel 10, lang 8 Sätze).
+
+**Beobachtungen zur Entscheidung (ohne Änderung am Code):**
+
+1. **Großbuchstaben verraten das Verb in DEV1 (Korrektur der ersten Fassung dieses Punkts).** Vorher: Stufe 1 hatte ein kleines Verb neben zwei großen Nomen (Verb eindeutig erkennbar, gewollt), Stufe 2 zwei kleine Wörter (Verb oder ein Kleinwort), Stufe 3 vier kleine Wörter. Stufe 3 war damit bereits unkritisch, nur Stufe 2 war knapp. Q-010 ist umgesetzt: Stufe 2 hat jetzt ein Nomen und zwei Kleinwörter (drei kleine Wörter, vier Optionen), Stufe 3 bleibt bei vier kleinen Wörtern (fünf Optionen). Adjektive als zusätzliche kleine Distraktoren wurden nicht eingeführt, weil das ein neuer Inhalt wäre.
+2. **Eigennamen am Satzanfang.** 8 von 29 Sätzen beginnen mit einem Eigennamen (siehe Q-008: Sätze bleiben bewusst unverändert).
+3. **Wenige Sätze für leichte Stufe.** Es gibt nur 11 kurze Sätze für DEV2 und DEV3 in Stufe 1; Wiederholungen kommen schnell. Mehr Sätze sollten erst nach Abgleich mit dem Jo-Jo-Material (Q-101) ergänzt werden, damit nichts doppelt erarbeitet wird.
+4. **Kontextfreie Tiere.** „Das Krokodil schwimmt im Teich“ ist zoologisch ungewöhnlich, aber kindgerecht und eindeutig; bei Bedarf „im Wasser“ verwenden.
+5. **DEV2 „Am Morgen ...“.** „Morgen“ ist als Lücke eindeutig, weil „Am“ davorsteht; das Wort „morgen“ klein existiert zwar, passt hier aber nicht. Kein Eingriff nötig.
+6. **Verben nicht in der Verbliste.** Die Sätze nutzen „bellt“ und „gähnt“; „bellen“ und „gähnen“ stehen nicht in `VERBEN` und tauchen daher nie in DEV1 auf. Unkritisch, aber relevant für den späteren Bildpool (Abschnitt 4b).
+
+| ID | Frage | Betrifft | Status |
+|---|---|---|---|
+| Q-010 | Sollen in DEV1 Stufe 2 und 3 mehr kleingeschriebene Wörter vorkommen, damit die Großschreibung nicht verrät, was das Verb ist? | EPIC-02 | Entschieden (Nina: „klingt gut, passe das an“) und umgesetzt: Stufe 2 mit drei kleinen Wörtern, Stufe 3 unverändert; Test ergänzt. Offene Folgefrage Q-011: Sollen Adjektive als kleine Distraktoren aufgenommen werden? |
+| Q-011 | Sollen Adjektive (z. B. „groß“, „schnell“) als zusätzliche kleingeschriebene Distraktoren in DEV1 aufgenommen werden? Das wäre ein neuer Inhalt und ist bisher nicht Teil des DEUTSCH_KONZEPT. | EPIC-02 | Offen |
+
+---
+
+## 4g. Realitätsabgleich der Roadmap (09.12.2026)
+
+Diese Prüfung hat die Aussagen der Roadmap gegen Code, Tests, Git und Dokumente abgeglichen. Gelesen wurden `TaskView.tsx`, `Figuren.tsx`, `Visuals.tsx`, `verben.ts`, `verbenDaten.ts`, `raumform.ts`, die zugehörigen Tests, `index.css` (Satzkarte, Lücke, Figuren), `config.ts`, `git log` und `git status`. Nicht möglich war alles, was die laufende App oder den Vercel-Build braucht.
+
+| Aussage | Befund |
+|---|---|
+| DEV3 ist auf `deutsch` committet | Bestätigt. `git log origin/deutsch..HEAD` ist leer, die DEV3-Commits `ab59840` bis `1fedacc` liegen auch auf `origin/deutsch`. |
+| DEV3 rendert Inline-Wortbuttons, Punkt nicht antippbar, 44 px Höhe, Fokusrahmen | Bestätigt im Code (`WoerterSatz`, `.wort-im-satz` mit `min-height: 44px` und `:focus-visible`; Punkt mit `aria-hidden`). Breite der Wortfläche ist nicht auf 44 px garantiert. |
+| Vercel-Preview READY, HTTP 200 | Nicht geprüft. Bericht aus früherer Sitzung, hier nicht abgefragt. |
+| DEV2-Lückensatz implementiert | Bestätigt im Code und in den Tests. Nicht committet. |
+| Sternkriterien DEV stimmen mit `config.ts` überein | Bestätigt durch die Tests `DEV-Sterne: ...`; die Konfiguration gilt global. |
+| Mathe D1–D5: Zahlen, Antworten und Auswahl sind korrekt | Per Test bestätigt (D1 Prompt gegen Karte, D2 Ecken und Seiten, D3, D4 mit 6, 8, 12). Die SVG-Geometrie (Viereck konvex) wurde nur von Hand nachgerechnet. |
+| Verdeckte Kanten, Ecken-Markierung, Zählhilfe (D2 bis D4) | Im Code vorhanden und mit `tsc` geprüft. Per Test nicht abgedeckt, weil `Figuren.tsx` im Node-Testlauf nicht lädt. Nicht visuell geprüft. |
+| D5 Verwechslungspaare | Bestätigt durch Test (300 Seeds, alle drei Paare kommen vor). |
+| DEV1-Anpassung (Q-010) | Bestätigt durch Test: Stufe 1 hat 1, Stufe 2 hat 3, Stufe 3 hat 4 kleingeschriebene Optionen. |
+| `npm test` und `tsc -b` | 221 von 221 bestanden, `tsc -b` ohne Fehler (am 09.12.2026 gelaufen). |
+| Produktionsbuild (`vite build`) | Nicht gelaufen. In der Sandbox fehlt die native Bindung. |
+| Sichtprüfung Smartphone, Tablet, Desktop | Nicht gelaufen. Checkliste in 4e. |
+
+**Gefundene Abweichungen und was damit passiert ist:**
+
+1. `FEATURES.md` sagte, die DEV-Sternkriterien seien nicht freigegeben. Das widersprach `REWARD_SYSTEM.md` (Abschnitt 4.1, Freigabe durch Nina am 09.12.2026). Angeglichen an die Freigabe; die Kriterien für Mathe A bis D bleiben als nicht freigegeben vermerkt.
+2. In der Roadmap stand bei EPIC-01, `npm test` sei nicht ausgeführt worden, zwei Zeilen darunter, er sei erfolgreich gelaufen. Der erste Satz ist korrigiert.
+3. Die Fortschrittsübersicht nannte EPIC-04 „nicht begonnen“, obwohl Teile umgesetzt sind; EPIC-00-Punkte waren offen, obwohl Inventur und Baseline vorliegen. Beides angepasst.
+4. Mein eigener Befund 1 in 4f war zu pauschal (Stufe 3 war nie kritisch). Korrigiert.
+5. Testzahlen in der Roadmap (214, 219) sind auf den aktuellen Stand 221 gesetzt, historische Einträge im Änderungsprotokoll bleiben als Stand zum jeweiligen Zeitpunkt stehen.
+
+**Nicht committet (Stand dieser Prüfung):** Alle Änderungen nach `0ac5a45`. Das sind DEV2 (Lückensatz), die Tests und Anpassungen für DEV1 und Mathe D, die UI-Änderungen in `Figuren.tsx`, `TaskView.tsx`, `Visuals.tsx`, `index.css` sowie die Dokumentänderungen. Ein Commit erfolgt erst auf Ninas Auftrag (Q-103).
+
+**Bekannte Grenzen der Umsetzung:** Zählhilfe-Touchziele haben Radius 14 in einer 100er-ViewBox. Bei der Figurenhöhe von 80 bis 140 px (`clamp` in `.figur`) sind das rechnerisch etwa 11 bis 20 px Radius, also teils unter dem Zielmaß von 44 px Durchmesser. Das muss auf dem Smartphone geprüft und gegebenenfalls vergrößert werden. Die Zählhilfe zeigt nur die Anzahl der Markierungen, sie prüft nicht, ob alle Ecken markiert wurden.
+
+---
+
 ## 5. Inhaltliche Leitplanken und redaktionelle Qualität
 
 ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der Wortlisten, Sätze und Aufgabenformulierungen. Das ersetzt keine spätere Abstimmung mit dem Unterrichtsmaterial, verhindert aber, dass offensichtlich mehrdeutige oder sprachlich fehlerhafte Beispiele in die App gelangen. Der genaue Titel und die Ausgabe des Jo-Jo-Materials sind noch offen; gemäß DEC-013 blockiert das die Arbeit mit den vorhandenen Entwürfen nicht.
@@ -537,11 +739,11 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
-| EPIC-00 Anforderungen und Bestand | In Arbeit | Bestandsaufnahme erledigt; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2 und Testausführung offen |
-| EPIC-01 DEV3 | Visuell abgenommen; technische Verifikation offen | Nina hat DEV3 visuell abgenommen; automatisierte Tests und technische Nachweise noch offen |
-| EPIC-02 DEV1 | Motivkonzept freigegeben; Produktion läuft | 20 Verben und Figurenregeln freigegeben; Einzelassets und Integration offen |
-| EPIC-03 DEV2 | Offen | Nicht begonnen |
-| EPIC-04 Mathe D1–D5 | Offen | Nicht begonnen |
+| EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, Baseline (228 von 228) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
+| EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; `npm test` und `tsc -b` erfolgreich; Produktionsbuild offen |
+| EPIC-02 DEV1 | Implementiert | Motivkonzept freigegeben (Nina); 31 Bilder und 4 Pergamenttafeln eingebunden, Zuordnung und Tests (228 von 228, `tsc -b` ohne Fehler); Sichtprüfung und Produktionsbuild offen. Prompt-Freigabe: Bilder wurden laut Nina anhand der Prompt-Datei erzeugt. |
+| EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, `npm test` und `tsc -b` erfolgreich, redaktionelle Vorprüfung ohne Befund; Sichtprüfung und Produktionsbuild offen |
+| EPIC-04 Mathe D1–D5 | In Arbeit | Code geprüft; implementiert (nicht visuell geprüft): verdeckte Kanten in D3/D4 im Tipp, Ecken-Markierung im D4-Lösungsbild, D2-Zählhilfe, D5-Verwechslungspaare in knifflig; Zahlen-Tests ergänzt; Sichtprüfung offen |
 | EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
 | EPIC-06 Assets und Gesamt-QA | Offen | Abhängig von Freigaben und Implementierung |
 
@@ -552,6 +754,11 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 | 09.12.2026 | Erstfassung nach Abstimmung mit Nina. DEV1–DEV3, Mathe D1–D5, Sternkriterien, Prompt-Freigabe, Rollen, Branch-Schutz, Out-of-Scope und Abnahmeregeln festgehalten. |
 | 09.12.2026 | Sternkriterien DEV zusätzlich in `docs/REWARD_SYSTEM.md` und `docs/DEUTSCH_KONZEPT.md` als freigegeben dokumentiert. |
 | 09.12.2026 | EPIC-00-Bestandsaufnahme ergänzt: Mathe D1–D5, Assets/Designvorlagen, Regression-/Golden-Testbestand und Dateiabhängigkeiten geprüft; DEV-Kompetenztests ergänzt und `config.ts`-Kommentar präzisiert. |
+| 09.12.2026 | Claude: Mathe-D1–D5-Bestand gegen die Kriterien geprüft (Code, keine Sichtprüfung); D4 zeigt verdeckte Kanten gestrichelt als Vorschlag (EPIC-04). `npm test` 214 von 214 und `tsc -b` erfolgreich (Stand zum Zeitpunkt dieser Änderung); `vite build` in der Sandbox nicht ausführbar (fehlende native Bindung), Produktionsbuild daher offen. |
+| 09.12.2026 | Claude: Fragen an ChatGPT und Nina (Abschnitt 4a), DEV1-Motivliste als Entwurf (4b, nichts generiert), Bestandsinventur (4c), Zustandsmatrix (4d), Checkliste Sichtprüfung (4e); fünf Geometrie-Tests ergänzt, `npm test` 219 von 219 und `tsc -b` erfolgreich. |
+| 09.12.2026 | Nina entscheidet Q-001 bis Q-009 (siehe Abschnitt 4a). Claude setzt um: verdeckte Kanten nur im Tipp und Lösungsbild für D3 und D4, Ecken-Markierung im D4-Lösungsbild, Zählhilfe in D2, Verwechslungspaare in D5 knifflig, redaktionelle Prüfung der Wort- und Satzlisten (4f, keine Korrektur), DEV1-Brainstorm (4b). Die Tests laufen mit 220 von 220 und `tsc -b` ohne Fehler; Produktionsbuild und Sichtprüfung offen. |
+| 09.12.2026 | Nina: Q-008 (Sätze bleiben) und Q-010 (DEV1 anpassen). Claude: DEV1 Stufe 2 mit drei kleinen Wörtern, Test ergänzt; Realitätsabgleich der Roadmap gegen Code, Tests und Git (Abschnitt 4g), Statuswerte, Testzahlen und eine Abweichung in `FEATURES.md` korrigiert. `npm test` 221 von 221, `tsc -b` ohne Fehler. |
+| 09.12.2026 | Nina entscheidet: DEV1 nur mit Bildverben, Tafel wechselt reproduzierbar, mehrdeutige Motive bekommen ein festes Verb. Claude: 31 Bilder und 4 Tafeln nach `public/images/` kopiert (Originale in `assets/eingang/` bleiben), `verbenBilder.ts`, Visual `bild`, `genDEV1` umgestellt, 7 neue Tests, Asset-Katalog 4a. `npm test` 228 von 228, `tsc -b` ohne Fehler; Produktionsbuild und Sichtprüfung offen. |
 
 
 | 09.12.2026 | Nina hat DEV3 visuell abgenommen. Roadmap-Status angepasst: DEV3-Sichtprüfung geschlossen; DEV1/DEV2-Sichtprüfung und Ausführung der automatisierten Tests bleiben offen. |
