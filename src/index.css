@@ -939,3 +939,61 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
 .figurenkarte:active { transform: translateY(2px); }
 .figurenkarte.gewaehlt { border-width: 6px; border-color: var(--color-deep-forest); }
 .figurenkarte .haken { position: absolute; top: var(--space-1); right: var(--space-2); min-width: var(--space-6); font-weight: 700; color: var(--color-deep-forest); }
+
+
+/* DEV3: Inline-Wortauswahl in einer ruhigen Satzkarte */
+.satzkarte {
+  width: 100%;
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  border-radius: var(--radius-card);
+  background: var(--surface-content);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+.satztext {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.2vw, 1.75rem);
+  line-height: 1.9;
+  font-weight: 600;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.satzwort {
+  display: inline;
+  white-space: nowrap;
+}
+.wort-im-satz {
+  display: inline-block;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wort-im-satz:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.wort-im-satz:active {
+  background: var(--effect-detail-rgba-0-200-83-12);
+}
+.wort-im-satz:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  background: var(--color-info-soft);
+}
+@media (max-width: 360px) {
+  .satzkarte { padding: var(--space-3); }
+  .satztext { font-size: 1.25rem; line-height: 1.85; }
+}
