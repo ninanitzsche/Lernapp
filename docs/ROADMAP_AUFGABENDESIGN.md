@@ -150,7 +150,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Ziel:** Vor Änderungen den Ist-Zustand und die Schutzgrenzen kennen.
 
-**Status:** In Arbeit – Dokumentationsbasis erstellt; technischer Abgleich noch offen.  
+**Status:** In Arbeit – Dokumentationsbasis erstellt; Zahlenwerte im Code abgeglichen, Test- und Kommentarprüfung offen.  
 **Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
 
 - [x] DEC-001 bis DEC-012 aus dem Gespräch in dieser Roadmap festhalten.
@@ -159,6 +159,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [ ] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen.
 - [ ] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren.
 - [ ] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen.
+- [x] Aktuelle Werte in `src/logic/config.ts` mit den freigegebenen DEV-Sternkriterien vergleichen: Zahlenwerte stimmen überein; die Konfiguration ist derzeit global.
+- [ ] Claude prüft die zugehörigen Kompetenztests und korrigiert bei Bedarf den Kommentar in `config.ts`, der die Werte pauschal als nicht freigegeben bezeichnet. Dabei muss sichtbar bleiben, dass die neue fachliche Freigabe DEV betrifft und keine neue Entscheidung für andere Lernfelder ist.
 - [ ] Für jedes Arbeitspaket die betroffenen Dateien und technischen Abhängigkeiten ergänzen.
 
 **Abnahmekriterien:**
@@ -469,7 +471,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
-| EPIC-00 Anforderungen und Bestand | In Arbeit | Dokumentation vorhanden; technischer Bestandsabgleich offen |
+| EPIC-00 Anforderungen und Bestand | In Arbeit | Dokumentation vorhanden; Sternwerte im Code abgeglichen, restlicher Bestands- und Testabgleich offen |
 | EPIC-01 DEV3 | Offen | Nicht begonnen |
 | EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
