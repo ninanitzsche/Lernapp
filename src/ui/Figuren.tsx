@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import type { FigurId, FigurRef } from '../logic/tasks.ts'
+import { ZAEHLHILFE_MASSE } from '../logic/zaehlhilfe.ts'
 
 type Punkt = [number, number]
 
@@ -116,19 +117,19 @@ function ZaehlFigur({ figur, variante, art, nr, markiert, wechsel, label }: {
     onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wechsel(`${nr}:${k}`) } },
   })
   return (
-    <svg className="figur" viewBox="0 0 100 100" role="group" aria-label={label}>
+    <svg className="figur zaehl-figur" viewBox="0 0 100 100" role="group" aria-label={label}>
       <polygon className="fig-flaeche" points={alsText(punkte)} />
       {punkte.map(([x, y], k) => {
         const [x2, y2] = punkte[(k + 1) % punkte.length]
         const an = markiert.has(`${nr}:${k}`)
         return art === 'ecken' ? (
           <g key={k} className="zaehl-ziel" aria-label={`Ecke ${k + 1} markieren`} {...ziel(k)}>
-            <circle className="zaehl-treffer" cx={x} cy={y} r={14} />
+            <circle className="zaehl-treffer-ecke" cx={x} cy={y} r={ZAEHLHILFE_MASSE.eckenRadius} />
             <circle className={an ? 'zaehl-punkt markiert' : 'zaehl-punkt'} cx={x} cy={y} r={an ? 8 : 6} />
           </g>
         ) : (
           <g key={k} className="zaehl-ziel" aria-label={`Seite ${k + 1} markieren`} {...ziel(k)}>
-            <line className="zaehl-treffer" x1={x} y1={y} x2={x2} y2={y2} />
+            <line className="zaehl-treffer-seite" x1={x} y1={y} x2={x2} y2={y2} strokeWidth={ZAEHLHILFE_MASSE.seitenBreite} />
             {an && <line className="zaehl-seite markiert" x1={x} y1={y} x2={x2} y2={y2} />}
           </g>
         )
@@ -143,6 +144,7 @@ const KOERPER: FigurId[] = ['kugel', 'wuerfel', 'quader']
 export function FigurenReihe({ items, verdeckt = false, eckenMarkieren = false, zaehlhilfe }: { items: FigurRef[] } & Zusatz & { zaehlhilfe?: 'ecken' | 'seiten' }) {
   const [markiert, setMarkiert] = useState<ReadonlySet<string>>(new Set())
   const wechsel = (s: string) => setMarkiert((alt) => { const neu = new Set(alt); if (neu.has(s)) neu.delete(s); else neu.add(s); return neu })
+  const gesamt = zaehlhilfe ? items.reduce((summe, it) => summe + (eckpunkte(it.figur, it.variante)?.length ?? 0), 0) : 0
   return (
     <div className="figuren" role="group" aria-label="Figuren von links nach rechts">
       {items.map((it, i) => {
@@ -152,7 +154,7 @@ export function FigurenReihe({ items, verdeckt = false, eckenMarkieren = false, 
           : <Figur key={i} {...it} verdeckt={verdeckt} eckenMarkieren={eckenMarkieren} label={label} />
       })}
       {zaehlhilfe && (
-        <p className="zaehl-stand" aria-live="polite">{zaehlhilfe === 'ecken' ? 'Markierte Ecken' : 'Markierte Seiten'}: {markiert.size}</p>
+        <p className="zaehl-stand" aria-live="polite">{zaehlhilfe === 'ecken' ? 'Markierte Ecken' : 'Markierte Seiten'}: {markiert.size} von {gesamt}</p>
       )}
     </div>
   )
