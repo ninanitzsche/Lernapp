@@ -105,8 +105,27 @@ Nico hat fünf Entwicklungsstufen:
 - Ein Denkimpuls darf weiterhin zum Kompetenznachweis beitragen.
 - Eine angezeigte Lösung ist kein selbstständiger Kompetenznachweis. Eine spätere selbstständige Lösung kann ihn erbringen.
 - Fehler oder ein später sinkender Kompetenzstand nehmen bereits verdiente Sterne nicht weg.
-- Die konkreten Teilkompetenzen und Nachweiskriterien jedes einzelnen Sterns werden fachlich je Lernfeld festgelegt. Solange sie nicht freigegeben sind, dürfen keine Schwellen oder Bewertungsregeln erfunden werden. **Dokumentierte Ausnahme (Entscheidung des Projektinhabers, 25.11.2026):** Die vorhandenen Startwerte in `CONFIG.kompetenz` bleiben vorläufig bestehen, bis die fachliche Freigabe vorliegt. Sie sind keine freigegebene Produktregel, werden wie die Ampel im Praxistest nachgeschärft und dürfen nicht stillschweigend geändert werden.
+- Die konkreten Teilkompetenzen und Nachweiskriterien jedes Sterns werden fachlich je Lernfeld festgelegt. Solange sie nicht freigegeben sind, dürfen keine Schwellen oder Bewertungsregeln erfunden werden. **Freigegebene Ausnahme (Entscheidung Nina, 09.12.2026):** Für das Lernfeld Deutsch `DEV – Verben` gelten die in Abschnitt 4.1 dokumentierten fünf Sternkriterien. Für alle anderen neuen Lernfelder bleibt eine eigene fachliche Freigabe erforderlich. Bestehende Startwerte in `CONFIG.kompetenz` sind nur dort Produktregel, wo sie ausdrücklich freigegeben und hier dokumentiert sind.
 - Die Grundlage des regulären Kompetenzfortschritts bleiben mittlere Aufgaben. Knobelaufgaben geben mehr Futter, ersetzen aber keine Grundlagen.
+
+### 4.1 Freigegebene Kriterien: Deutsch – Lernfeld Verben (DEV)
+
+Nina hat diese fünf Stufen am 09.12.2026 ausdrücklich freigegeben. Sie gelten ausschließlich für das Lernfeld DEV und werden nicht automatisch auf weitere Deutsch-Lernfelder übertragen.
+
+| Stern | Schwierigkeit | Aufgabentypen | Treffer im ersten Versuch | Abgeschlossene Runden |
+|---|---|---:|---:|---:|
+| 1 | leicht | mindestens 2 von 3 | 4 | 2 |
+| 2 | leicht | alle 3 | 6 | 3 |
+| 3 | mittel | mindestens 2 von 3 | 5 | 3 |
+| 4 | mittel | alle 3 | 8 | 4 |
+| 5 | mittel | alle 3 | 14 | 6 |
+
+- Die drei aktuellen Aufgabentypen DEV1, DEV2 und DEV3 bilden die Typenbasis.
+- Treffer zählen nur bei richtiger Lösung im ersten Antwortversuch.
+- Der Denkimpuls bleibt gemäß der allgemeinen Regel in Abschnitt 4 zulässig und schließt einen Kompetenznachweis nicht aus.
+- Die geforderte Typenvielfalt und Rundenzahl müssen ebenfalls erfüllt sein; Sterne werden nacheinander vergeben.
+- Knifflige Aufgaben sind freiwilliger Bonus und für keinen Stern erforderlich.
+- Die technische Übereinstimmung dieser Kriterien mit `src/logic/config.ts` und `src/logic/kompetenz.ts` ist separat zu verifizieren. Bis dahin ist die fachliche Produktentscheidung freigegeben, die Implementierungsabnahme aber offen.
 
 ## 5. Münzen – Terrarium-Währung
 
