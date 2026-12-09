@@ -2,12 +2,11 @@
 // `public/images/hintergruende/`. Dateinamen sind stabil und tragen die Bild-ID (a_01 ...) aus der Eingangsablage `assets/eingang/`.
 //
 // Regeln für die Zuordnung:
-// - Jedes Bild gehört zu genau einem Verb. Bei Motiven, die zwei Handlungen zeigen (tanzenHuepfen, niesenHusten, singenFliegen,
-//   schwimmenTauchen), steht hier die Entscheidung. Das ist unkritisch, weil DEV1 immer nur ein Verb unter den Optionen hat.
-// - `nomenAusschluss` nennt Nomen aus `NOMEN`, die das Bild zeigt. Sie werden in DEV1 nicht als Distraktor gezogen, damit nicht
-//   ein Wort, das auf dem Bild zu sehen ist, wie eine zweite richtige Antwort wirkt.
-// - `alt` beschreibt, was zu sehen ist, ohne das Verb zu nennen (Roadmap 5.1: Bildtexte dürfen die Antwort nicht verraten).
-// STATUS: ENTWURF der Zuordnung, die Auswahl der Verben bei den vier mehrdeutigen Motiven ist von Nina zu bestätigen.
+// - Der aktive DEV1-Pool entspricht exakt den 20 freigegebenen Motiven aus CHATGPT_PROMPTS_LERNBILDER.md §8.1.
+// - Die übrigen gelieferten Bilder bleiben im Repository, sind aber ausdrücklich nicht Teil des Aufgabenpools.
+// - `dateiVerb` dokumentiert historische Dateinamen, deren Motivbezeichnung vom didaktisch gewählten Verb abweicht.
+// - `nomenAusschluss` verhindert, dass sichtbare Nomen als zweite richtige Antwort wirken.
+// - `alt` beschreibt das Bild, ohne das gesuchte Verb zu verraten.
 
 export interface VerbBild {
   /** Bild-ID aus der Eingangsablage, zum Beispiel "a_01". */
@@ -16,6 +15,8 @@ export interface VerbBild {
   datei: string
   /** Das Verb in der Grundform, klein geschrieben. Muss in `VERBEN` stehen. */
   verb: string
+  /** Historische Motivbezeichnung im Dateinamen, falls sie vom didaktischen Verb abweicht. */
+  dateiVerb?: string
   /** Nomen aus `NOMEN`, die auf dem Bild zu sehen sind. */
   nomenAusschluss: readonly string[]
   /** Beschreibung für Screenreader. Nennt nicht das gesuchte Verb. */
@@ -23,6 +24,27 @@ export interface VerbBild {
 }
 
 const KIND = ['Kind']
+
+/** Die verbindliche DEV1-Auswahl aus docs/CHATGPT_PROMPTS_LERNBILDER.md §8.1. */
+export const DEV1_FREIGEGEBENE_VERBEN: readonly string[] = [
+  'lesen', 'schlafen', 'essen', 'weinen', 'lachen', 'tanzen', 'tragen', 'sitzen', 'niesen', 'frieren',
+  'schwitzen', 'schreiben', 'hüpfen', 'summen', 'quaken', 'fliegen', 'tauchen', 'piepsen', 'muhen', 'blöken',
+]
+
+/** Gelieferte Dateien, die vorerst nicht zum freigegebenen 20er-Pool gehören. Sie bleiben als Assets erhalten. */
+export const DEV1_ZURUECKGESTELLTE_BILDER: readonly string[] = [
+  'a_16_singenFliegen_vogel.webp',
+  'b_01_schlafen_katze-korb.webp',
+  'b_02_liegen_hund-ball.webp',
+  'b_03_lesen_junge-buch.webp',
+  'b_04_schwimmen_ente-teich.webp',
+  'b_06_essen_maedchen-apfel.webp',
+  'b_07_tragen_junge-kiste.webp',
+  'b_08_summen_biene-blume.webp',
+  'b_10_muhen_kuh-weide.webp',
+  'b_11_lachen_junge.webp',
+  'b_12_schlafen_schlange-eingerollt.webp',
+]
 
 export const VERB_BILDER: readonly VerbBild[] = [
   { id: 'a_01', datei: 'a_01_lesen_maedchen-buch.webp', verb: 'lesen', nomenAusschluss: [...KIND, 'Buch'], alt: 'Ein Mädchen mit lockigem Haar schaut in ein aufgeschlagenes Buch.' },
@@ -39,23 +61,12 @@ export const VERB_BILDER: readonly VerbBild[] = [
   { id: 'a_12', datei: 'a_12_schreiben_junge-stift.webp', verb: 'schreiben', nomenAusschluss: [...KIND, 'Tisch'], alt: 'Ein Junge beugt sich mit einem Bleistift in der Hand über ein Blatt Papier.' },
   { id: 'a_14', datei: 'a_14_summen_biene-blume.webp', verb: 'summen', nomenAusschluss: ['Blume'], alt: 'Eine Biene mit durchsichtigen Flügeln neben einer rosa Blume.' },
   { id: 'a_15', datei: 'a_15_quaken_frosch-stein.webp', verb: 'quaken', nomenAusschluss: ['Stein', 'Teich'], alt: 'Ein grüner Frosch sitzt auf einem Stein am Wasser, das Maul ist weit geöffnet.' },
-  { id: 'a_16', datei: 'a_16_singenFliegen_vogel.webp', verb: 'singen', nomenAusschluss: ['Vogel'], alt: 'Ein blauer Vogel mit orangefarbener Brust, die Flügel ausgebreitet, der Schnabel geöffnet.' },
-  { id: 'a_17', datei: 'a_17_schwimmenTauchen_wal.webp', verb: 'schwimmen', nomenAusschluss: [], alt: 'Ein blauer Wal unter der Wasseroberfläche.' },
-  { id: 'a_18', datei: 'a_18_piepen_kueken.webp', verb: 'piepen', nomenAusschluss: [], alt: 'Ein gelbes Küken mit geöffnetem Schnabel auf einer Wiese.' },
+  { id: 'a_17', datei: 'a_17_schwimmenTauchen_wal.webp', verb: 'tauchen', dateiVerb: 'schwimmenTauchen', nomenAusschluss: [], alt: 'Ein blauer Wal unter der Wasseroberfläche.' },
+  { id: 'a_18', datei: 'a_18_piepen_kueken.webp', verb: 'piepsen', dateiVerb: 'piepen', nomenAusschluss: [], alt: 'Ein gelbes Küken mit geöffnetem Schnabel auf einer Wiese.' },
   { id: 'a_19', datei: 'a_19_muhen_kuh.webp', verb: 'muhen', nomenAusschluss: ['Wiese'], alt: 'Eine braun-weiße Kuh hebt den Kopf, das Maul ist geöffnet.' },
   { id: 'a_20', datei: 'a_20_bloeken_schaf.webp', verb: 'blöken', nomenAusschluss: ['Wiese'], alt: 'Ein Schaf mit weißer Wolle hebt den Kopf, das Maul ist geöffnet.' },
-  { id: 'b_01', datei: 'b_01_schlafen_katze-korb.webp', verb: 'schlafen', nomenAusschluss: ['Katze', 'Korb'], alt: 'Eine rote Katze liegt mit geschlossenen Augen in einem Korb mit Decke.' },
-  { id: 'b_02', datei: 'b_02_liegen_hund-ball.webp', verb: 'liegen', nomenAusschluss: ['Hund', 'Ball', 'Wiese'], alt: 'Ein goldbrauner Hund mit offenen Augen, neben ihm ein Fußball im Gras.' },
-  { id: 'b_03', datei: 'b_03_lesen_junge-buch.webp', verb: 'lesen', nomenAusschluss: [...KIND, 'Buch'], alt: 'Ein Junge schaut in ein aufgeschlagenes Buch.' },
-  { id: 'b_04', datei: 'b_04_schwimmen_ente-teich.webp', verb: 'schwimmen', nomenAusschluss: ['Teich'], alt: 'Eine weiße Ente auf einem Teich.' },
   { id: 'b_05', datei: 'b_05_fliegen_vogel.webp', verb: 'fliegen', nomenAusschluss: ['Vogel'], alt: 'Ein blauer Vogel mit ausgebreiteten Flügeln vor blauem Himmel.' },
-  { id: 'b_06', datei: 'b_06_essen_maedchen-apfel.webp', verb: 'essen', nomenAusschluss: [...KIND, 'Apfel'], alt: 'Ein Mädchen hält einen roten Apfel vor den Mund.' },
-  { id: 'b_07', datei: 'b_07_tragen_junge-kiste.webp', verb: 'tragen', nomenAusschluss: KIND, alt: 'Ein Junge geht mit einer großen Holzkiste in den Händen einen Weg entlang.' },
-  { id: 'b_08', datei: 'b_08_summen_biene-blume.webp', verb: 'summen', nomenAusschluss: ['Blume'], alt: 'Eine Biene schwebt vor einer rosa Blume.' },
-  { id: 'b_09', datei: 'b_09_springen_frosch-stein.webp', verb: 'springen', nomenAusschluss: ['Stein', 'Teich'], alt: 'Ein grüner Frosch mit gestreckten Beinen in der Luft über einem Stein.' },
-  { id: 'b_10', datei: 'b_10_muhen_kuh-weide.webp', verb: 'muhen', nomenAusschluss: ['Wiese'], alt: 'Eine braun-weiße Kuh mit Glocke steht auf einer Weide.' },
-  { id: 'b_11', datei: 'b_11_lachen_junge.webp', verb: 'lachen', nomenAusschluss: KIND, alt: 'Ein Junge mit geschlossenen Augen und weit geöffnetem Mund strahlt.' },
-  { id: 'b_12', datei: 'b_12_schlafen_schlange-eingerollt.webp', verb: 'schlafen', nomenAusschluss: ['Schlange'], alt: 'Eine grüne Schlange liegt eingerollt mit geschlossenen Augen im Gras.' },
+  { id: 'b_09', datei: 'b_09_springen_frosch-stein.webp', verb: 'hüpfen', dateiVerb: 'springen', nomenAusschluss: ['Stein', 'Teich'], alt: 'Ein grüner Frosch mit gestreckten Beinen in der Luft über einem Stein.' },
 ]
 
 /** Pergamenttafeln als Aufgabenhintergrund, Dateien in `public/images/hintergruende/`. Die Reihenfolge ist Teil der Zuordnung. */
