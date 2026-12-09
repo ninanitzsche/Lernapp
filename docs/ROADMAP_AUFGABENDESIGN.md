@@ -687,7 +687,7 @@ Diese Prüfung hat die Aussagen der Roadmap gegen Code, Tests, Git und Dokumente
 
 ## 4h. Verifikation nach Creative-Direction- und D2-Anpassungen (09.12.2026)
 
-**Geprüfter Stand:** Branch `deutsch`, Commit `f73c978386ed51d9f553294569e4fb5e4d64eb61`. Der Commit enthält den DEV1-Poolabgleich, die D2-Touchflächen, die Regressionstests und die dazugehörigen Dokumentationsänderungen.
+**Geprüfter Stand:** Branch `deutsch`, Commit `071bc2079decbf44626bde59cf78701ed25610c1`. Der Stand enthält den DEV1-Poolabgleich (19 aktive Motive, Tanzbild offen), die D2-Touchflächen, die Regressionstests und die dazugehörigen Dokumentationsänderungen.
 
 - `npm ci`: erfolgreich.
 - `npm test`: **233 von 233 Tests bestanden**, 0 fehlgeschlagen.
@@ -695,6 +695,8 @@ Diese Prüfung hat die Aussagen der Roadmap gegen Code, Tests, Git und Dokumente
 - Ausgeführt in einer frischen Vercel-Sandbox mit Checkout des Branches `deutsch`; kein lokaler Lauf auf Ninas Gerät.
 
 **Noch offen:** Sichtprüfung der DEV1-Bildschärfe und Motiv-Eindeutigkeit in der tatsächlichen Pergamentfläche; Smartphone-Touchtest der D2-Zählhilfe (Ecken und Seiten einzeln treffen, auch bei zwei Figuren); Fokusbedienung per Tastatur. Die automatisierte Größenprüfung belegt die geometrische Mindestfläche von 44,8 px, nicht das reale Touchverhalten auf jedem Gerät.
+
+**Nach dem Ausschluss des Tanzmotivs erneut ausgeführt:** `npm test` weiterhin 233/233 erfolgreich; `npm run build` erneut erfolgreich (TypeScript + Vite, 470 Module).
 
 ## 5. Inhaltliche Leitplanken und redaktionelle Qualität
 
@@ -752,7 +754,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, Baseline (228 von 228) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
 | EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; `npm test` und `tsc -b` erfolgreich; Produktionsbuild offen |
-| EPIC-02 DEV1 | Implementiert, Bildlücke dokumentiert | 31 Bilder und 4 Tafeln eingebunden; 19 eindeutige Motive aktiv, 12 Dateien zurückgestellt. V06 „tanzen“ bleibt bis zu einem geeigneten freigegebenen Bild aus dem Pool. Bildgrößen bleiben für den ersten Preview-Test unverändert. Tests und Build werden nach dem letzten Code-Commit erneut geprüft; Sichtprüfung offen. |
+| EPIC-02 DEV1 | Implementiert, Bildlücke dokumentiert | 31 Bilder und 4 Tafeln eingebunden; 19 eindeutige Motive aktiv, 12 Dateien zurückgestellt. V06 „tanzen“ bleibt bis zu einem geeigneten freigegebenen Bild aus dem Pool. Bildgrößen bleiben für den ersten Preview-Test unverändert. 233 Tests und Produktionsbuild auf Code-Stand `071bc20` erfolgreich; Sichtprüfung offen. |
 | EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, `npm test` und `tsc -b` erfolgreich, redaktionelle Vorprüfung ohne Befund; Sichtprüfung und Produktionsbuild offen |
 | EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; 233 Tests und Produktionsbuild auf Code-Stand `f73c978` erfolgreich. Smartphone-Sichtprüfung und Touch-Abnahme offen. |
 | EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
