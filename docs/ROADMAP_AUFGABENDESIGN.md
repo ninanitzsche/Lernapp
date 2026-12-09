@@ -189,7 +189,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
 - Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
 
-**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente, Styles und ein zusätzlicher Datentest sind auf `deutsch` committet. Der Vercel-Preview-Build für Commit `dcfffabe` ist **READY**; damit sind TypeScript-Prüfung und Produktionsbuild erfolgreich. Die Preview ist unter https://lernapp-97dtdu96h-ninanitzsches-projects.vercel.app erreichbar. Die automatisierten Tests (`npm test`) wurden noch nicht ausgeführt. Eine visuelle Prüfung der laufenden App auf Smartphone sowie Tablet/Desktop steht ebenfalls noch aus. Deshalb ist DEV3 implementiert, aber noch nicht verifiziert oder abgeschlossen.
+**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente, Styles und ein zusätzlicher Datentest sind auf `deutsch` committet. Der Vercel-Preview-Build für Commit `1fedaccb` ist **READY**; damit sind TypeScript-Prüfung und Produktionsbuild erfolgreich. Die Preview antwortet mit HTTP 200 und ist unter https://lernapp-fz3hzi11g-ninanitzsches-projects.vercel.app erreichbar. Die automatisierten Tests (`npm test`) wurden noch nicht ausgeführt. Eine visuelle Prüfung der laufenden App auf Smartphone sowie Tablet/Desktop steht ebenfalls noch aus. Deshalb ist DEV3 implementiert, aber noch nicht verifiziert oder abgeschlossen.
 
 **UX-Anforderungen:**
 
