@@ -102,3 +102,38 @@ test('Was noch fehlt, wird in Worten genannt', async () => {
   assert.equal(fehltText(leer), 'Noch 4 Treffer, 2 weitere Aufgabenarten, 2 weitere Runden')
   assert.equal(fehltText({ stern: 1, ziel: '', anteil: 1, fehlt: { typen: 0, treffer: 0, runden: 0 } }), '')
 })
+
+
+test('DEV: freigegebene fünf Sternkriterien stimmen exakt mit der Produktentscheidung überein', () => {
+  assert.deepEqual(CONFIG.kompetenz, [
+    { stufe: 1, typen: 2, treffer: 4, runden: 2 },
+    { stufe: 1, typen: 'alle', treffer: 6, runden: 3 },
+    { stufe: 2, typen: 2, treffer: 5, runden: 3 },
+    { stufe: 2, typen: 'alle', treffer: 8, runden: 4 },
+    { stufe: 2, typen: 'alle', treffer: 14, runden: 6 },
+  ])
+})
+
+test('DEV: fünf Sterne werden mit freigegebenen Kriterien nur nacheinander vergeben', () => {
+  const typ = typenDesFeldes('DEV')
+  assert.equal(typ.length, 3)
+  const nachweise: Nachweis[] = [
+    ...Array.from({ length: 4 }, (_, i) => ({ r: 1 + (i % 2), t: typ[i % 2], s: 1 as Stufe })),
+  ]
+  assert.equal(sterneNach(0, nachweise, 'DEV'), 1, 'Stern 1: zwei Typen, vier Treffer, zwei Runden')
+  assert.equal(sternErbracht(nachweise, 'DEV', 2), false, 'Stern 2 braucht alle drei Typen und sechs Treffer')
+
+  const fuerZwei: Nachweis[] = [
+    ...nachweise,
+    { r: 2, t: typ[2], s: 1 },
+    { r: 3, t: typ[0], s: 1 },
+  ]
+  assert.equal(sternErbracht(fuerZwei, 'DEV', 2), true)
+  assert.equal(sterneNach(0, fuerZwei, 'DEV'), 2)
+
+  const nurLeicht: Nachweis[] = Array.from({ length: 30 }, (_, i) => ({ r: 1 + (i % 6), t: typ[i % typ.length], s: 1 as Stufe }))
+  assert.equal(sterneNach(0, nurLeicht, 'DEV'), 2, 'leichte Aufgaben allein erfüllen keine mittleren Sterne')
+
+  const mittel: Nachweis[] = Array.from({ length: 14 }, (_, i) => ({ r: 1 + (i % 6), t: typ[i % typ.length], s: 2 as Stufe }))
+  assert.equal(sterneNach(0, mittel, 'DEV'), 5, '14 mittlere Nachweise über sechs Runden und alle drei Typen erfüllen alle Sterne')
+})
