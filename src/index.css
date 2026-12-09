@@ -959,10 +959,6 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
   overflow-wrap: normal;
   word-break: normal;
 }
-.satzwort {
-  display: inline;
-  white-space: nowrap;
-}
 .wort-im-satz {
   display: inline-block;
   min-height: 44px;
