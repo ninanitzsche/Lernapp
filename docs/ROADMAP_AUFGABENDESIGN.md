@@ -3,7 +3,7 @@
 > **Projekt:** Nico's Snake App  
 > **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
-> **Status:** DEV3 ist implementiert; TypeScript-/Produktionsbuild erfolgreich; automatisierte Tests und visuelle Abnahme offen  
+> **Status:** DEV3 ist von Nina visuell abgenommen; automatisierte Tests und die Sichtprüfung von DEV1/DEV2 sind noch offen  
 > **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
@@ -152,13 +152,14 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Ziel:** Vor Änderungen den Ist-Zustand und die Schutzgrenzen kennen.
 
-**Status:** Technische Bestandsaufnahme abgeschlossen; die manuelle Preview-Sichtprüfung ist blockiert, weil die aktuelle Vercel-Preview in dieser Prüfung nicht erreichbar war. EPIC-00 bleibt deshalb bis zur Sichtprüfung formal offen.  
+**Status:** Technische Bestandsaufnahme abgeschlossen. DEV3 ist von Nina visuell abgenommen. Für DEV1/DEV2 steht die Sichtprüfung in der Preview noch aus; außerdem müssen die automatisierten Tests ausgeführt werden. EPIC-00 bleibt bis zu diesen Nachweisen offen.  
 **Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
 
 - [x] DEC-001 bis DEC-014 aus dem Gespräch in dieser Roadmap festhalten.
 - [x] Sternkriterien in `DEUTSCH_KONZEPT.md` und `REWARD_SYSTEM.md` als freigegeben dokumentieren.
 - [x] DEV1–DEV3-Codebestand geprüft: Generatoren, Antwortmodell, Eingabe-Komponente, Wort-/Satzdaten und zugehörige Tests gelesen.
-- [ ] DEV1–DEV3 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung.
+- [x] DEV3 in der laufenden App visuell geprüft und von Nina abgenommen.
+- [ ] DEV1 und DEV2 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung.
 - [x] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen: `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` und `src/logic/raumform.test.ts` gelesen. D1/D3 verwenden Figurenkarten, D2/D4 Zahlenantworten mit SVG-Stimuli, D5 eine Lageauswahl mit Figurenreihe. Keine Code- oder Aufgabenänderung vorgenommen.
 - [x] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren: Geometrieformen sind SVG-Komponenten (`src/ui/Figuren.tsx`), Zahlenvisuals liegen in `src/ui/Visuals.tsx`; DEV3 nutzt Text/Inline-Wortbuttons. DEV1 besitzt noch kein Bild-Visual. `docs/PHASE2_ASSETKATALOG.md`, `docs/PHASE2_NICO_REFERENZ.md`, `docs/DESIGN_SYSTEM.md` und `docs/CHATGPT_PROMPTS_LERNBILDER.md` wurden geprüft. Es gibt noch keine für DEV1 freigegebenen oder integrierten Lernbild-Assets; Promptvorschläge sind keine Freigabe. Die Charakter-/Terrarium-Assets sind Bestand und nicht als Aufgabenstimuli umzudeuten.
 - [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testausführung ist noch offen und wird nicht als erfolgreich behauptet.
@@ -176,7 +177,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 | Mathe D1–D5 | `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` | `src/logic/raumform.test.ts`, `src/logic/faecher.test.ts`; vorhandene SVG-Formen und Eingabearten `figuren`, `choice`, `number` |
 | Gemeinsame Kompetenz-/Spielregeln | `src/logic/config.ts`, `src/logic/kompetenz.ts`, `src/logic/game.ts`, `src/logic/shop.ts` | `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts`, `shop.test.ts`, `golden.test.ts`; Reward-Regeln in `docs/REWARD_SYSTEM.md` |
 
-**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Die Preview-URL des letzten als READY dokumentierten DEV3-Commits ließ sich in dieser Umgebung nicht öffnen; die manuelle Prüfung von DEV1–DEV3 auf Smartphone-Hochformat sowie Tablet/Desktop ist daher ausdrücklich nicht erledigt. Auch `npm test` wurde nicht ausgeführt. Diese beiden Nachweise dürfen nicht durch Quellcodeprüfung oder einen früheren Buildstatus ersetzt werden.
+**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Nina hat DEV3 inzwischen visuell abgenommen; diese Abnahme ersetzt die zuvor offene DEV3-Sichtprüfung. Die manuelle Prüfung von DEV1 und DEV2 auf Smartphone-Hochformat sowie gegebenenfalls Tablet/Desktop steht noch aus. Auch `npm test` wurde nicht ausgeführt. Diese Nachweise dürfen nicht durch Quellcodeprüfung oder einen früheren Buildstatus ersetzt werden.
 
 **Abnahmekriterien:**
 
@@ -531,8 +532,8 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
-| EPIC-00 Anforderungen und Bestand | Blockiert – manuelle Sichtprüfung | Code, Mathe D1–D5, Assets, Tests/Golden-Baseline und Dateiabhängigkeiten geprüft; Preview-Sichtprüfung und Testausführung offen |
-| EPIC-01 DEV3 | In Arbeit | Inline-Satzdarstellung implementiert; Build erfolgreich; automatisierte Tests und visuelle Abnahme offen |
+| EPIC-00 Anforderungen und Bestand | In Arbeit | Bestandsaufnahme erledigt; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2 und Testausführung offen |
+| EPIC-01 DEV3 | Visuell abgenommen; technische Verifikation offen | Nina hat DEV3 visuell abgenommen; automatisierte Tests und technische Nachweise noch offen |
 | EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
 | EPIC-04 Mathe D1–D5 | Offen | Nicht begonnen |
@@ -545,5 +546,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|
 | 09.12.2026 | Erstfassung nach Abstimmung mit Nina. DEV1–DEV3, Mathe D1–D5, Sternkriterien, Prompt-Freigabe, Rollen, Branch-Schutz, Out-of-Scope und Abnahmeregeln festgehalten. |
 | 09.12.2026 | Sternkriterien DEV zusätzlich in `docs/REWARD_SYSTEM.md` und `docs/DEUTSCH_KONZEPT.md` als freigegeben dokumentiert. |
-| 09.12.2026 | EPIC-00-Bestandsaufnahme ergänzt: Mathe D1–D5, Assets/Designvorlagen, Regression-/Golden-Testbestand und Dateiabhängigkeiten geprüft; DEV-Kompetenztests ergänzt und `config.ts`-Kommentar präzisiert. Preview-Sichtprüfung und tatsächliche Testausführung bleiben offen; EPIC-00 daher noch nicht als abgeschlossen markiert. |
+| 09.12.2026 | EPIC-00-Bestandsaufnahme ergänzt: Mathe D1–D5, Assets/Designvorlagen, Regression-/Golden-Testbestand und Dateiabhängigkeiten geprüft; DEV-Kompetenztests ergänzt und `config.ts`-Kommentar präzisiert. |
 
+
+| 09.12.2026 | Nina hat DEV3 visuell abgenommen. Roadmap-Status angepasst: DEV3-Sichtprüfung geschlossen; DEV1/DEV2-Sichtprüfung und Ausführung der automatisierten Tests bleiben offen. |
