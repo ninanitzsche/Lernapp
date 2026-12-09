@@ -110,7 +110,7 @@ Quelle der aktiven Zuordnung ist `src/logic/verbenBilder.ts`; Tests in `src/logi
 - `a_16_singenFliegen_vogel.webp` – mehrdeutig; für „fliegen“ ist V16 klarer.
 - `b_01_schlafen_katze-korb.webp`, `b_02_liegen_hund-ball.webp`, `b_03_lesen_junge-buch.webp`, `b_04_schwimmen_ente-teich.webp`, `b_06_essen_maedchen-apfel.webp`, `b_07_tragen_junge-kiste.webp`, `b_08_summen_biene-blume.webp`, `b_10_muhen_kuh-weide.webp`, `b_11_lachen_junge.webp`, `b_12_schlafen_schlange-eingerollt.webp` – zusätzliche Varianten, die für die erste Serie nicht benötigt werden.
 
-**Bild- und Tafelgröße:** Die Verbenbilder bleiben vorerst bei 302 × 254 Pixel, die Tafeln bei ca. 653 × 599 Pixel. Nina möchte zunächst testen, ob die vorhandene Qualität in der App ausreicht. Es wird weder hochskaliert noch neu generiert, bevor die Preview visuell geprüft wurde.
+**Bild- und Tafelgröße:** Die 19 aktiven Verbenbilder bleiben vorerst bei 302 × 254 Pixel, die Tafeln bei ca. 653 × 599 Pixel. Die vorhandenen Assets werden nicht pauschal neu erzeugt oder hochskaliert. Für das fehlende Lernziel „tanzen“ ist ein neues, eindeutig lesbares Einzelmotiv vorgesehen; es wird erst nach Bestätigung des konkreten Prompts produziert.
 
 **Darstellung:** Visual `bild` (`src/logic/tasks.ts`), Komponente `VerbBildKarte` (`src/ui/Visuals.tsx`), Stile `.pergament`, `.pergament-inhalt`, `.verbbild` (`src/index.css`). Die Pergamenttafel wird je Aufgabe aus dem Zufallsgenerator gezogen und ist damit je Seed gleich. Die Tafeln werden bisher nur in DEV1 verwendet, nicht in DEV2 und DEV3.
 
