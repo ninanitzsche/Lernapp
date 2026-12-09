@@ -143,43 +143,36 @@ Der Schalter könnte für beide Fächer gemeinsam gelten.
 | DE-2 | Welche Schulschrift nutzt die Schule? | Erst klären, dann entscheiden. | Nina |
 | DE-3 | Dürfen Mathe und Deutsch in einer gemeinsamen Tagesrunde gemischt werden? | Nein. Zuerst getrennt, Deutsch nur über die Themenkarte (`imMix: false`). | Nina |
 | DE-4 | Bringen Deutsch-Sterne Münzen? | Ja, damit beide Fächer gleich wirken. Ändert die Münzmenge insgesamt. Muss in `REWARD_SYSTEM.md` stehen. | Nina |
-| DE-5 | Sterne-Kriterien je Deutsch-Lernfeld | Erst nach Abgleich mit dem Lehrwerk festlegen, keine Startwerte erfinden. | Nina (fachlich) |
+| DE-5 | Für das Lernfeld Verben sind die fünf Sternkriterien aus Abschnitt 7 freigegeben. | Gilt verbindlich für DEV; weitere Deutsch-Lernfelder erhalten eigene Kriterien. | Nina (fachlich) |
 | DE-6 | Welches Deutsch-Lehrwerk und Arbeitsheft nutzt die Klasse? | Titel nennen, dann Abgleich wie U9 bei Mathe. | Nina |
 | DE-7 | Vorlesefunktion für Aufgabentexte? | Erst als Test, nicht als Pflicht. | Nina |
 | DE-8 | Name der App und Startbildschirm mit zwei Fächern | Später. Erst die Logik, dann der Name. Speicherschlüssel bleibt. | Nina, ChatGPT |
 | DE-9 | Werden Zeitformen in Klasse 2 schon unterrichtet? | Erst nach Lehrwerk, sonst weglassen. | Nina |
 | DE-10 | Pokalmotive je Deutsch-Lernfeld | Creative Director liefert. | ChatGPT |
 
-## 7. Vorschlag zu den Sternen (DE-5, nicht freigegeben)
+## 7. Freigegebene Sternkriterien für das Lernfeld Verben (DE-5)
 
-Die Mechanik (`kompetenz.ts`, `config.ts`) ist für alle Lernfelder gleich. Ein neues Lernfeld erbt die Startwerte von Mathe automatisch:
+Nina hat die folgenden fünf Kompetenzstufen am 09.12.2026 ausdrücklich freigegeben. Sie gelten verbindlich für das Lernfeld **DEV – Verben** und nicht automatisch für spätere Deutsch-Lernfelder. Die Mechanik bleibt die gemeinsame Fünf-Sterne-Logik aus `kompetenz.ts` und `config.ts`.
 
-| Stern | Stufe | Aufgabentypen | Treffer | Runden |
-|---|---|---|---|---|
-| 1 | leicht | 2 | 4 | 2 |
-| 2 | leicht | alle | 6 | 3 |
-| 3 | mittel | 2 | 5 | 3 |
-| 4 | mittel | alle | 8 | 4 |
-| 5 | mittel | alle | 14 | 6 |
+| Stern | Schwierigkeit | Erforderliche Aufgabentypen | Treffer im ersten Versuch | Abgeschlossene Runden |
+|---|---|---:|---:|---:|
+| 1 | leicht | mindestens 2 von 3 | 4 | 2 |
+| 2 | leicht | alle 3 | 6 | 3 |
+| 3 | mittel | mindestens 2 von 3 | 5 | 3 |
+| 4 | mittel | alle 3 | 8 | 4 |
+| 5 | mittel | alle 3 | 14 | 6 |
 
-Nachweise zählen nur Aufgaben, die im ersten Versuch richtig gelöst wurden. Tipp, zweiter Versuch und gezeigte Lösung zählen nicht.
+**Verbindliche Auslegung:**
 
-**Vorschlag:** Diese Startwerte für Deutsch übernehmen, damit beide Fächer sich gleich anfühlen. Sie gelten weiter als vorläufige Startwerte (`REWARD_SYSTEM.md` verbietet stilles Ändern). Bedingungen:
+- Die Sterne werden nacheinander verdient; höhere Sterne setzen alle vorherigen voraus.
+- Treffer zählen nur, wenn die Aufgabe im ersten Antwortversuch richtig gelöst wurde.
+- Der Denkimpuls bleibt gemäß `REWARD_SYSTEM.md` zulässig und schließt einen Kompetenznachweis nicht aus. Das ist von einem zweiten Antwortversuch oder einer angezeigten Lösung zu unterscheiden.
+- Die geforderte Zahl unterschiedlicher Aufgabentypen muss in den abgeschlossenen Runden nachgewiesen sein.
+- Knifflige Aufgaben sind freiwilliger Bonus und keine Voraussetzung für einen der fünf Sterne.
+- Die drei vorhandenen Typen DEV1–DEV3 sind die Grundlage für diese Kriterien.
+- Für weitere Deutsch-Lernfelder werden eigene fachliche Kriterien festgelegt; diese Tabelle wird nicht automatisch übertragen.
 
-- Jedes Deutsch-Lernfeld braucht mindestens drei Aufgabentypen. Bei nur zwei Typen wäre "alle" schon bei Stern 1 verlangt.
-- Für jeden Typ wird festgelegt, was leicht, mittel und knifflig heißt. Stern 5 verlangt nur mittel, "knifflig" bleibt Bonus.
-
-**Beispiel Lernfeld Verben** (Arbeitsannahme, noch kein Lehrwerk-Abgleich):
-
-| Typ | Aufgabe | leicht | mittel | knifflig |
-|---|---|---|---|---|
-| V1 Verb finden | Tippe das Verb im Satz | Kurzer Satz, drei Wörter | Satz mit fünf Wörtern | Satz mit Adjektiv und Nomen, das wie ein Verb klingt |
-| V2 Grundform | Wie heißt die Grundform von "sie springt"? | Regelmäßig, Auswahl aus drei | Mehr Auswahlmöglichkeiten | Unregelmäßig (er läuft, laufen) |
-| V3 Personalform | Ich ___ (laufen) | Regelmäßige Verben, ich und wir | alle Personen | unregelmäßige Verben (du läufst, er liest) |
-
-Nomen und Artikel würden analog aus vier Typen bestehen: Nomen erkennen (und großschreiben), der/die/das, bestimmt oder unbestimmt, Einzahl und Mehrzahl.
-
-Das Wort "knifflig" bei V1 und V2 hängt davon ab, was die Klasse schon kennt. Das ist ohne Lehrwerk (DE-6) eine Schätzung.
+Die fachliche Einstufung der Aufgaben in leicht, mittel und knifflig muss je Typ dokumentiert werden. Bei DEV1–DEV3 werden dafür klare, kindgerechte und eindeutige Inhaltsregeln verwendet. Die Kriterien sind freigegeben; die technische Übereinstimmung von `CONFIG.kompetenz` und den Nachweistests muss im Arbeitsplan noch separat geprüft werden.
 
 ## 8. Vorgeschlagene Reihenfolge
 
@@ -336,21 +329,21 @@ Nina hat die Fach-Schicht freigegeben ("passt") und verlangt, auf `design/lumino
 
 **Bewusst nicht Teil dieses Schritts:** Kein Deutsch-Lernfeld, keine neuen Eingabearten, kein Fach-Umschalter in der Oberfläche, keine Gruppierung nach Fach im Elternbereich, keine Änderung an Sternen, Münzen oder Spielständen. Dieser Schritt ist als `f946427` auf `deutsch` committet (Stand 09.12.2026, nicht gepusht).
 
-## 15. Umsetzungsstand Lernfeld Verben (09.12.2026, Entwurf)
+## 15. Umsetzungsstand Lernfeld Verben (09.12.2026, Implementierungsentwurf)
 
 Nina hat die Umsetzung beauftragt ("setze um") und als Umfang die Typen "Verb erkennen", "Verb oder Nomen" und die Eingabe im Satz gewählt. Dazu der Wunsch, auch Wörter mit Schlangen- und Reptilienbezug zu nutzen. Stand: Branch `deutsch`, Commit `806a104`, nicht gepusht, nicht in den Design-Branch übernommen.
 
 **Implementiert (Entwurf):**
 
 - Fach `deutsch` (`src/logic/faecher/deutsch.ts`), Lernfeld `DEV` "Verben", `imMix: false`. Deutsch ist nur über die Themenkarte erreichbar (DE-3).
-- `DEV1` Verb erkennen (Auswahl, `choice`), `DEV2` Verb oder Nomen schreiben (Auswahl, `choice`), `DEV3` Verb im Satz finden (neue Eingabeart `woerter`, ergänzt in `tasks.ts` und `ui/TaskView.tsx`). Zusammen erfüllen sie die Regel von mindestens drei Typen je Lernfeld.
+- `DEV1` Verb erkennen (Auswahl, `choice`), `DEV2` Verb oder Nomen anhand der Groß-/Kleinschreibung unterscheiden (Auswahl, `choice`), `DEV3` Verb im Satz finden (Eingabeart `woerter`). Die fachliche und gestalterische Weiterentwicklung der drei vorhandenen Typen ist Gegenstand von `ROADMAP_AUFGABENDESIGN.md`.
 - Generatoren in `src/logic/verben.ts`, Inhalte als Daten in `src/logic/verbenDaten.ts` (eigene Wörter und Sätze, nicht aus Jo-Jo übernommen, mit Schlangen- und Reptilienwörtern wie zischen, Schildkröte, Gecko, Terrarium). Die Daten sind als Entwurf markiert.
 - Drei Elterntipps in `src/logic/lernstand.ts`.
 - Die Stufen: leicht (kurze Sätze, wenige Optionen), mittel, knifflig (längere Sätze, mehr kleine Wörter als Optionen, vier Schreibweisen bei DEV2).
 
-**Nicht umgesetzt:** Grundform und Personalform als eigene Aufgabentypen, "Was macht ...?" mit Bildern (braucht Motive vom Creative Director), Nomen und Artikel, Rechtschreiben, Lesen, Schreibschrift, Sterne-Kriterien, Pokalmotive, Fach-Gruppierung in Themenkarte und Elternbereich, Vorlesetest auf dem Gerät.
+**Noch nicht umgesetzt bzw. nicht Teil des aktuellen Aufgaben-MVP:** Grundform und Personalform als eigene Lerninhalte/Aufgabentypen (werden für eine spätere Erweiterung vorgemerkt und erst nach Abgleich mit dem Unterrichtsmaterial konkretisiert), bildgestützte DEV1-Variante, überarbeitete DEV2-Lückensatzdarstellung, Inline-Satzdarstellung für DEV3, Nomen und Artikel als eigenes Lernfeld, Rechtschreiben, Lesen, Schreibschrift, Pokalmotive, Fach-Gruppierung in Themenkarte und Elternbereich sowie Vorlesetest auf dem Gerät. Die Sternkriterien für DEV sind inzwischen freigegeben; ihre technische Verifikation steht noch aus.
 
-**Fachliche Hinweise, die ich offen benenne:** Die Sätze enthalten das Verb zwangsläufig in der Personalform (zum Beispiel "schläft"). Das Kind soll es nur finden, nicht beugen. Ob die Klasse das schon so übt, ist nicht abgeglichen. Die Wortlisten sind eigene Entwürfe. Für den Livegang gilt: Nina prüft jedes Wort und jeden Satz.
+**Fachliche Leitplanken:** DEV3 erkennt ein Verb in einem Satz; das Kind soll es finden, nicht beugen. Die Sätze und Wortlisten sind eigene Entwürfe und werden redaktionell geprüft. Grundform und Personalform sind als spätere Lerninhalte vorgemerkt, werden aber erst nach Abgleich mit dem Unterrichtsmaterial in konkrete Aufgaben übersetzt. Für den aktuellen MVP übernimmt ChatGPT die redaktionelle Vorprüfung; ungeklärte oder mehrdeutige Fälle werden nicht als sichere Lernaufgabe ausgegeben.
 
 **Geprüft (ausgeführt):** `npm test` (209 von 209 bestanden), `tsc -b` ohne Fehler. Neue Tests in `src/logic/verben.test.ts` prüfen die Daten (Verben klein, Nomen groß, keine Doppelten) und die Aufgaben (genau eine richtige Option, Satzlänge je Stufe, richtige Antwort wird akzeptiert).
 
