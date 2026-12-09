@@ -16,13 +16,30 @@ export type FachId = Katalog['id']
 /**
  * Alle Lernfelder aller Fächer in fester Reihenfolge.
  * `imMix`: Das Lernfeld taucht in gemischten Runden, Knobelrunden und im Buchmodus auf. `fach`: zu welchem Fach es gehört.
+ * `phase`: `aktuell` oder `wiederholung` (im Unterricht abgeschlossen, bleibt spielbar).
  */
-export const LERNFELDER: readonly { readonly id: Topic; readonly name: string; readonly imMix: boolean; readonly fach: FachId }[] =
-  KATALOGE.flatMap((k) => k.lernfelder.map((f) => ({ id: f.id as Topic, name: f.name as string, imMix: f.imMix as boolean, fach: k.id as FachId })))
+export type Phase = 'aktuell' | 'wiederholung'
+export const LERNFELDER: readonly { readonly id: Topic; readonly name: string; readonly imMix: boolean; readonly fach: FachId; readonly phase: Phase }[] =
+  KATALOGE.flatMap((k) => k.lernfelder.map((f) => ({ id: f.id as Topic, name: f.name as string, imMix: f.imMix as boolean, fach: k.id as FachId, phase: f.phase as Phase })))
 
-/** Die Fächer des Spiels (heute nur Mathe). */
+/** Die Fächer des Spiels (Mathe und Deutsch). */
 export const FAECHER: readonly { readonly id: FachId; readonly name: string }[] =
   KATALOGE.map((k) => ({ id: k.id as FachId, name: k.name as string }))
+
+/** Lernfelder nach Fach gruppiert, in der Reihenfolge der Kataloge (Mathe, dann Deutsch). Fächer ohne Lernfelder fehlen. */
+export function lernfelderJeFach(): { fach: { id: FachId; name: string }; topics: Topic[]; aktuell: Topic[]; wiederholung: Topic[] }[] {
+  return FAECHER
+    .map((fach) => {
+      const felder = LERNFELDER.filter((f) => f.fach === fach.id)
+      return {
+        fach,
+        topics: felder.map((f) => f.id),
+        aktuell: felder.filter((f) => f.phase === 'aktuell').map((f) => f.id),
+        wiederholung: felder.filter((f) => f.phase === 'wiederholung').map((f) => f.id),
+      }
+    })
+    .filter((g) => g.topics.length > 0)
+}
 
 /** Baut einen Record je Lernfeld, damit nirgends `{ A: ..., B: ..., C: ... }` von Hand steht. */
 export function jeLernfeld<T>(wert: (t: Topic) => T): Record<Topic, T> {
@@ -45,6 +62,10 @@ export const TOPIC_OF = Object.fromEntries(
 export const TOPICS: Topic[] = LERNFELDER.map((f) => f.id)
 /** Lernfelder, aus denen gemischte Runden, Knobelrunden und der Buchmodus Aufgaben ziehen. */
 export const MIX_TOPICS: Topic[] = LERNFELDER.filter((f) => f.imMix).map((f) => f.id)
+/** Lernfelder der Hauptrunde: im Mix und im Unterricht aktuell. Ein Teil jeder Mischrunde kommt aus `WIEDERHOLUNG_TOPICS`. */
+export const AKTUELLE_MIX_TOPICS: Topic[] = LERNFELDER.filter((f) => f.imMix && f.phase === 'aktuell').map((f) => f.id)
+/** Lernfelder, die im Unterricht abgeschlossen sind, aber im Mix vorkommen dürfen (Wiederholung, Buchmodus). */
+export const WIEDERHOLUNG_TOPICS: Topic[] = LERNFELDER.filter((f) => f.imMix && f.phase === 'wiederholung').map((f) => f.id)
 export const TOPIC_NAMES: Record<Topic, string> = jeLernfeld((t) => LERNFELDER.find((f) => f.id === t)!.name)
 export const TYPE_NAMES = Object.fromEntries(
   KATALOGE.flatMap((k) => k.typen.map((t) => [t.id, t.name])),

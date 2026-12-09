@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRng } from './rng.ts'
 import {
-  FAECHER, LERNFELDER, MIX_TOPICS, TASK_TYPES, TOPICS, TOPIC_NAMES, TOPIC_OF, TYPE_NAMES,
+  FAECHER, LERNFELDER, lernfelderJeFach, MIX_TOPICS, TASK_TYPES, TOPICS, TOPIC_NAMES, TOPIC_OF, TYPE_NAMES,
   checkAnswer, correctResponse, generateTask,
 } from './tasks.ts'
 import type { Stufe, TaskType, Topic } from './tasks.ts'
@@ -100,4 +100,12 @@ test('Mathe-IDs sind eingefroren, weil sie in gespeicherten Spielständen stehen
   assert.equal(TOPIC_NAMES.A, 'Zehner und Einer')
   assert.equal(TOPIC_NAMES.D, 'Raum und Form')
   assert.equal(TYPE_NAMES.C4, 'Nachbarzehner')
+})
+
+test('Lernfelder nach Fach gruppiert: Mathe mit A bis E, Deutsch mit Verben, jedes Lernfeld genau einmal', () => {
+  const gruppen = lernfelderJeFach()
+  assert.deepEqual(gruppen.map((g) => g.fach.id), ['mathe', 'deutsch'])
+  assert.deepEqual(gruppen[0].topics, ['A', 'B', 'C', 'D', 'E'])
+  assert.deepEqual(gruppen[1].topics, ['DEV'])
+  assert.deepEqual(gruppen.flatMap((g) => g.topics), TOPICS)
 })

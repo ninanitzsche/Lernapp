@@ -260,6 +260,8 @@ Auch mit dieser Schicht bleibt Arbeit, die nicht im Code liegt: fachliche Freiga
 
 Auslöser sind die Mathe-Blätter vom 09.12.2026 (Jo-Jo Mathe SB 2, S. 48, KV 15, Arbeitsheft S. 24 "Addieren und subtrahieren bis 100 (II)"). Der Code hat bisher kein Lernfeld für Rechnen (Suchlauf ohne Treffer, siehe 10.2). Der Rahmenlehrplan nennt unter Zahlen und Operationen Operationsvorstellungen und Rechenstrategien (zum Beispiel Zerlegungsstrategien und schrittweises Rechnen), siehe `docs/MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md`, Abschnitt 2.1.
 
+**Stand 09.12.2026: E1, E2, E4 und E5 sind im Code (`src/logic/rechnen.ts`), E3 (Rechenstrich) ist reserviert und noch nicht gebaut.** Stufen sind Arbeitsannahme, nicht freigegeben. E ist aktuell und Teil der Hauptrunde (Nina, 09.12.2026, siehe `docs/BRAINSTORM_AKTUELLE_UND_ABGESCHLOSSENE_THEMEN.md`).
+
 Arbeitsname: **E "Rechnen bis 100"**. Das ist der nächste freie Buchstabe nach A bis D, die bestehenden IDs bleiben.
 
 | Typ | Aufgabe | Eingabe | Aus dem Blatt |

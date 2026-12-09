@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { TOPICS, TOPIC_NAMES } from './logic/tasks.ts'
+import { AKTUELLE_MIX_TOPICS, TOPIC_NAMES, lernfelderJeFach } from './logic/tasks.ts'
 import type { Topic } from './logic/tasks.ts'
 import { CONFIG } from './logic/config.ts'
 import { dayKey, finishRound, initialState } from './logic/game.ts'
@@ -150,7 +150,10 @@ function AppInhalt() {
         {pause ? (
           <button className="knopf gross hauptknopf" type="button" onClick={weitermachen}>Weiter: Aufgabe {pause.index + 1} von {pause.aufgaben.length}</button>
         ) : (
-          <button className="knopf gross hauptknopf" type="button" onClick={() => starten()}>Runde starten</button>
+          <button className="knopf gross hauptknopf" type="button" onClick={() => starten()}>
+            Runde starten
+            <span className="knopf-zusatz">heute: {AKTUELLE_MIX_TOPICS.map((t) => TOPIC_NAMES[t]).join(', ')}</span>
+          </button>
         )}
         <div className="szenen-karte">
           <div className="zeile">
@@ -234,11 +237,11 @@ function Themen({ state, pausiert, onStart, onClose }: { state: GameState; pausi
         <span aria-hidden="true">🧠</span>&nbsp;Knobelrunde
       </button>
       <h3 className="szenen-karte">Oder ein Thema üben</h3>
-      <div className="themen">
-        {TOPICS.map((t, i) => (
+      {lernfelderJeFach().map(({ fach, aktuell, wiederholung }, gi) => {
+        const karte = (t: Topic, i: number) => (
           <motion.div
             key={t} className="thema-huelle"
-            initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 22, delay: 0.08 * i }}
+            initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 22, delay: 0.08 * (i + gi * 4) }}
           >
             <button className="thema-karte" type="button" onClick={() => onStart(t, 'mix')}>
               <span className="thema-links">
@@ -250,8 +253,31 @@ function Themen({ state, pausiert, onStart, onClose }: { state: GameState; pausi
               </span>
             </button>
           </motion.div>
-        ))}
-      </div>
+        )
+        return (
+          <section key={fach.id} className="fachgruppe" aria-labelledby={`fach-${fach.id}`}>
+            <h4 id={`fach-${fach.id}`} className="fach-titel szenen-karte schmal">{fach.name}</h4>
+            {aktuell.length > 0 && (
+              <>
+                <p className="phase-titel">Jetzt dran</p>
+                <div className="themen">{aktuell.map(karte)}</div>
+              </>
+            )}
+            {wiederholung.length > 0 && (
+              <details className="schon-geschafft" onToggle={(e) => { if (e.currentTarget.open) e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }}>
+                <summary className="szenen-karte schmal schon-kopf">
+                  <span className="schon-text">
+                    <span className="schon-titel">Schon geschafft ({wiederholung.length})</span>
+                    <span className="schon-namen">{wiederholung.map((t) => TOPIC_NAMES[t]).join(', ')}. Tippen zum Aufklappen.</span>
+                  </span>
+                  <span className="schon-pfeil" aria-hidden="true" />
+                </summary>
+                <div className="themen">{wiederholung.map(karte)}</div>
+              </details>
+            )}
+          </section>
+        )
+      })}
       <div className="szenen-karte"><Info titel="Was bedeuten Schuppen, Knobelrunde und Sterne?">
         Schuppen zeigen, wie knifflig eine Aufgabe ist: eine ist leicht, zwei sind mittel, drei sind knifflig. Knifflige Aufgaben geben viel mehr Futter.
         Schaffst du in der Knobelrunde 7 von 10 gleich richtig, gibt es zwei Extra-Münzen.

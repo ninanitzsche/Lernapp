@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createRng } from './rng.ts'
-import { TASK_TYPES, TOPIC_OF, TOPICS, MIX_TOPICS, checkAnswer, correctResponse, generateTask } from './tasks.ts'
+import { TASK_TYPES, TOPIC_OF, TOPICS, MIX_TOPICS, AKTUELLE_MIX_TOPICS, WIEDERHOLUNG_TOPICS, checkAnswer, correctResponse, generateTask } from './tasks.ts'
 import type { Stufe, TaskType } from './tasks.ts'
 import { baueAufgaben } from './rundenbau.ts'
 import { finishRound, initialState, parseState, serializeState, topicStars } from './game.ts'
@@ -16,18 +16,24 @@ const STUFEN: Stufe[] = [1, 2, 3]
 const tag = (n: number) => new Date(2026, 10, 1 + n, 10, 0, 0)
 const skill0 = initialState('S').skill
 
-test('Raum und Form ist registriert, aber nicht im Mix', () => {
-  assert.deepEqual(TOPICS, ['A', 'B', 'C', 'D', 'DEV'])
-  assert.deepEqual(MIX_TOPICS, ['A', 'B', 'C'])
+test('Raum und Form ist registriert und aktuell, also in der Hauptrunde (Entscheidung Nina, 09.12.2026)', () => {
+  assert.deepEqual(TOPICS, ['A', 'B', 'C', 'D', 'E', 'DEV'])
+  assert.deepEqual(MIX_TOPICS, ['A', 'B', 'C', 'D', 'E'])
+  assert.deepEqual(AKTUELLE_MIX_TOPICS, ['D', 'E'])
+  assert.deepEqual(WIEDERHOLUNG_TOPICS, ['A', 'B', 'C'])
   assert.deepEqual(D_TYPEN, ['D1', 'D2', 'D3', 'D4', 'D5'])
 })
 
-test('Kein Mix-, Knobel- oder Buchdurchlauf enthält einen D-Typ', () => {
+test('Hauptrunde und Knobelrunde bestehen aus D und E plus zwei Wiederholungsaufgaben, der Buchmodus enthält weder D noch E', () => {
   for (let seed = 1; seed <= 300; seed++) {
-    for (const [knobel, quelle] of [[false, 'mix'], [true, 'mix'], [false, 'buch']] as const) {
-      const aufgaben = baueAufgaben({ skill: skill0, abgeschlosseneRunden: 20, quelle, knobel, seed })
-      for (const t of aufgaben) assert.notEqual(t.topic, 'D', `Seed ${seed}: D im Mix`)
+    for (const knobel of [false, true]) {
+      const aufgaben = baueAufgaben({ skill: skill0, abgeschlosseneRunden: 20, quelle: 'mix', knobel, seed })
+      assert.equal(aufgaben.filter((t) => t.topic === 'D').length >= 1, true, `Seed ${seed}: D fehlt`)
+      assert.equal(aufgaben.filter((t) => t.topic === 'E').length >= 1, true, `Seed ${seed}: E fehlt`)
+      assert.equal(aufgaben.filter((t) => ['A', 'B', 'C'].includes(t.topic)).length, 2, `Seed ${seed}: zwei Wiederholungsaufgaben`)
     }
+    const buch = baueAufgaben({ skill: skill0, abgeschlosseneRunden: 20, quelle: 'buch', knobel: false, seed })
+    for (const t of buch) assert.ok(['A', 'B', 'C'].includes(t.topic), `Seed ${seed}: ${t.topic} im Buchmodus`)
   }
 })
 

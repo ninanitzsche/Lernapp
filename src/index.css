@@ -1126,3 +1126,23 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
   .runde { --runde-feste-hoehe: 470px; }
   .runden-schlange:not(.aktiv) { display: none; }
 }
+
+/* Fächer: Themen, Wissensalbum und Elternbereich sind nach Fach gruppiert (Mathe, Deutsch). */
+.fachgruppe { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); }
+.fach-titel { margin: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; align-items: flex-start; }
+
+/* Themenkarte: je Fach "Jetzt dran" und aufklappbar "Schon geschafft" (im Unterricht abgeschlossen, bleibt spielbar). */
+.phase-titel { margin: var(--space-1) 0 0; font-weight: 800; color: var(--color-detail-ffe3a1); text-shadow: 0 2px 6px var(--effect-detail-rgba-0-0-0-5); }
+.schon-geschafft { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); }
+/* Die Kopfzeile muss wie ein Knopf wirken: Fläche, Rand, Pfeil, ausreichend hoch. */
+.schon-geschafft > summary.schon-kopf { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: calc(var(--touch-target) + var(--space-3)); cursor: pointer; list-style: none; border: 2px solid var(--szene-rand); }
+.schon-geschafft > summary.schon-kopf::-webkit-details-marker { display: none; }
+.schon-geschafft > summary.schon-kopf:active { transform: translateY(2px); }
+.schon-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-0-5); text-align: left; }
+.schon-titel { font-weight: 800; font-size: 1.05rem; color: var(--color-warm-cream); }
+.schon-namen { font-weight: 700; font-size: .85rem; color: var(--gedaempft); }
+.schon-pfeil { flex: none; width: 12px; height: 12px; margin-right: var(--space-2); border-right: 3px solid var(--color-warm-cream); border-bottom: 3px solid var(--color-warm-cream); transform: rotate(45deg); transition: transform .2s ease; }
+.schon-geschafft[open] > summary.schon-kopf { border-color: var(--color-warm-gold); }
+.schon-geschafft[open] .schon-pfeil { transform: rotate(-135deg); }
+@media (prefers-reduced-motion: reduce) { .schon-pfeil { transition: none; } }
+.knopf-zusatz { display: block; font-size: .8rem; font-weight: 700; line-height: 1.2; }

@@ -170,11 +170,22 @@ test('Sterne pro Thema', () => {
   assert.equal(topicStars(s, 'B'), 0)
 })
 
-test('Aufgabenauswahl: Mix hat von jedem Thema mindestens eine Aufgabe', () => {
+test('Aufgabenauswahl: Hauptrunde hat von jedem aktuellen Thema mindestens eine Aufgabe und genau zwei aus der Wiederholung', () => {
   const skill = initialState('S').skill
   for (let seed = 1; seed <= 200; seed++) {
     const typen = selectTypes(createRng(seed), skill, 10)
     assert.equal(typen.length, 10)
+    for (const th of ['D', 'E'] as const) assert.ok(typen.some((t) => TOPIC_OF[t] === th), `Thema ${th} fehlt`)
+    assert.equal(typen.filter((t) => ['A', 'B', 'C'].includes(TOPIC_OF[t])).length, 2, `Seed ${seed}: zwei Aufgaben aus der Wiederholung`)
+  }
+})
+
+test('Aufgabenauswahl: Buchmodus zieht nur aus den abgeschlossenen Lernfeldern, jedes einmal garantiert', () => {
+  const skill = initialState('S').skill
+  for (let seed = 1; seed <= 200; seed++) {
+    const typen = selectTypes(createRng(seed), skill, 10, undefined, 'wiederholung')
+    assert.equal(typen.length, 10)
+    for (const t of typen) assert.ok(['A', 'B', 'C'].includes(TOPIC_OF[t]), `${t} gehört nicht zur Wiederholung`)
     for (const th of ['A', 'B', 'C'] as const) assert.ok(typen.some((t) => TOPIC_OF[t] === th), `Thema ${th} fehlt`)
   }
 })
@@ -197,7 +208,7 @@ test('Aufgabenauswahl folgt grob 60/30/10 nach Lernstand', () => {
   const N = 3000
   const rng = createRng(7)
   for (let i = 0; i < N; i++) {
-    for (const t of selectTypes(rng, skill, 10)) {
+    for (const t of selectTypes(rng, skill, 10, undefined, 'wiederholung')) {
       if (skill[t] <= 1) zaehler.schwach++
       else if (skill[t] === 2) zaehler.mittel++
       else zaehler.stark++
