@@ -7,6 +7,7 @@ import type { GameState } from '../logic/game.ts'
 import { createRng, int } from '../logic/rng.ts'
 import { merkeSicherung } from '../storage.ts'
 import { Info } from './Info.tsx'
+import { Szene } from './Szene.tsx'
 import { Schuppen } from './Schuppen.tsx'
 import { titelVon } from '../logic/rueckblick.ts'
 import {
@@ -42,7 +43,9 @@ export function Parent({ state, onChange, onReset, onClose }: Props) {
 
   if (!frei) {
     return (
-      <main className="eltern">
+      <>
+<Szene bild="kristallwald" />
+<main className="eltern">
         <h1>Bereich für Erwachsene</h1>
         <p>Bitte löse zum Öffnen: {aufgabe.a} mal {aufgabe.b}</p>
         <form className="eingabe" onSubmit={(e) => { e.preventDefault(); setFrei(Number(antwort) === aufgabe.a * aufgabe.b) }}>
@@ -51,6 +54,7 @@ export function Parent({ state, onChange, onReset, onClose }: Props) {
         </form>
         <button className="knopf klein" type="button" onClick={onClose}>Zurück</button>
       </main>
+</>
     )
   }
 
@@ -77,7 +81,9 @@ export function Parent({ state, onChange, onReset, onClose }: Props) {
   const rat = empfehlung(state.verlauf, state.name)
 
   return (
-    <main className="eltern">
+    <>
+<Szene bild="kristallwald" />
+<main className="eltern">
       <h1>Bereich für Erwachsene</h1>
       <button className="knopf klein" type="button" onClick={onClose}>Zurück zur Schlange</button>
 
@@ -172,5 +178,6 @@ export function Parent({ state, onChange, onReset, onClose }: Props) {
         Alles zurücksetzen
       </button>
     </main>
+</>
   )
 }

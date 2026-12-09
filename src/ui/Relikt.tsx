@@ -11,6 +11,7 @@ import { TaskView } from './TaskView.tsx'
 import { LoesungsBild } from './Visuals.tsx'
 import { Schuppen } from './Schuppen.tsx'
 import { klang } from './klang.ts'
+import { Szene } from './Szene.tsx'
 
 interface Props {
   state: GameState
@@ -38,16 +39,18 @@ export function Reliktbereich({ state, onChange, onClose }: Props) {
 
   const felder = [...new Set(relikte.map((r) => r.topic))]
   return (
+    <>
+    <Szene bild="lichtung" />
     <main className="start">
-      <header className="seitenkopf">
+      <header className="seitenkopf szenen-karte reihe schmal">
         <button className="knopf klein" type="button" onClick={onClose} aria-label="Zurück"><span aria-hidden="true">←</span> Zurück</button>
         <h2>Relikte</h2>
       </header>
-      <p className="klein-text">
+      <p className="klein-text szenen-karte schmal">
         Relikte sind freiwillige Expertenaufgaben. Beim ersten Erfolg gibt es {CONFIG.reliktMuenzen} Münzen. Deine Sterne ändern sich dabei nicht.
       </p>
       {felder.map((topic) => (
-        <section key={topic} className="relikt-feld" aria-label={TOPIC_NAMES[topic]}>
+        <section key={topic} className="relikt-feld szenen-karte" aria-label={TOPIC_NAMES[topic]}>
           <h3>{TOPIC_NAMES[topic]}</h3>
           <ul className="relikte">
             {relikte.filter((r) => r.topic === topic).map((r) => {
@@ -65,6 +68,7 @@ export function Reliktbereich({ state, onChange, onClose }: Props) {
         </section>
       ))}
     </main>
+    </>
   )
 }
 
@@ -91,24 +95,29 @@ function Reliktlauf({ relikt, state, onFertig, onZurueck }: { relikt: ReliktTyp;
 
   if (ende) {
     return (
+      <>
+      <Szene bild="waldtal" dichte="warm" />
       <main className="start">
-        <h2>{ende.geschafft ? 'Relikt geschafft!' : 'Fast!'}</h2>
+        <h2 className="szenen-karte">{ende.geschafft ? 'Relikt geschafft!' : 'Fast!'}</h2>
         <p className="ergebnis-text">{treffer} von {aufgaben.length} gleich richtig.</p>
         {ende.erstmals && <p className="feier"><span aria-hidden="true">🪙</span> +{ende.muenzen} Münzen!</p>}
         {ende.geschafft && !ende.erstmals && <p className="klein-text">Dieses Relikt hast du schon gefunden. Noch einmal üben macht Spaß, bringt aber keine weiteren Münzen.</p>}
         {!ende.geschafft && <p className="klein-text">Du brauchst {CONFIG.reliktMinTreffer} richtige Antworten gleich beim ersten Mal. Probier es gern noch einmal.</p>}
         <button className="knopf gross hauptknopf" type="button" autoFocus onClick={onZurueck}>Zurück zu den Relikten</button>
       </main>
+      </>
     )
   }
 
   return (
+    <>
+    <Szene bild="wald" dichte="lernen" />
     <main className="runde">
-      <header className="runde-kopf">
+      <header className="runde-kopf szenen-karte reihe schmal">
         <button className="knopf klein" type="button" onClick={onZurueck}>← Zurück</button>
         <p className="thema">Relikt: {relikt.name} <Schuppen stufe={3} mitWort /></p>
       </header>
-      <p className="klein-text">Aufgabe {index + 1} von {aufgaben.length}. Du hast nur einen Versuch.</p>
+      <p className="klein-text szenen-karte schmal">Aufgabe {index + 1} von {aufgaben.length}. Du hast nur einen Versuch.</p>
       {richtig === null ? (
         <TaskView key={index} task={task} attempt={1} onSubmit={abgeben} />
       ) : (
@@ -124,5 +133,6 @@ function Reliktlauf({ relikt, state, onFertig, onZurueck }: { relikt: ReliktTyp;
         </div>
       )}
     </main>
+    </>
   )
 }

@@ -125,15 +125,26 @@ export function LueckenSatz({ davor, danach, fuelle }: { davor: string[]; danach
   )
 }
 
+/**
+ * Pergamenttafel als Denkfläche: Die Schreibfläche nimmt eine Frage, ein Bild oder eine Figur auf, die Antworten bleiben echte Knöpfe darunter.
+ * `fokus` ist die große Fassung für die Frage: Die Tafel ist das zentrale Element der Aufgabe.
+ */
+export function Pergament({ tafel, fokus = false, children }: { tafel: string; fokus?: boolean; children: ReactNode }) {
+  const basis = import.meta.env.BASE_URL
+  return (
+    <div className={fokus ? 'pergament fokus' : 'pergament'} style={{ backgroundImage: `url(${basis}images/hintergruende/${tafel})` }}>
+      <div className="pergament-inhalt">{children}</div>
+    </div>
+  )
+}
+
 /** Illustration einer Handlung (DEV1) auf einer Pergamenttafel. Das Bild zeigt keine Schrift, die Antworten bleiben echte Knöpfe. */
 export function VerbBildKarte({ datei, alt, tafel }: { datei: string; alt: string; tafel: string }) {
   const basis = import.meta.env.BASE_URL
   return (
-    <div className="pergament" style={{ backgroundImage: `url(${basis}images/hintergruende/${tafel})` }}>
-      <div className="pergament-inhalt">
-        <img className="verbbild" src={`${basis}images/verben/${datei}`} alt={alt} width={302} height={254} draggable={false} />
-      </div>
-    </div>
+    <Pergament tafel={tafel}>
+      <img className="verbbild" src={`${basis}images/verben/${datei}`} alt={alt} width={302} height={254} draggable={false} />
+    </Pergament>
   )
 }
 

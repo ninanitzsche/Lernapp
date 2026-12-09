@@ -25,6 +25,7 @@ import { TASK_TYPES, TOPIC_OF } from './logic/tasks.ts'
 import type { Stufe } from './logic/tasks.ts'
 import { Muenzen, Shop } from './ui/Shop.tsx'
 import { kontostand } from './logic/shop.ts'
+import { Szene } from './ui/Szene.tsx'
 
 type View = 'home' | 'round' | 'result' | 'haeutung' | 'parent' | 'shop' | 'themen' | 'album' | 'relikte'
 
@@ -42,6 +43,7 @@ function Startgruss({ onFertig }: { onFertig: () => void }) {
       type="button" className="startgruss" aria-label="Nico's Snake App. Tippen zum Starten." onClick={onFertig}
       initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
     >
+      <Szene bild="kristallwald" dichte="dunkel" />
       <motion.img
         src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="" draggable={false}
         initial={{ scale: 0.6, opacity: 0, rotate: -4 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 180, damping: 13 }}
@@ -135,36 +137,43 @@ function AppInhalt() {
   const gesamtRunden = Object.values(state.rounds).reduce((s, n) => s + n, 0)
   const sichern = sicherungFaellig(gesamtRunden, letzteSicherung(), now)
   return (
-    <main className="start">
-      <img className="start-logo" src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="Nico's Snake App" draggable={false} />
-      <Snake state={state} now={now} onChange={setState} />
-      {heuteRunden >= CONFIG.foodRoundsPerDay && (
-        <p className="satt">{state.name} ist satt. Üben geht trotzdem!</p>
-      )}
-      {pause ? (
-        <button className="knopf gross hauptknopf" type="button" onClick={weitermachen}>Weiter: Aufgabe {pause.index + 1} von {pause.aufgaben.length}</button>
-      ) : (
-        <button className="knopf gross hauptknopf" type="button" onClick={() => starten()}>Runde starten</button>
-      )}
-      <div className="zeile">
-        <button className="knopf klein" type="button" onClick={() => setView('themen')}>Themen und Buch</button>
-        <button className="knopf klein" type="button" onClick={() => setView('album')}>
-          <span aria-hidden="true">🐍</span>&nbsp;Album{state.meilensteine.length > 0 && <>&nbsp;<span className="album-zahl">{state.meilensteine.length}</span></>}
-        </button>
-        <button className="knopf klein" type="button" onClick={() => setView('shop')}>
-          <span aria-hidden="true">🛍️</span>&nbsp;Shop&nbsp;<Muenzen n={kontostand(state)} />
-        </button>
-        {reliktBereichSichtbar(state) && (
-          <button className="knopf klein" type="button" onClick={() => setView('relikte')}><span aria-hidden="true">🗝️</span>&nbsp;Relikte</button>
+    <>
+      <Szene bild="wald" />
+      <main className="start">
+        <img className="start-logo" src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="Nico's Snake App" draggable={false} />
+        <div className="szenen-karte home-karte">
+          <Snake state={state} now={now} onChange={setState} />
+        </div>
+        {heuteRunden >= CONFIG.foodRoundsPerDay && (
+          <p className="satt">{state.name} ist satt. Üben geht trotzdem!</p>
         )}
-      </div>
-      <div className="zeile">
-        <button className="link" type="button" onClick={() => setIntro(true)}>Wie geht das?</button>
-        <button className="link" type="button" onClick={() => setView('parent')}>
-          Für Erwachsene{sichern && <span className="hinweis-punkt" role="img" aria-label="Eine Sicherung ist fällig" />}
-        </button>
-      </div>
-    </main>
+        {pause ? (
+          <button className="knopf gross hauptknopf" type="button" onClick={weitermachen}>Weiter: Aufgabe {pause.index + 1} von {pause.aufgaben.length}</button>
+        ) : (
+          <button className="knopf gross hauptknopf" type="button" onClick={() => starten()}>Runde starten</button>
+        )}
+        <div className="szenen-karte">
+          <div className="zeile">
+            <button className="knopf klein" type="button" onClick={() => setView('themen')}>Themen und Buch</button>
+            <button className="knopf klein" type="button" onClick={() => setView('album')}>
+              <span aria-hidden="true">🐍</span>&nbsp;Album{state.meilensteine.length > 0 && <>&nbsp;<span className="album-zahl">{state.meilensteine.length}</span></>}
+            </button>
+            <button className="knopf klein" type="button" onClick={() => setView('shop')}>
+              <span aria-hidden="true">🛍️</span>&nbsp;Shop&nbsp;<Muenzen n={kontostand(state)} />
+            </button>
+            {reliktBereichSichtbar(state) && (
+              <button className="knopf klein" type="button" onClick={() => setView('relikte')}><span aria-hidden="true">🗝️</span>&nbsp;Relikte</button>
+            )}
+          </div>
+          <div className="zeile">
+            <button className="link" type="button" onClick={() => setIntro(true)}>Wie geht das?</button>
+            <button className="link" type="button" onClick={() => setView('parent')}>
+              Für Erwachsene{sichern && <span className="hinweis-punkt" role="img" aria-label="Eine Sicherung ist fällig" />}
+            </button>
+          </div>
+        </div>
+      </main>
+    </>
   )
 }
 
@@ -185,12 +194,15 @@ function themenStufe(state: GameState, t: Topic): Stufe {
 
 function AlbumAnsicht({ state, onClose }: { state: GameState; onClose: () => void }) {
   return (
-    <main className="start">
-      <Seitenkopf titel="Album" onClose={onClose} />
-      <Wissensalbum state={state} />
-      <h3>Meine Häute</h3>
-      <Album state={state} />
-    </main>
+    <>
+      <Szene bild="lichtung" />
+      <main className="start">
+        <div className="szenen-karte"><Seitenkopf titel="Album" onClose={onClose} /></div>
+        <Wissensalbum state={state} />
+        <h3 className="szenen-karte">Meine Häute</h3>
+        <Album state={state} />
+      </main>
+    </>
   )
 }
 
@@ -212,14 +224,16 @@ function NaechstesZiel({ state, topic }: { state: GameState; topic: Topic }) {
 
 function Themen({ state, pausiert, onStart, onClose }: { state: GameState; pausiert: boolean; onStart: (t?: Topic, q?: 'buch' | 'mix', schwer?: boolean) => void; onClose: () => void }) {
   return (
+    <>
+    <Szene bild="wald" />
     <main className="start">
-      <Seitenkopf titel="Üben" onClose={onClose} />
+      <div className="szenen-karte"><Seitenkopf titel="Üben" onClose={onClose} /></div>
       {pausiert && <p className="satt">Eine neue Runde ersetzt deine Pause.</p>}
       <button className="knopf klein buchknopf" type="button" onClick={() => onStart(undefined, 'buch')}>📖 Aufgaben aus deinem Buch</button>
       <button className="knopf buchknopf knobel" type="button" onClick={() => onStart(undefined, 'mix', true)}>
         <span aria-hidden="true">🧠</span>&nbsp;Knobelrunde
       </button>
-      <h3>Oder ein Thema üben</h3>
+      <h3 className="szenen-karte">Oder ein Thema üben</h3>
       <div className="themen">
         {TOPICS.map((t, i) => (
           <motion.div
@@ -238,45 +252,52 @@ function Themen({ state, pausiert, onStart, onClose }: { state: GameState; pausi
           </motion.div>
         ))}
       </div>
-      <Info titel="Was bedeuten Schuppen, Knobelrunde und Sterne?">
+      <div className="szenen-karte"><Info titel="Was bedeuten Schuppen, Knobelrunde und Sterne?">
         Schuppen zeigen, wie knifflig eine Aufgabe ist: eine ist leicht, zwei sind mittel, drei sind knifflig. Knifflige Aufgaben geben viel mehr Futter.
         Schaffst du in der Knobelrunde 7 von 10 gleich richtig, gibt es zwei Extra-Münzen.
         Jedes Thema hat fünf Sterne. Du verdienst sie nacheinander, wenn du Aufgaben in mehreren Runden gleich beim ersten Mal richtig löst.
         Jeder Stern bringt eine Münze. Hast du alle fünf, bekommst du einen Pokal für dein Terrarium.
-      </Info>
+      </Info></div>
     </main>
+    </>
   )
 }
 
 function ShopAnsicht({ state, onChange, onClose }: { state: GameState; onChange: (s: GameState) => void; onClose: () => void }) {
   return (
-    <main className="start">
-      <Seitenkopf titel="Shop" onClose={onClose} />
-      <TerrariumVorschau state={state} onChange={onChange} />
-      <Shop state={state} onChange={onChange} />
-    </main>
+    <>
+      <Szene bild="lichtung" />
+      <main className="start">
+        <div className="szenen-karte"><Seitenkopf titel="Shop" onClose={onClose} /></div>
+        <TerrariumVorschau state={state} onChange={onChange} />
+        <div className="szenen-karte waechst"><Shop state={state} onChange={onChange} /></div>
+      </main>
+    </>
   )
 }
 
 function Willkommen({ onStart }: { onStart: (name: string) => void }) {
   const [name, setName] = useState('')
   return (
-    <main className="start willkommen-screen">
-      <h1 className="sr-only">Nico's Snake App</h1>
-      <div className="willkommen-marke">
-        <img className="willkommen-logo" src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="Nico's Snake App" />
-      </div>
-      <div className="willkommen-tier">
-        <img className="willkommen-bild" src={`${import.meta.env.BASE_URL}images/snake/app/baby-standard.webp`} alt="Eine kleine grüne Schlange – so beginnt dein Abenteuer" />
-      </div>
-      <section className="willkommen-einstieg" aria-label="Deine Schlange einrichten">
-        <p>Wie soll die Schlange heißen?</p>
-        <form className="eingabe" onSubmit={(e) => { e.preventDefault(); if (name.trim()) onStart(name.trim()) }}>
-          <input className="textfeld" maxLength={20} autoFocus value={name} onChange={(e) => setName(e.target.value)} aria-label="Name der Schlange" placeholder="Schlangennamen eingeben" />
-          <button className="knopf gross" type="submit" disabled={!name.trim()}>Los geht's</button>
-        </form>
-      </section>
-    </main>
+    <>
+      <Szene bild="kristallwald" dichte="dunkel" />
+      <main className="start willkommen-screen">
+        <h1 className="sr-only">Nico's Snake App</h1>
+        <div className="willkommen-marke">
+          <img className="willkommen-logo" src={`${import.meta.env.BASE_URL}images/logo.webp`} alt="Nico's Snake App" />
+        </div>
+        <div className="willkommen-tier">
+          <img className="willkommen-bild" src={`${import.meta.env.BASE_URL}images/snake/app/baby-standard.webp`} alt="Eine kleine grüne Schlange – so beginnt dein Abenteuer" />
+        </div>
+        <section className="willkommen-einstieg szenen-karte" aria-label="Deine Schlange einrichten">
+          <p>Wie soll die Schlange heißen?</p>
+          <form className="eingabe" onSubmit={(e) => { e.preventDefault(); if (name.trim()) onStart(name.trim()) }}>
+            <input className="textfeld" maxLength={20} autoFocus value={name} onChange={(e) => setName(e.target.value)} aria-label="Name der Schlange" placeholder="Schlangennamen eingeben" />
+            <button className="knopf gross" type="submit" disabled={!name.trim()}>Los geht's</button>
+          </form>
+        </section>
+      </main>
+    </>
   )
 }
 
@@ -287,38 +308,43 @@ function Ergebnis({ state, summary, onDone }: { state: GameState; summary: Round
   useEffect(() => (summary.tagesMuenze ? muenzRegen() : undefined), [summary.tagesMuenze])
   const pop = { type: 'spring', stiffness: 360, damping: 14 } as const
   return (
-    <main className="start">
-      <ErgebnisSchlange state={state} summary={summary} />
-      {summary.tagesMuenze && <Blase text={mitbringsel} klasse="mitbringsel" />}
-      {summary.leveledUp && (
-        <motion.p className="feier" initial={{ scale: 0.2, rotate: -10, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ ...pop, delay: 1.2 }}>
-          {state.name} ist gewachsen!
-        </motion.p>
-      )}
-      {summary.knobelMuenze && (
-        <motion.p className="feier" initial={{ scale: 0.2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...pop, delay: 0.3 }}>
-          Knobelmeister!
-        </motion.p>
-      )}
-      {muenzen > 0 && (
-        <motion.p
-          className="feier" initial={{ scale: 0.2, y: 30, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ ...pop, delay: 0.6 }}
-        >
-          <span aria-hidden="true">🪙</span> +{muenzen} {muenzen === 1 ? 'Münze' : 'Münzen'}!
-        </motion.p>
-      )}
-      {summary.satt ? (
-        <p className="ergebnis-text">{state.name} ist satt. Üben hilft trotzdem!</p>
-      ) : (
-        <p className="ergebnis-text">
-          {state.name} hat {gesamt} Futter bekommen.
-          {summary.knobelFutter > 0 && <span className="chip">davon knifflig: +{summary.knobelFutter}</span>}
-          {summary.serienFutter > 0 && <span className="chip">+{summary.serienFutter} Serie</span>}
-          {summary.bonusFood > 0 && <span className="chip">+{summary.bonusFood} Rundenbonus</span>}
-          {summary.denkimpulsFutter > 0 && <span className="chip">Denkimpuls: {summary.denkimpulsFutter} Futter weniger</span>}
-        </p>
-      )}
-      <button className="knopf gross hauptknopf" type="button" onClick={onDone}>{summary.meilensteine.length > 0 ? 'Weiter' : 'Fertig'}</button>
-    </main>
+    <>
+      <Szene bild="waldtal" dichte="warm" />
+      <main className="start">
+        <ErgebnisSchlange state={state} summary={summary} />
+        {summary.tagesMuenze && <Blase text={mitbringsel} klasse="mitbringsel" />}
+        <div className="szenen-karte">
+          {summary.leveledUp && (
+            <motion.p className="feier" initial={{ scale: 0.2, rotate: -10, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ ...pop, delay: 1.2 }}>
+              {state.name} ist gewachsen!
+            </motion.p>
+          )}
+          {summary.knobelMuenze && (
+            <motion.p className="feier" initial={{ scale: 0.2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...pop, delay: 0.3 }}>
+              Knobelmeister!
+            </motion.p>
+          )}
+          {muenzen > 0 && (
+            <motion.p
+              className="feier" initial={{ scale: 0.2, y: 30, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ ...pop, delay: 0.6 }}
+            >
+              <span aria-hidden="true">🪙</span> +{muenzen} {muenzen === 1 ? 'Münze' : 'Münzen'}!
+            </motion.p>
+          )}
+          {summary.satt ? (
+            <p className="ergebnis-text">{state.name} ist satt. Üben hilft trotzdem!</p>
+          ) : (
+            <p className="ergebnis-text">
+              {state.name} hat {gesamt} Futter bekommen.
+              {summary.knobelFutter > 0 && <span className="chip">davon knifflig: +{summary.knobelFutter}</span>}
+              {summary.serienFutter > 0 && <span className="chip">+{summary.serienFutter} Serie</span>}
+              {summary.bonusFood > 0 && <span className="chip">+{summary.bonusFood} Rundenbonus</span>}
+              {summary.denkimpulsFutter > 0 && <span className="chip">Denkimpuls: {summary.denkimpulsFutter} Futter weniger</span>}
+            </p>
+          )}
+        </div>
+        <button className="knopf gross hauptknopf" type="button" onClick={onDone}>{summary.meilensteine.length > 0 ? 'Weiter' : 'Fertig'}</button>
+      </main>
+    </>
   )
 }

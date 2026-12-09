@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Blase } from './Snake.tsx'
 import { spruch } from './reaktion.ts'
 import { sprich, stoppe } from './stimme.ts'
+import { Szene } from './Szene.tsx'
 
 interface Schritt {
   bild: string
@@ -32,6 +33,8 @@ export function Einfuehrung({ name, onFertig }: { name: string; onFertig: () => 
   }
 
   return (
+    <>
+    <Szene bild="kristallwald" />
     <main className="start einfuehrung">
       <AnimatePresence mode="wait">
         <motion.div
@@ -60,8 +63,11 @@ export function Einfuehrung({ name, onFertig }: { name: string; onFertig: () => 
         {schritte.map((_, i) => <span key={i} className={i < nr ? 'punkt fertig' : i === nr ? 'punkt aktuell' : 'punkt'} />)}
       </div>
       <button className="knopf gross hauptknopf" type="button" onClick={weiter} autoFocus>{letzter ? 'Los geht\'s!' : 'Weiter'}</button>
-      <button className="link" type="button" onClick={() => sprich(s.text, { immer: true })}>🔊 Nochmal anhören</button>
-      {!letzter && <button className="link" type="button" onClick={onFertig}>Überspringen</button>}
+      <div className="szenen-karte schmal">
+        <button className="link" type="button" onClick={() => sprich(s.text, { immer: true })}>🔊 Nochmal anhören</button>
+        {!letzter && <button className="link" type="button" onClick={onFertig}>Überspringen</button>}
+      </div>
     </main>
+    </>
   )
 }
