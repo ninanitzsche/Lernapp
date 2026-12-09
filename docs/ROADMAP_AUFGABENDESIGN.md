@@ -387,7 +387,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **D2 – Ecken und Seiten zählen**
 
-- [ ] Jede Ecke und jede Seite muss klar sichtbar und zählbar sein. *Zählhilfe (Q-004) implementiert, nicht verifiziert:* Im Tipp lassen sich Ecken bzw. Seiten antippen und markieren, ein Zähler zeigt die Anzahl der Markierungen; die Antwort wird weiter im Zahlenfeld gegeben. Touch-Ziele und Fokus noch ungeprüft.
+- [ ] Jede Ecke und jede Seite muss klar sichtbar und zählbar sein. *Zählhilfe (Q-004) überarbeitet:* im Tipp mindestens 44 px große SVG-Trefferflächen, Figur mindestens 112 px hoch, Zähler „X von N“; Antwort bleibt im Zahlenfeld. Größenprüfung automatisiert, reale Touch-Bedienung und Fokus auf dem Smartphone noch offen.
 - [ ] Keine verdeckten, doppelt wirkenden oder dekorativ hinzugefügten Linien.
 - [ ] Markierungen dürfen nicht die Lösung vorwegnehmen.
 - [ ] Tests und Sichtprüfung durchführen.
@@ -500,9 +500,9 @@ Dieser Abschnitt sammelt, was Claude Code nicht allein entscheiden darf oder noc
 | Q-001 | Sind gestrichelte verdeckte Kanten bei Würfel und Quader in D4 die gewünschte Darstellung? Alternativen: durchgezogene Kanten, Transparenz-Ansicht, Ecken-Markierungen. | EPIC-04 D4 | Entschieden (Nina, 09.12.2026): sichtbare Linien durchgezogen, verdeckte Kanten gestrichelt, gestrichelt erst bei Hinweisanfrage (Tipp). Umgesetzt, nicht verifiziert. |
 | Q-002 | Sollen die verdeckten Kanten auch in D3 (Körper erkennen) erscheinen oder nur in D4? Aktuell nur D4. | EPIC-04 D3/D4 | Entschieden: ebenfalls erst bei Hinweisanfrage, gilt für D3 und D4. Umgesetzt (Tipp im zweiten Versuch und Lösungsbild), nicht verifiziert. |
 | Q-003 | Soll die Lösung von D4 (Lösungsbild nach falscher Antwort) die Ecken oder Kanten farbig oder nummeriert markieren? Aktuell nur das Bild ohne Markierung. | EPIC-04 D4 | Entschieden: ja, wenn ohne großen Aufwand. Umgesetzt für D4: Lösungsbild zeigt verdeckte Kanten gestrichelt, bei der Frage nach Ecken sind alle acht Ecken markiert. Kanten und Flächen werden nicht nummeriert. Nicht verifiziert. |
-| Q-004 | D2 zeigt die Figur ohne Markierungen. Soll ein optionaler Zählhilfe-Modus (Ecken antippbar) eingeplant werden, oder bleibt D2 reine Eingabe? Das wäre ein neues Antwortmodell und braucht eine Produktentscheidung. | EPIC-04 D2 | Entschieden: ja. Umgesetzt als Zählhilfe im Tipp (zweiter Versuch): Ecken bzw. Seiten antippbar und markierbar, Zähler darunter; die Antwort wird weiter über das Zahlenfeld gegeben. Nicht verifiziert. |
+| Q-004 | D2 zeigt die Figur ohne Markierungen. Soll ein optionaler Zählhilfe-Modus eingeplant werden? | EPIC-04 D2 | Entschieden: ja. Die Zählhilfe erscheint nur im Tipp (zweiter Versuch). Eck-Trefferflächen haben mindestens 44 px Durchmesser, Seiten-Trefferflächen mindestens 44 px Breite; die Figur ist dafür mindestens 112 px hoch. Der Zähler zeigt „X von N“. Die Antwort bleibt im Zahlenfeld. Automatisierte Größenprüfung ergänzt; echte Touch-Prüfung auf dem Smartphone steht noch aus. |
 | Q-005 | D5 zeigt Kreis und Kugel in derselben Auswahlmenge. Ist das für Klasse 2 eindeutig genug, oder sollen 2D- und 3D-Figuren in D5 nicht gemischt werden? | EPIC-04 D5 | Entschieden: Verwechslungspaare gehören in D5. Umgesetzt für knifflig: die Reihe enthält immer Kreis+Kugel, Quadrat+Würfel oder Quadrat+Quader (Test ergänzt). Leicht und mittel bleiben zufällig und können solche Paare enthalten. Nicht verifiziert. |
-| Q-006 | DEV1: Freigabe der Motivliste in Abschnitt 4b (Auswahl, Anzahl, Stil) vor jeder Bildgenerierung. | EPIC-02 | Entschieden: Claude brainstormt (Abschnitt 4b, Erweiterung), ChatGPT setzt die Motive um. Freigabe der Prompts durch Nina bleibt Pflicht (Abschnitt 1.5). |
+| Q-006 | DEV1: Freigabe der Motivliste in Abschnitt 4b (Auswahl, Anzahl, Stil) vor jeder Bildgenerierung. | EPIC-02 | Entschieden: Es gilt ausschließlich die freigegebene 20er-Liste aus `CHATGPT_PROMPTS_LERNBILDER.md` §8.1. V13 wird mit `b_09_springen_frosch-stein.webp` als „hüpfen“ abgedeckt; V16 nutzt das eindeutige Flugmotiv `b_05`, V17 wird als „tauchen“, V18 als „piepsen“ zugeordnet. Elf weitere Dateien bleiben im Repository, aber außerhalb des aktiven Pools. Keine neue Bildgenerierung. |
 | Q-007 | DEV2: redaktionelle Prüfung der Satz- und Wortlisten (Entwurf in `verbenDaten.ts`). | EPIC-03 | Entschieden: umsetzen. Redaktionelle Prüfung durch Claude durchgeführt, Ergebnis in Abschnitt 4f. Fachliche Freigabe durch Nina und Abgleich mit dem Jo-Jo-Material bleiben offen. |
 | Q-008 | DEV2/DEV3: Soll ein Satz mit Eigenname am Satzanfang (z. B. „Mia ...") in DEV3 weiter vorkommen, obwohl Großschreibung dort kein Verbhinweis sein darf? | EPIC-01 | Entschieden (Nina, 09.12.2026): Die Sätze mit Eigennamen am Anfang bleiben drin. Keine Änderung am Code. |
 | Q-009 | Auswahl und Inline-Wortauswahl werten sofort beim Tippen aus, Figurenkarten und Ziffernblock haben einen Prüfen-Schritt. Bleibt das fachbezogen oder soll vereinheitlicht werden (Abschnitt 4d)? | EPIC-05 | Entschieden: kann so bleiben. Die unterschiedlichen Muster (sofortige Auswertung bzw. Prüfen-Schritt) bleiben fachbezogen bestehen. |
@@ -521,7 +521,7 @@ Dieser Abschnitt sammelt, was Claude Code nicht allein entscheiden darf oder noc
 - [ ] Sichtprüfung Smartphone-Hochformat für DEV2, DEV3 und D4 (benötigt laufende Preview).
 - [ ] Mathe D1–D5 und DEV1–DEV3: Regression-Baseline und Bestandsinventur abschließen (EPIC-00). Stand: Code-Inventur und Baseline in Abschnitt 4c dokumentiert; Sichtprüfung offen (Checkliste in 4e).
 - [x] Test ergänzen, der die Zahlen der Mathe-Aufgaben absichert (erledigt 09.12.2026: D1 Prompt gegen Karte, D2 Ecken und Seiten, D3 Körper gegen Beschreibung, D4 6/8/12 je Stufe, Eingabeart je Typ und Stufe stabil). Nicht abgedeckt: die Geometrie der SVG-Punkte selbst (Viereck konvex), da `Figuren.tsx` im Node-Testlauf nicht ladbar ist; per Handrechnung geprüft, nicht automatisiert.
-- [ ] Asset-Einbindung für DEV1: umgesetzt am 09.12.2026 (Visual `bild`, Alt-Text, Zuordnung, Tests); offen bleibt die Sichtprüfung. Platzhalterbilder gibt es nicht, es sind die von Nina gelieferten Bilder.
+- [x] Asset-Einbindung für DEV1: 31 Dateien vorhanden, aktiver Pool auf die 20 freigegebenen Motive begrenzt; 11 Zusatzdateien bleiben ausdrücklich zurückgestellt (09.12.2026). (Visual `bild`, Alt-Text, Zuordnung, Tests); offen bleibt die Sichtprüfung. Platzhalterbilder gibt es nicht, es sind die von Nina gelieferten Bilder.
 - [ ] D3/D4 in `docs/DESIGN_SYSTEM.md` und `FEATURES.md` nachführen (Q-001 bis Q-004 sind entschieden; Eintrag erst nach Abnahme der Sichtprüfung).
 
 ---
@@ -681,7 +681,7 @@ Diese Prüfung hat die Aussagen der Roadmap gegen Code, Tests, Git und Dokumente
 
 **Nicht committet (Stand dieser Prüfung):** Alle Änderungen nach `0ac5a45`. Das sind DEV2 (Lückensatz), die Tests und Anpassungen für DEV1 und Mathe D, die UI-Änderungen in `Figuren.tsx`, `TaskView.tsx`, `Visuals.tsx`, `index.css` sowie die Dokumentänderungen. Ein Commit erfolgt erst auf Ninas Auftrag (Q-103).
 
-**Bekannte Grenzen der Umsetzung:** Zählhilfe-Touchziele haben Radius 14 in einer 100er-ViewBox. Bei der Figurenhöhe von 80 bis 140 px (`clamp` in `.figur`) sind das rechnerisch etwa 11 bis 20 px Radius, also teils unter dem Zielmaß von 44 px Durchmesser. Das muss auf dem Smartphone geprüft und gegebenenfalls vergrößert werden. Die Zählhilfe zeigt nur die Anzahl der Markierungen, sie prüft nicht, ob alle Ecken markiert wurden.
+**Aktueller Stand der Zählhilfe:** Die alten 14er-Trefferflächen wurden ersetzt. Die interaktive D2-Figur ist mindestens 112 px hoch; Eckziele haben 20 SVG-Einheiten Radius, Seitenziele 40 SVG-Einheiten Strichbreite. Bei der Mindesthöhe ergeben beide mindestens 44,8 px. Der Zähler zeigt die Markierungen als „X von N“, prüft aber weiterhin nicht selbst, ob die Markierungen fachlich richtig gesetzt wurden. Die tatsächliche Bedienbarkeit muss in der Preview auf einem Smartphone bestätigt werden.
 
 ---
 
@@ -741,9 +741,9 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, Baseline (228 von 228) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
 | EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; `npm test` und `tsc -b` erfolgreich; Produktionsbuild offen |
-| EPIC-02 DEV1 | Implementiert | Motivkonzept freigegeben (Nina); 31 Bilder und 4 Pergamenttafeln eingebunden, Zuordnung und Tests (228 von 228, `tsc -b` ohne Fehler); Sichtprüfung und Produktionsbuild offen. Prompt-Freigabe: Bilder wurden laut Nina anhand der Prompt-Datei erzeugt. |
+| EPIC-02 DEV1 | Implementiert, Pool korrigiert | 31 Bilder und 4 Tafeln eingebunden; exakt 20 freigegebene Motive aktiv, 11 Zusatzdateien zurückgestellt. V13 hüpfen über Frosch-Sprungmotiv abgedeckt; Bildgrößen bleiben für den ersten Preview-Test unverändert. Sichtprüfung offen. |
 | EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, `npm test` und `tsc -b` erfolgreich, redaktionelle Vorprüfung ohne Befund; Sichtprüfung und Produktionsbuild offen |
-| EPIC-04 Mathe D1–D5 | In Arbeit | Code geprüft; implementiert (nicht visuell geprüft): verdeckte Kanten in D3/D4 im Tipp, Ecken-Markierung im D4-Lösungsbild, D2-Zählhilfe, D5-Verwechslungspaare in knifflig; Zahlen-Tests ergänzt; Sichtprüfung offen |
+| EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; Smartphone-Sichtprüfung und Touch-Abnahme offen. |
 | EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
 | EPIC-06 Assets und Gesamt-QA | Offen | Abhängig von Freigaben und Implementierung |
 
@@ -766,3 +766,4 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 
 | 09.12.2026 | Promptbibliothek erweitert: DEV1 mit 20 konkreten Einzelbildprompts und Prüfprompt; DEV2 mit Lückensatz-/Groß-Kleinschreibungs-Prompt; DEV3 mit Satz-/Tokenisierungs-Prompt; ergänzend L1 sowie Geometrie-Spezifikationen für D1–D5. Bildgenerator wird bei Geometrie nicht als Wahrheitsquelle verwendet; Schreibschrift bleibt vorlagenpflichtig. Dokumentiert in `docs/CHATGPT_PROMPTS_LERNBILDER.md` §8. |
+| 09.12.2026 | Creative Direction / UX: DEV1 auf exakt 20 freigegebene Bildmotive begrenzt (11 gelieferte Zusatzdateien zurückgestellt); V13 mit vorhandenem Frosch-Sprungbild als „hüpfen“ zugeordnet, V16/V17/V18 auf die Prompt-Wörter fliegen/tauchen/piepsen abgestimmt. Bildgrößen bleiben für den ersten Preview-Test unverändert. D2-Zählhilfe: Eck- und Seiten-Trefferflächen auf mindestens 44 px ausgelegt, Zähler zeigt „X von N“; Größen-Regressionstests ergänzt. Smartphone-Touchprüfung bleibt offen. |
