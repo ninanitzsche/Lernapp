@@ -143,7 +143,7 @@ Der Schalter könnte für beide Fächer gemeinsam gelten.
 | DE-2 | Welche Schulschrift nutzt die Schule? | Erst klären, dann entscheiden. | Nina |
 | DE-3 | Dürfen Mathe und Deutsch in einer gemeinsamen Tagesrunde gemischt werden? | Nein. Zuerst getrennt, Deutsch nur über die Themenkarte (`imMix: false`). | Nina |
 | DE-4 | Bringen Deutsch-Sterne Münzen? | Ja, damit beide Fächer gleich wirken. Ändert die Münzmenge insgesamt. Muss in `REWARD_SYSTEM.md` stehen. | Nina |
-| DE-5 | Sternkriterien für DEV | Freigegeben; siehe Abschnitt 7. Technische Verifikation bleibt offen. | Nina (fachlich) |
+| DE-5 | Sternkriterien für DEV | Fachlich freigegeben; Zahlenwerte in `CONFIG.kompetenz` abgeglichen, automatisierte Prüfung noch offen. | Nina / Claude |
 | DE-6 | Welches Deutsch-Lehrwerk und Arbeitsheft nutzt die Klasse? | Titel nennen, dann Abgleich wie U9 bei Mathe. | Nina |
 | DE-7 | Vorlesefunktion für Aufgabentexte? | Erst als Test, nicht als Pflicht. | Nina |
 | DE-8 | Name der App und Startbildschirm mit zwei Fächern | Später. Erst die Logik, dann der Name. Speicherschlüssel bleibt. | Nina, ChatGPT |
