@@ -23,7 +23,7 @@ Begriffe wie Schwierigkeit, Lernstand, Kompetenzstern und Entwicklungsstufe sind
 
 ### Lernbereiche
 
-Die App enthält im Fach Mathe drei geprüfte Themenbereiche (A bis C) mit zehn Aufgabentypen. Der Zahlenraum reicht im geprüften Stand bis 100. Zusätzlich gibt es zwei Entwürfe, die noch nicht fachlich freigegeben und nicht am Lehrwerk abgeglichen sind (Stand 09.12.2026, Branch `deutsch`): das Lernfeld D "Raum und Form" (Mathe, fünf Aufgabentypen D1 bis D5, Buchabgleich U9 offen, Figuren nicht gesichtet, `vite build` nicht gelaufen) und das Lernfeld "Verben" im Fach Deutsch (ID `DEV`, drei Aufgabentypen: DEV1 Verb erkennen, DEV2 Schreibweise im Lückensatz, DEV3 Verb im Satz finden; Wortlisten Entwurf, Sternkriterien für DEV freigegeben). Beide sind nur über die Themenkarte erreichbar. Die Tabelle unten zeigt nur A bis C. Quellen: `docs/MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md` und `docs/DEUTSCH_KONZEPT.md`.
+Mathe enthält die Lernfelder A bis D. A bis C umfassen zehn bestehende Aufgabentypen im Zahlenraum bis 100. D „Raum und Form“ umfasst D1–D5 und ist im Code implementiert, mit Generatoren, SVG-Figuren und Tests; Nina bestätigt, dass die Aufgaben funktionieren. Der Lehrwerksabgleich und die manuelle Sicht-/Touch-Prüfung der Figuren, insbesondere der D2-Zählhilfe, bleiben offen. Deutsch enthält das Lernfeld DEV „Verben“ mit DEV1–DEV3. Alle drei Typen sind im Fachkatalog registriert und in der Aufgabenansicht eingebunden. DEV3 ist von Nina visuell abgenommen. DEV1 hat 19 aktive Bildmotive von 20 freigegebenen Lernzielen; „tanzen“ fehlt als eindeutiges Bild. DEV2 ist als Lückensatz implementiert; Sichtprüfung bleibt offen. Die Wort- und Satzlisten sind redaktionelle Entwürfe und noch nicht mit dem konkreten Jo-Jo-Material abgeglichen. D und DEV sind über die Themenkarte erreichbar. Quellen: `docs/ROADMAP_AUFGABENDESIGN.md`, `docs/DEUTSCH_KONZEPT.md` und `docs/MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md`.
 
 | Bereich | Aufgabentyp | Status |
 |---|---|---|
@@ -37,6 +37,14 @@ Die App enthält im Fach Mathe drei geprüfte Themenbereiche (A bis C) mit zehn 
 | C – Zahlen verorten | Markierungen am Zahlenstrahl ablesen | Implementiert |
 | C – Zahlen verorten | Vorgänger und Nachfolger | Implementiert |
 | C – Zahlen verorten | Nachbarzehner | Implementiert |
+| D – Raum und Form | D1 Formen erkennen | Implementiert; SVG-Figuren und Generator vorhanden, Sichtprüfung offen |
+| D – Raum und Form | D2 Ecken und Seiten zählen | Implementiert; optionale Zählhilfe im Tipp bei Versuch 2, Touch-Prüfung am Gerät offen |
+| D – Raum und Form | D3 Körper erkennen | Implementiert; SVG-Körper und Generator vorhanden, Sichtprüfung offen |
+| D – Raum und Form | D4 Flächen, Ecken und Kanten zählen | Implementiert; verdeckte Kanten im Tipp/Lösungsbild, Sichtprüfung offen |
+| D – Raum und Form | D5 Lagebeziehungen | Implementiert; Links/Rechts/Zwischen und Verwechslungspaare in knifflig, Sichtprüfung offen |
+| DEV – Verben | DEV1 Verb erkennen | Implementiert; 19/20 freigegebene Motive aktiv, Tanzmotiv offen |
+| DEV – Verben | DEV2 Schreibweise im Lückensatz | Implementiert; Lückensatz-Visual und Lösungsbild vorhanden, Sichtprüfung offen |
+| DEV – Verben | DEV3 Verb im Satz finden | Implementiert und von Nina visuell abgenommen; antippbare Wörter im Satzfluss |
 
 ### Aufgabensteuerung und Lernanpassung
 
@@ -181,8 +189,8 @@ Daraus folgt: Eine installierbare PWA mit verlässlichem Offline-Caching sollte 
 
 ### Dokumentation
 
-- **Erledigt:** Der Einstieg und die Zuständigkeiten stehen in `docs/README.md`. Maßgeblich sind `docs/REWARD_SYSTEM.md` für Produktregeln, `docs/specs/2026-11-22-feedback-runde-1/requirements.md` für testbare Anforderungen, `design.md` für UX, `docs/DESIGN_SYSTEM.md` für die visuelle Sprache und `docs/ROADMAP_DESIGN.md` für den Arbeitsstand. Historische Aufgabenpläne sind keine aktuelle To-do-Liste.
-- **Tests und Build:** Keine feste Testanzahl in der Dokumentation pflegen. Der aktuelle, reproduzierbare Nachweis für `npm ci`, `npm test` und `npm run build` ist der verlinkte GitHub-Actions-Lauf in `docs/ROADMAP_DESIGN.md`. Der Build führt über `npm run build` auch `tsc -b` aus.
+- **Erledigt:** Der Einstieg und die Zuständigkeiten stehen in `docs/README.md`. Maßgeblich sind `docs/REWARD_SYSTEM.md` für Produktregeln, `docs/DEUTSCH_KONZEPT.md` für den Deutsch-Umfang, `docs/DESIGN_SYSTEM.md` für die visuelle Sprache, `docs/AUFGABEN_DESIGNSYSTEM.md` für wiederverwendbare Aufgabenmuster und `docs/ROADMAP_AUFGABENDESIGN.md` für den aktuellen Arbeits- und Abnahmestand. `docs/ROADMAP_DESIGN.md` gehört zu einem separaten Design-Branch und ist keine Statusquelle für den Branch `deutsch`.
+- **Tests und Build:** Aktueller Stand vom 09.12.2026 auf `deutsch`: `npm test` 233/233 bestanden, `tsc -b` erfolgreich; Vercel Preview für den Code-Stand `d98e61d` READY. Diese Momentaufnahme nicht als dauerhafte CI-Garantie verstehen.
 
 ### Repository-Größe
 
