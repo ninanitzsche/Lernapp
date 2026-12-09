@@ -152,19 +152,31 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Ziel:** Vor Änderungen den Ist-Zustand und die Schutzgrenzen kennen.
 
-**Status:** In Arbeit – Dokumentationsbasis erstellt; Zahlenwerte im Code abgeglichen, Test- und Kommentarprüfung offen.  
+**Status:** Technische Bestandsaufnahme abgeschlossen; die manuelle Preview-Sichtprüfung ist blockiert, weil die aktuelle Vercel-Preview in dieser Prüfung nicht erreichbar war. EPIC-00 bleibt deshalb bis zur Sichtprüfung formal offen.  
 **Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
 
-- [x] DEC-001 bis DEC-012 aus dem Gespräch in dieser Roadmap festhalten.
+- [x] DEC-001 bis DEC-014 aus dem Gespräch in dieser Roadmap festhalten.
 - [x] Sternkriterien in `DEUTSCH_KONZEPT.md` und `REWARD_SYSTEM.md` als freigegeben dokumentieren.
 - [x] DEV1–DEV3-Codebestand geprüft: Generatoren, Antwortmodell, Eingabe-Komponente, Wort-/Satzdaten und zugehörige Tests gelesen.
 - [ ] DEV1–DEV3 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung.
-- [ ] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen.
-- [ ] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren.
-- [ ] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen.
+- [x] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen: `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` und `src/logic/raumform.test.ts` gelesen. D1/D3 verwenden Figurenkarten, D2/D4 Zahlenantworten mit SVG-Stimuli, D5 eine Lageauswahl mit Figurenreihe. Keine Code- oder Aufgabenänderung vorgenommen.
+- [x] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren: Geometrieformen sind SVG-Komponenten (`src/ui/Figuren.tsx`), Zahlenvisuals liegen in `src/ui/Visuals.tsx`; DEV3 nutzt Text/Inline-Wortbuttons. DEV1 besitzt noch kein Bild-Visual. `docs/PHASE2_ASSETKATALOG.md`, `docs/PHASE2_NICO_REFERENZ.md`, `docs/DESIGN_SYSTEM.md` und `docs/CHATGPT_PROMPTS_LERNBILDER.md` wurden geprüft. Es gibt noch keine für DEV1 freigegebenen oder integrierten Lernbild-Assets; Promptvorschläge sind keine Freigabe. Die Charakter-/Terrarium-Assets sind Bestand und nicht als Aufgabenstimuli umzudeuten.
+- [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testausführung ist noch offen und wird nicht als erfolgreich behauptet.
 - [x] Aktuelle Werte in `src/logic/config.ts` mit den freigegebenen DEV-Sternkriterien vergleichen: Zahlenwerte stimmen überein; die Konfiguration ist derzeit global.
-- [ ] Claude prüft die zugehörigen Kompetenztests und korrigiert bei Bedarf den Kommentar in `config.ts`, der die Werte pauschal als nicht freigegeben bezeichnet. Dabei muss sichtbar bleiben, dass die neue fachliche Freigabe DEV betrifft und keine neue Entscheidung für andere Lernfelder ist.
-- [ ] Für jedes Arbeitspaket die betroffenen Dateien und technischen Abhängigkeiten ergänzen.
+- [x] Kompetenztests geprüft und gezielt ergänzt: `src/logic/kompetenz.test.ts` enthält nun Assertions für die fünf exakt freigegebenen DEV-Schwellen, die Reihenfolge, die drei Aufgabentypen, leichte vs. mittlere Nachweise und die Rundenzahl. Der irreführende Kommentar in `src/logic/config.ts` wurde präzisiert: Freigabe gilt ausschließlich für DEV; die globale technische Verwendung wird ausdrücklich benannt. Keine Zahlenwerte oder Laufzeitlogik geändert. **Ausführung der Tests bleibt offen.**
+- [x] Für jedes Arbeitspaket die betroffenen Dateien und technischen Abhängigkeiten ergänzt (siehe Datei-/Abhängigkeitsmatrix direkt unter diesem Epic).
+
+**Datei- und Abhängigkeitsmatrix (Bestandsaufnahme, keine Änderungsliste):**
+
+| Paket | Zentrale Dateien | Tests / Abhängigkeiten |
+|---|---|---|
+| DEV1 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/logic/tasks.ts`, `src/ui/TaskView.tsx` | `src/logic/verben.test.ts`; später Bildstimulus und freigegebene Einzelassets |
+| DEV2 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/ui/TaskView.tsx` | `src/logic/verben.test.ts`; Lückensatzdarstellung ist noch zu spezifizieren |
+| DEV3 | `src/logic/verben.ts`, `src/logic/verbenDaten.ts`, `src/logic/tasks.ts`, `src/ui/TaskView.tsx`, `src/index.css` | `src/logic/verben.test.ts`; bestehendes Antwortmodell `woerter`, `onSubmit(index)` |
+| Mathe D1–D5 | `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` | `src/logic/raumform.test.ts`, `src/logic/faecher.test.ts`; vorhandene SVG-Formen und Eingabearten `figuren`, `choice`, `number` |
+| Gemeinsame Kompetenz-/Spielregeln | `src/logic/config.ts`, `src/logic/kompetenz.ts`, `src/logic/game.ts`, `src/logic/shop.ts` | `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts`, `shop.test.ts`, `golden.test.ts`; Reward-Regeln in `docs/REWARD_SYSTEM.md` |
+
+**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Die Preview-URL des letzten als READY dokumentierten DEV3-Commits ließ sich in dieser Umgebung nicht öffnen; die manuelle Prüfung von DEV1–DEV3 auf Smartphone-Hochformat sowie Tablet/Desktop ist daher ausdrücklich nicht erledigt. Auch `npm test` wurde nicht ausgeführt. Diese beiden Nachweise dürfen nicht durch Quellcodeprüfung oder einen früheren Buildstatus ersetzt werden.
 
 **Abnahmekriterien:**
 
@@ -519,7 +531,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
-| EPIC-00 Anforderungen und Bestand | In Arbeit | DEV1–DEV3-Codebestand geprüft; Mathe D, Assets, Regression-Baseline und Preview-Sichtprüfung offen |
+| EPIC-00 Anforderungen und Bestand | Blockiert – manuelle Sichtprüfung | Code, Mathe D1–D5, Assets, Tests/Golden-Baseline und Dateiabhängigkeiten geprüft; Preview-Sichtprüfung und Testausführung offen |
 | EPIC-01 DEV3 | In Arbeit | Inline-Satzdarstellung implementiert; Build erfolgreich; automatisierte Tests und visuelle Abnahme offen |
 | EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
