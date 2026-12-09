@@ -167,13 +167,25 @@ function Auswahl({ options, onSubmit }: { options: string[]; onSubmit: (r: Respo
   )
 }
 
-/** Ein Satz aus antippbaren Wörtern. Das Kind tippt das gesuchte Wort an, die Antwort ist dessen Index. */
+/** Ein Satz im natürlichen Lesefluss. Nur die einzelnen Wörter sind antippbar. */
 function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: Response) => void }) {
   return (
-    <div className="auswahl">
-      {woerter.map((w, i) => (
-        <button key={i} className="knopf gross" type="button" onClick={() => onSubmit(i)}>{w}</button>
-      ))}
+    <div className="satzkarte">
+      <p className="satztext">
+        {woerter.map((wort, index) => (
+          <span className="satzwort" key={index}>
+            <button
+              className="wort-im-satz"
+              type="button"
+              onClick={() => onSubmit(index)}
+              aria-label={wort}
+            >
+              {wort}
+            </button>{' '}
+          </span>
+        ))}
+        <span aria-hidden="true">.</span>
+      </p>
     </div>
   )
 }
