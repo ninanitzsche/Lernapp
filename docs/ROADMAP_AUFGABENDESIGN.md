@@ -203,12 +203,41 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Der Satz bleibt auch bei Zeilenumbrüchen gut lesbar und die Wortreihenfolge bleibt eindeutig.
 - Die Darstellung respektiert Touch-Bedienung, Fokus und zugängliche Beschriftungen.
 
+**Festgelegtes Zielbild / Wireframe DEV3:**
+
+\`\`\`text
+┌──────────────────────────────────────────────┐
+│ Tippe das Verb im Satz an.                   │  Aufgabenprompt
+├──────────────────────────────────────────────┤
+│                                              │
+│  Die   Schlange   zischt   im   Terrarium.    │  Satzkarte
+│                ↑                             │
+│       jedes Wort einzeln antippbar           │
+│                                              │
+└──────────────────────────────────────────────┘
+\`\`\`
+
+**Verbindliche Interaktionsdetails für den Entwurf:**
+
+- Der Satz steht in einer eigenen hellen Satzfläche, linksbündig und in gut lesbarer Schrift.
+- Die Wörter werden als semantisch echte Buttons direkt im Textfluss gerendert (Inline-Flow), nicht als Flex- oder Grid-Karten. Zwischen den Wörtern bleibt normaler Wortabstand.
+- Ein Wort bleibt als Einheit zusammen; Zeilenumbrüche erfolgen zwischen Wörtern. Die Satzreihenfolge bleibt erhalten.
+- Der Punkt am Satzende wird als normaler, nicht antippbarer Satztext ergänzt. Der Antwortindex bezieht sich weiterhin ausschließlich auf das Wort.
+- Die gesamte Wortfläche ist antippbar. Zielgröße mindestens 44 px in der Höhe; die Schrift bleibt deutlich größer als Fließtext.
+- Neutraler Zustand: Textfarbe auf heller Fläche, keine dauerhaften Button-Hintergründe oder Schatten pro Wort.
+- Fokuszustand: klarer, kontrastreicher Fokusrahmen für Tastaturbedienung.
+- Aktivierung: das angetippte Wort wird direkt über das bestehende \`onSubmit(index)\` ausgewertet. Kein zusätzlicher „Prüfen“-Schritt und keine Mehrfachauswahl.
+- Richtig/falsch und der zweite Versuch bleiben in der bestehenden Rückmelde- und Hinweislogik. Diese Logik wird in diesem Arbeitspaket nicht neu erfunden.
+- Bei schmalen Viewports darf der Satz auf mehrere Zeilen umbrechen; einzelne Wörter dürfen nicht auseinandergerissen werden.
+
+**Abgrenzung:** Dies ist die UX-Spezifikation, noch keine Implementierung und keine visuelle Abnahme. Die finale Darstellung wird nach Umsetzung in der Preview geprüft.
+
 **Arbeitsschritte:**
 
 - [x] Bestehende `woerter`-Eingabe im Code untersucht: Antwort ist ein einzelner Wortindex; `WoerterSatz` rendert aktuell jedes Wort als `knopf gross` innerhalb der allgemeinen `.auswahl`-Flexbox.
 - [ ] Aktuelle DEV3-Darstellung in der laufenden App visuell prüfen; die tatsächliche Preview ist noch nicht geprüft.
-- [ ] Zielzustand als kleines Wireframe / Interaktionskonzept festlegen.
-- [ ] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definieren.
+- [x] Zielzustand als Wireframe und Interaktionskonzept festgelegt (siehe oben).
+- [x] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definiert (siehe oben).
 - [ ] Verhalten bei Tipp auf falsches Wort und richtiges Verb definieren.
 - [ ] Implementierung im vorhandenen Antwortmodell umsetzen; keine Mehrfachauswahl einführen.
 - [ ] Tests für Zielwortindex, falsche Auswahl, Satzzeichen und Umbruch-/Darstellungsdaten ergänzen.
