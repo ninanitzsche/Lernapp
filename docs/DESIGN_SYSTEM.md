@@ -150,6 +150,10 @@ Beide Schriften sind freigegeben und lokal als WOFF2 unter `public/fonts/` einge
 - Eine klare Hierarchie aus Hintergrund, Inhaltsfläche und Aktion.
 - Wiederverwendbare Tokens und Komponenten statt screen-spezifischer Einzelwerte.
 
+### Aufgaben- und Interaktionsmuster
+
+Die fachübergreifenden Muster für Aufgabenaufbau, Stimuli, Eingabearten, Zustände, Touch, Fokus und fachbezogene Mini-Stile sind in [AUFGABEN_DESIGNSYSTEM.md](./AUFGABEN_DESIGNSYSTEM.md) konsolidiert. Dieses Dokument bleibt die Quelle für die allgemeine Art Direction und die visuellen Grundlagen; das Aufgaben-Designsystem beschreibt deren konkrete Anwendung in DEV1–DEV3 und D1–D5.
+
 ## 8. Bewegung
 
 - Kurze, sinnvolle Übergänge und Charakterreaktionen.
