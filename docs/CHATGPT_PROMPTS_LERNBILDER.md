@@ -8,7 +8,7 @@
 
 1. Zuerst den **Stilblock** aus Abschnitt 1 in ChatGPT einfügen, danach den Prompt des gewünschten Motivs.
 2. Als Bildreferenz für den Stil die vorhandenen Nico-Bilder hochladen (`public/images/snake/app/baby-standard.webp` und `child-standard.webp`). Das Logo (`public/images/logo.webp`) nur als Referenz, nie verändern lassen.
-3. Für DEV1 sind Motivliste und Promptvorgaben bereits von Nina freigegeben. Jedes erzeugte Einzelbild wird trotzdem auf eindeutige Handlung, Stil, Anatomie und technische Qualität geprüft, bevor es als Produktionsasset integriert wird.
+3. Für DEV1 sind die 20 Motive freigegeben. Die verbindliche Stilreferenz ist `DESIGN_SYSTEM.md`; der Junge aus der ersten Bildstudie bleibt als ergänzende Figurenreferenz, ein Mädchen kommt hinzu. Jedes erzeugte Einzelbild wird auf Handlungseindeutigkeit, Stiltreue, Anatomie und technische Qualität geprüft, bevor es als Produktionsasset integriert wird.
 4. Dateinamen und Format: PNG oder WebP mit transparentem Hintergrund, 1024 x 1024 Pixel, Motiv mittig mit etwa 8 Prozent Rand.
 
 **Einordnung:** Das Weltenkonzept begrenzt Phase 2 auf Nico und die Schlangenwelt. Die Motive hier sind neutrale Lernbilder (Kinder, Tiere, Gegenstände), keine neue Fachwelt und kein neuer Begleiter. Nina hat entschieden, dass Deutsch dieselbe Schlange nutzt. Ob ChatGPT sie im Katalog führt, entscheidet der Creative Director.
@@ -17,16 +17,33 @@
 
 ```text
 Du bist Art Director für eine Kinder-Lernapp (Klasse 2, Smartphone im Hochformat).
-Stil: "Luminous Fantasy Adventure". Hochwertige, stilisierte 3D-Spielgrafik wie in einem
-liebevollen Mobile-Adventure. Weiche, plastische Formen, runde Silhouetten, große freundliche
-Augen bei Figuren, warme Lichtführung von oben links, sanfte Schatten.
+Stil: Verbindliches "Luminous Fantasy Adventure" gemäß docs/DESIGN_SYSTEM.md:
+hochwertige, stilisierte 3D-Fantasy-Spielgrafik mit plastischen Figuren, räumlicher Tiefe,
+hochwertigen Materialien und Premium-Mobile-Game-Anmutung. Keine flache Kinderbuchillustration,
+kein generischer Cartoon-Look und kein Fotorealismus. Figuren dürfen freundlich und ausdrucksstark
+sein, müssen aber wie hochwertige Charaktere aus derselben 3D-Spielwelt wirken.
 
-Farben: Smaragdgrün #00C853, Tiefwald #064D30, warmes Gold #FFD329, Bernstein #FF9D16,
-Mitternachtsblau #071D35 für Konturen und Tiefe, warmes Creme #FFF4DE für helle Flächen.
-Giftgrün #9DFF00 nur als kleiner, gezielter Leuchtakzent, nie flächig.
+Licht und Atmosphäre: sorgfältige warme Lichtführung, glaubwürdige weiche Schatten,
+dezente Tiefenstaffelung. Biolumineszente Fantasy-Akzente dürfen gezielt eingesetzt werden:
+kleine giftgrüne Lichtreflexe, magische Pflanzen- oder Kristallakzente, niemals flächiges Neon.
+Die Lernszene bleibt ruhig und eindeutig; Atmosphäre unterstützt das Motiv, statt es zu überlagern.
 
-Das Bild ist ein Lernbild: ruhig, hell, kontrastreich, eindeutig lesbar. Kein Neon-Chaos,
-keine Partikelwolken, keine dekorative Überladung. Ein klares Hauptmotiv.
+Farbwelt: Smaragdgrün #00C853, Tiefwald #064D30, warmes Gold #FFD329, Bernstein #FF9D16,
+Mitternachtsblau #071D35 und warmes Creme #FFF4DE. Giftgrün #9DFF00 ausschließlich als
+kleiner, gezielter Glow-Akzent. Materialqualität, Perspektive, Lichtquelle und Detailgrad
+müssen über die gesamte Serie konsistent bleiben.
+
+Menschliche Figuren sind wiederkehrende Lernmotiv-Figuren, keine Maskottchen und keine
+eigenständige Fachwelt. Der bereits erzeugte Junge dient als zusätzliche Charakterreferenz:
+seine sympathische, lebendige Ausstrahlung darf erhalten bleiben, die finale Ausarbeitung
+muss aber in die oben beschriebene 3D-Fantasy-Spielbildsprache übertragen werden.
+Ergänze ein Mädchen als gleichwertige wiederkehrende Figur. Beide sollen altersgerecht
+(ungefähr 7 Jahre), individuell und vielfältig gestaltet sein. Variiere über die Serie hinweg
+Hauttöne, Haarstrukturen und -farben, Gesichtszüge, Kleidung und sichtbare Lebensrealitäten
+respektvoll und selbstverständlich. Keine Figur steht stellvertretend für eine ganze Gruppe.
+
+Das Bild ist ein Lernbild: ruhig, kontrastreich und auch auf kleinem Smartphone eindeutig lesbar.
+Ein klares Hauptmotiv, keine dekorative Überladung und keine Effekte, die die Handlung verdecken.
 
 Harte Regeln:
 - KEINEN Text, keine Buchstaben, keine Zahlen im Bild, es sei denn, der Prompt verlangt es ausdrücklich.
@@ -38,6 +55,8 @@ Harte Regeln:
 ```
 
 ## 2. Verben-Bildmotive ("Was macht ...?")
+
+**Figurenkonzept für die Serie:** Der Junge aus der ersten Bildstudie bleibt als wiederkehrende Lernmotiv-Figur erhalten. Ergänzend wird ein Mädchen als gleichwertige Figur eingeführt. Beide werden in der verbindlichen 3D-Fantasy-Bildsprache des Designsystems gestaltet. Die 20 freigegebenen Verben bleiben unverändert; die Figurenverteilung darf über die Motive hinweg variieren. Die Serie zeigt unterschiedliche Hauttöne, Haarstrukturen, Gesichtszüge und Lebensrealitäten respektvoll und ohne stereotype Zuordnung. Menschen sind Bildmotive, nicht neue Fachmaskottchen.
 
 Zweck: Zu einem Bild das passende Verb wählen. Der Text (Verb, Antwortkarten) kommt in der App als echte Komponente, das Bild enthält keinen Text.
 
