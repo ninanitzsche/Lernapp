@@ -69,17 +69,18 @@ Der jüngste Bestandsbereinigungs-Commit hat unreferenzierte Rohdateien und Alto
 
 ## 4a. Aufgabenillustrationen DEV1 und Pergamenttafeln (Stand 09.12.2026)
 
-Quelle der aktiven Zuordnung ist `src/logic/verbenBilder.ts`; Tests in `src/logic/verbenBilder.test.ts` sichern den freigegebenen 20er-Pool, Dateivollständigkeit, Verbzuordnung, ausgeschlossene Nomen und Alt-Texte ab. Die Originale liegen unverändert in `assets/eingang/`; alle 31 gelieferten Verb-WebP bleiben in `public/images/verben/`, die vier Tafeln in `public/images/hintergruende/`.
+Quelle der aktiven Zuordnung ist `src/logic/verbenBilder.ts`; Tests in `src/logic/verbenBilder.test.ts` sichern den aktiven Pool, Dateivollständigkeit, Verbzuordnung, ausgeschlossene Nomen und Alt-Texte ab. Die Originale liegen unverändert in `assets/eingang/`; alle 31 gelieferten Verb-WebP bleiben in `public/images/verben/`, die vier Tafeln in `public/images/hintergruende/`.
 
-**Status: 20 von 31 Verb-Bildern sind aktiv zugeordnet.** Der Aufgabenpool entspricht exakt den 20 freigegebenen Motiven aus `docs/CHATGPT_PROMPTS_LERNBILDER.md` §8.1. Die übrigen elf Dateien bleiben erhalten, werden aber nicht zufällig in DEV1 verwendet. Das verhindert, dass zusätzliche oder anders benannte Motive den freigegebenen Wortschatz verändern.
+**Status: 19 von 20 freigegebenen Lernzielen haben derzeit ein eindeutiges aktives Bild.** Die elf zusätzlichen Dateien sowie das unpassende Tanzmotiv bleiben erhalten, werden aber nicht zufällig in DEV1 verwendet. Das verhindert, dass zusätzliche oder mehrdeutige Motive den freigegebenen Wortschatz verwässern.
 
 **Creative-Direction-Entscheidungen (09.12.2026):**
 
-- **V13 hüpfen – Frosch:** `b_09_springen_frosch-stein.webp` wird als `hüpfen` eingesetzt. Die Datei zeigt einen Frosch mit gestreckten Beinen in der Luft über einem Stein – ein einzelner Sprung, der zum freigegebenen Prompt passt. Der historische Dateiname bleibt unverändert; die didaktische Zuordnung ist explizit in `dateiVerb` dokumentiert.
+- **V06 tanzen – Junge: noch offen.** `a_06_tanzenHuepfen_junge.webp` zeigt visuell eher einen Sprung als eine Tanzbewegung und könnte mit „hüpfen“ verwechselt werden. Die Datei ist deshalb zurückgestellt. Es wird kein Ersatzbild ohne Ninas vorherige Promptfreigabe generiert. „Tanzen“ kommt bis dahin nicht in DEV1 vor.
+- **V13 hüpfen – Frosch:** `b_09_springen_frosch-stein.webp` wird als `hüpfen` eingesetzt. Der Frosch befindet sich mit gestreckten Beinen klar in der Luft über einem Stein – ein einzelner Sprung, passend zum freigegebenen Prompt. Der historische Dateiname bleibt unverändert; die didaktische Zuordnung ist explizit in `dateiVerb` dokumentiert.
 - **V16 fliegen – Vogel:** `b_05_fliegen_vogel.webp` ist die klarere Flugdarstellung. Das doppeldeutige Motiv `a_16_singenFliegen_vogel.webp` bleibt zurückgestellt.
-- **V17 tauchen – Wal:** `a_17_schwimmenTauchen_wal.webp` wird als `tauchen` verwendet, passend zum freigegebenen Prompt mit Wal unter der Wasseroberfläche. Der historische Motivname bleibt dokumentiert.
-- **V18 piepsen – Küken:** `a_18_piepen_kueken.webp` wird als `piepsen` verwendet; das Verb wurde in `VERBEN` ergänzt. Der Dateiname bleibt unverändert.
-- Die übrigen 16 Motive werden mit der in der Tabelle angegebenen freigegebenen Handlung verwendet. Es wird kein neues Bild generiert.
+- **V17 tauchen – Wal:** `a_17_schwimmenTauchen_wal.webp` zeigt einen Wal unter der Wasseroberfläche in abwärts gerichteter Bewegung und wird als `tauchen` verwendet. Der historische Motivname bleibt dokumentiert.
+- **V18 piepsen – Küken:** `a_18_piepen_kueken.webp` zeigt ein Küken mit geöffnetem Schnabel und wird als `piepsen` verwendet; das Verb wurde in `VERBEN` ergänzt. Der Dateiname bleibt unverändert.
+- Die übrigen 15 Motive werden mit der in der Tabelle angegebenen freigegebenen Handlung verwendet. Es wird kein neues Bild generiert.
 
 | Prompt-ID | Datei | Aktives Verb | Ausgeschlossene Nomen |
 |---|---|---|---|
@@ -88,7 +89,6 @@ Quelle der aktiven Zuordnung ist `src/logic/verbenBilder.ts`; Tests in `src/logi
 | V03 | `a_03_essen_maedchen-apfel.webp` | essen | Kind, Apfel |
 | V04 | `a_04_weinen_junge.webp` | weinen | Kind |
 | V05 | `a_05_lachen_maedchen.webp` | lachen | Kind |
-| V06 | `a_06_tanzenHuepfen_junge.webp` | tanzen | Kind |
 | V07 | `a_07_tragen_maedchen-kiste.webp` | tragen | Kind |
 | V08 | `a_08_sitzen_junge-hocker.webp` | sitzen | Kind, Stuhl |
 | V09 | `a_09_niesenHusten_maedchen.webp` | niesen | Kind |
@@ -104,10 +104,11 @@ Quelle der aktiven Zuordnung ist `src/logic/verbenBilder.ts`; Tests in `src/logi
 | V19 | `a_19_muhen_kuh.webp` | muhen | Wiese |
 | V20 | `a_20_bloeken_schaf.webp` | blöken | Wiese |
 
-**Zurückgestellte Dateien (11, bleiben im Repository, sind nicht im DEV1-Pool):**
+**Zurückgestellte Dateien (12, bleiben im Repository, sind nicht im DEV1-Pool):**
 
+- `a_06_tanzenHuepfen_junge.webp` – mehrdeutige Sprungpose, nicht als „tanzen“ geeignet.
 - `a_16_singenFliegen_vogel.webp` – mehrdeutig; für „fliegen“ ist V16 klarer.
-- `b_01_schlafen_katze-korb.webp`, `b_02_liegen_hund-ball.webp`, `b_03_lesen_junge-buch.webp`, `b_04_schwimmen_ente-teich.webp`, `b_06_essen_maedchen-apfel.webp`, `b_07_tragen_junge-kiste.webp`, `b_08_summen_biene-blume.webp`, `b_10_muhen_kuh-weide.webp`, `b_11_lachen_junge.webp`, `b_12_schlafen_schlange-eingerollt.webp` – zusätzliche Varianten, die für die erste freigegebene 20er-Serie nicht benötigt werden.
+- `b_01_schlafen_katze-korb.webp`, `b_02_liegen_hund-ball.webp`, `b_03_lesen_junge-buch.webp`, `b_04_schwimmen_ente-teich.webp`, `b_06_essen_maedchen-apfel.webp`, `b_07_tragen_junge-kiste.webp`, `b_08_summen_biene-blume.webp`, `b_10_muhen_kuh-weide.webp`, `b_11_lachen_junge.webp`, `b_12_schlafen_schlange-eingerollt.webp` – zusätzliche Varianten, die für die erste Serie nicht benötigt werden.
 
 **Bild- und Tafelgröße:** Die Verbenbilder bleiben vorerst bei 302 × 254 Pixel, die Tafeln bei ca. 653 × 599 Pixel. Nina möchte zunächst testen, ob die vorhandene Qualität in der App ausreicht. Es wird weder hochskaliert noch neu generiert, bevor die Preview visuell geprüft wurde.
 
