@@ -7,9 +7,9 @@ export const VERBEN: readonly string[] = [
   'schlafen', 'essen', 'lesen', 'tragen', 'weinen', 'frieren', 'hüpfen', 'summen', 'quaken', 'fliegen', 'lachen',
   'tanzen', 'sitzen', 'schreiben', 'laufen', 'malen', 'singen', 'springen', 'trinken', 'spielen', 'rufen', 'baden',
   // Schlangen und Reptilien
-  'zischen', 'schleichen', 'kriechen', 'züngeln', 'klettern', 'schwimmen', 'häuten',
+  'zischen', 'schleichen', 'kriechen', 'züngeln', 'klettern', 'schwimmen', 'tauchen', 'häuten',
   // Verben, die nur über ein Bild in DEV1 vorkommen (verbenBilder.ts)
-  'niesen', 'schwitzen', 'piepen', 'muhen', 'blöken', 'liegen',
+  'niesen', 'schwitzen', 'piepsen', 'muhen', 'blöken', 'liegen',
 ]
 
 /** Nomen in der Einzahl, groß geschrieben. */
