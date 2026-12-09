@@ -1,13 +1,14 @@
 # ChatGPT-Prompts für Lernbilder (Deutsch und Mathe)
 
-> **Status:** Entwurf, 09.12.2026. Vorschläge für Aufträge an ChatGPT als Creative Director. Nichts davon ist produziert, geprüft oder freigegeben.
+> **Status:** Die Motivideen und Promptvorgaben für DEV1 (Abschnitt 2: 20 Verben) sind von Nina am 09.12.2026 ausdrücklich freigegeben. Die übrigen Abschnitte dieses Dokuments gehören nicht automatisch zu EPIC-02 und behalten ihren jeweils dokumentierten Entscheidungs-/Prüfstatus.
+> **Arbeitsauftrag:** Die freigegebene DEV1-Serie wird jetzt produziert und anschließend als Einzelassets geprüft und integriert. Die Freigabe betrifft Motive und Promptkonzept, nicht automatisch die Qualität noch nicht erzeugter Bilder.
 > **Grundlage:** [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md), [AI_COLLABORATION_SPEC.md](./AI_COLLABORATION_SPEC.md), [VISUELLES_WELTENKONZEPT.md](./VISUELLES_WELTENKONZEPT.md), [DEUTSCH_KONZEPT.md](./DEUTSCH_KONZEPT.md)
 
 ## 0. So wird es benutzt
 
 1. Zuerst den **Stilblock** aus Abschnitt 1 in ChatGPT einfügen, danach den Prompt des gewünschten Motivs.
 2. Als Bildreferenz für den Stil die vorhandenen Nico-Bilder hochladen (`public/images/snake/app/baby-standard.webp` und `child-standard.webp`). Das Logo (`public/images/logo.webp`) nur als Referenz, nie verändern lassen.
-3. Jedes Ergebnis prüft Nina mit der Checkliste im jeweiligen Abschnitt. Erst danach bekommt es den Status "Freigegeben" im Asset-Katalog ([PHASE2_ASSETKATALOG.md](./PHASE2_ASSETKATALOG.md)). Claude bindet nur freigegebene Dateien ein.
+3. Für DEV1 sind Motivliste und Promptvorgaben bereits von Nina freigegeben. Jedes erzeugte Einzelbild wird trotzdem auf eindeutige Handlung, Stil, Anatomie und technische Qualität geprüft, bevor es als Produktionsasset integriert wird.
 4. Dateinamen und Format: PNG oder WebP mit transparentem Hintergrund, 1024 x 1024 Pixel, Motiv mittig mit etwa 8 Prozent Rand.
 
 **Einordnung:** Das Weltenkonzept begrenzt Phase 2 auf Nico und die Schlangenwelt. Die Motive hier sind neutrale Lernbilder (Kinder, Tiere, Gegenstände), keine neue Fachwelt und kein neuer Begleiter. Nina hat entschieden, dass Deutsch dieselbe Schlange nutzt. Ob ChatGPT sie im Katalog führt, entscheidet der Creative Director.
@@ -42,7 +43,7 @@ Zweck: Zu einem Bild das passende Verb wählen. Der Text (Verb, Antwortkarten) k
 
 Wichtig für die Eindeutigkeit: Jedes Bild muss genau ein Verb zeigen. Ähnliche Paare müssen klar unterscheidbar sein (weinen und lachen, hüpfen und tanzen, schlafen und dösen, frieren und niesen). Kinder und Tiere in eigener Komposition zeigen, nicht die Zeichnungen aus dem Schulmaterial nachbauen.
 
-Vorschlag für die erste Serie (20 Verben):
+**Freigegebene erste Serie (20 Verben; Nina, 09.12.2026):**
 
 | Gruppe | Verben |
 |---|---|
