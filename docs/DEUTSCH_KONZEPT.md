@@ -111,11 +111,11 @@ Entscheidung dazu: DE-11.
 | DE-2 | Druckschrift und Schreibschrift zuordnen, gern als Spiel. Infografiken und Foto-Upload gewünscht. Schulschrift: **Schulausgangsschrift (SAS)**, bestätigt von Nina am 09.12.2026. | Spiele und Infografiken siehe 5.1 und 5.3. Foto-Upload siehe 5.4. Die Schrift wird nicht als Schriftart geliefert, sondern als Bild über ChatGPT-Prompts (Nina, 09.12.2026), siehe 10.3 und `docs/CHATGPT_PROMPTS_LERNBILDER.md`. |
 | DE-3 | Getrennt. | Deutsch läuft wie D nur über die Themenkarte (`imMix: false`). Mischrunden bleiben Mathe. |
 | DE-4 | Ja, Deutsch-Sterne bringen Münzen. | Laut `shop.ts` (Zeile 96) zählt die Summe der Sterne über alle Lernfelder zu den verdienten Münzen. Vier Deutsch-Lernfelder mit je fünf Sternen brächten bis zu 20 Münzen zusätzlich, ungefähr eine Verdopplung gegenüber heute. Die Shop-Preise sind auf Mathe ausgelegt. Das ist umsetzbar, sollte aber im Praxistest beobachtet und in `REWARD_SYSTEM.md` festgehalten werden, bevor es live geht. |
-| DE-5 | Später. Ein Vorschlag ist erwünscht. | Siehe Abschnitt 7. |
+| DE-5 | Die fünf Sternkriterien für das Lernfeld Verben sind freigegeben. | Siehe Abschnitt 7; die technische Verifikation bleibt offen. |
 | DE-6 | Jo-Jo (Cornelsen). Fotos von Unterrichtsmaterial liegen vor (09.12.2026). | Abgleich der Aufgabenformate siehe Abschnitt 10. Genauer Titel und Ausgabe der Deutsch-Hefte sind noch offen. |
 | DE-7 | Ja, wie in Mathe. | Siehe 6.2. |
 | DE-8 | Später. | Speicherschlüssel bleibt unverändert. |
-| DE-9 | Nein, noch nicht. | Keine Zeitformen. Verben nur Grundform und Personalform. |
+| DE-9 | Keine Zeitformen im aktuellen Umfang. | Grundform und Personalform sind als spätere Lerninhalte vorgemerkt und werden erst nach Abgleich mit dem Unterrichtsmaterial konkretisiert. |
 | DE-10 | Ja, aber später. | Pokalmotive folgen nach den Aufgaben. |
 
 ### 6.2 Vorlesen (DE-7)
@@ -143,7 +143,7 @@ Der Schalter könnte für beide Fächer gemeinsam gelten.
 | DE-2 | Welche Schulschrift nutzt die Schule? | Erst klären, dann entscheiden. | Nina |
 | DE-3 | Dürfen Mathe und Deutsch in einer gemeinsamen Tagesrunde gemischt werden? | Nein. Zuerst getrennt, Deutsch nur über die Themenkarte (`imMix: false`). | Nina |
 | DE-4 | Bringen Deutsch-Sterne Münzen? | Ja, damit beide Fächer gleich wirken. Ändert die Münzmenge insgesamt. Muss in `REWARD_SYSTEM.md` stehen. | Nina |
-| DE-5 | Für das Lernfeld Verben sind die fünf Sternkriterien aus Abschnitt 7 freigegeben. | Gilt verbindlich für DEV; weitere Deutsch-Lernfelder erhalten eigene Kriterien. | Nina (fachlich) |
+| DE-5 | Sternkriterien für DEV | Freigegeben; siehe Abschnitt 7. Technische Verifikation bleibt offen. | Nina (fachlich) |
 | DE-6 | Welches Deutsch-Lehrwerk und Arbeitsheft nutzt die Klasse? | Titel nennen, dann Abgleich wie U9 bei Mathe. | Nina |
 | DE-7 | Vorlesefunktion für Aufgabentexte? | Erst als Test, nicht als Pflicht. | Nina |
 | DE-8 | Name der App und Startbildschirm mit zwei Fächern | Später. Erst die Logik, dann der Name. Speicherschlüssel bleibt. | Nina, ChatGPT |
