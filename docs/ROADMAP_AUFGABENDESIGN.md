@@ -3,7 +3,7 @@
 > **Projekt:** Nico's Snake App  
 > **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
-> **Status:** Anforderungen und Entscheidungen erfasst; Umsetzung der Designpakete offen  
+> **Status:** DEV3 ist implementiert; technische Tests und visuelle Abnahme stehen noch aus  
 > **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
@@ -189,7 +189,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
 - Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
 
-**Noch nicht belegt:** Eine echte visuelle Prüfung der laufenden App/Preview wurde in diesem Schritt nicht durchgeführt. Deshalb bleibt die Sichtprüfung als eigener offener Punkt bestehen.
+**Prüfstatus nach Implementierung:** Die DEV3-Komponente und die zugehörigen Styles sind auf `deutsch` geändert und committet. Eine laufende App/Preview wurde noch nicht visuell geprüft; ebenso wurden Tests, TypeScript und Build in dieser Umgebung nicht ausgeführt. Diese Punkte bleiben ausdrücklich offen.
 
 **UX-Anforderungen:**
 
@@ -230,7 +230,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Richtig/falsch und der zweite Versuch bleiben in der bestehenden Rückmelde- und Hinweislogik. Diese Logik wird in diesem Arbeitspaket nicht neu erfunden.
 - Bei schmalen Viewports darf der Satz auf mehrere Zeilen umbrechen; einzelne Wörter dürfen nicht auseinandergerissen werden.
 
-**Abgrenzung:** Dies ist die UX-Spezifikation, noch keine Implementierung und keine visuelle Abnahme. Die finale Darstellung wird nach Umsetzung in der Preview geprüft.
+**Abgrenzung:** Die UX-Spezifikation ist umgesetzt. Die finale Darstellung ist noch nicht visuell abgenommen; Preview-Prüfung und technische Checks bleiben offen.
 
 **Arbeitsschritte:**
 
@@ -238,9 +238,9 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [ ] Aktuelle DEV3-Darstellung in der laufenden App visuell prüfen; die tatsächliche Preview ist noch nicht geprüft.
 - [x] Zielzustand als Wireframe und Interaktionskonzept festgelegt (siehe oben).
 - [x] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definiert (siehe oben).
-- [ ] Verhalten bei Tipp auf falsches Wort und richtiges Verb definieren.
-- [ ] Implementierung im vorhandenen Antwortmodell umsetzen; keine Mehrfachauswahl einführen.
-- [ ] Tests für Zielwortindex, falsche Auswahl, Satzzeichen und Umbruch-/Darstellungsdaten ergänzen.
+- [x] Verhalten bei Tipp auf falsches Wort und richtiges Verb festlegen: Jeder Wort-Tipp wird sofort mit seinem vorhandenen Index über `onSubmit(index)` ausgewertet; die bestehende Rückmeldung und der zweite Versuch bleiben unverändert.
+- [x] Implementierung im vorhandenen Antwortmodell umsetzen; keine Mehrfachauswahl einführen. `WoerterSatz` rendert jetzt eine helle Satzkarte mit Inline-Wortbuttons; der abschließende Punkt ist nicht antippbarer Text.
+- [x] Einen zusätzlichen Datentest ergänzen, der sicherstellt, dass Satzzeichen nicht Teil der antippbaren Wortdaten sind und der Zielwortindex gültig bleibt. Die Ausführung der Tests ist noch offen.
 - [ ] Auf Smartphone visuell prüfen; Tablet/Desktop auf Layoutfehler prüfen.
 - [ ] Screenshots und Dokumentation aktualisieren.
 
@@ -518,7 +518,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | DEV1–DEV3-Codebestand geprüft; Mathe D, Assets, Regression-Baseline und Preview-Sichtprüfung offen |
-| EPIC-01 DEV3 | Offen | Nicht begonnen |
+| EPIC-01 DEV3 | In Arbeit | Inline-Satzdarstellung implementiert; Tests/Build und visuelle Abnahme offen |
 | EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
 | EPIC-04 Mathe D1–D5 | Offen | Nicht begonnen |
