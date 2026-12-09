@@ -513,7 +513,7 @@ Dieser Abschnitt sammelt, was Claude Code nicht allein entscheiden darf oder noc
 |---|---|---|
 | Q-101 | Titel und Ausgabe des Jo-Jo-Materials nachreichen (DEC-013), damit Wort- und Satzlisten abgeglichen werden können. | Offen |
 | Q-102 | Abnahme der Preview auf dem Smartphone für DEV2, DEV3 und D4. | Offen |
-| Q-103 | Soll `deutsch` mit den bisher uncommitteten Änderungen jetzt committet werden? Claude committet nicht ohne Auftrag. | Offen |
+| Q-103 | Soll `deutsch` mit den bisher uncommitteten Änderungen jetzt committet werden? | Entschieden (Nina, 09.12.2026): Umsetzung und Commits direkt auf `deutsch` freigegeben. Kein Merge nach `main`. |
 
 ### Technische To-dos (Claude Code)
 
@@ -679,11 +679,22 @@ Diese Prüfung hat die Aussagen der Roadmap gegen Code, Tests, Git und Dokumente
 4. Mein eigener Befund 1 in 4f war zu pauschal (Stufe 3 war nie kritisch). Korrigiert.
 5. Testzahlen in der Roadmap (214, 219) sind auf den aktuellen Stand 221 gesetzt, historische Einträge im Änderungsprotokoll bleiben als Stand zum jeweiligen Zeitpunkt stehen.
 
-**Nicht committet (Stand dieser Prüfung):** Alle Änderungen nach `0ac5a45`. Das sind DEV2 (Lückensatz), die Tests und Anpassungen für DEV1 und Mathe D, die UI-Änderungen in `Figuren.tsx`, `TaskView.tsx`, `Visuals.tsx`, `index.css` sowie die Dokumentänderungen. Ein Commit erfolgt erst auf Ninas Auftrag (Q-103).
+**Commitstand:** Die zuvor uncommitteten Änderungen wurden auf Ninas Auftrag direkt auf `deutsch` committet. Die Creative-Direction-Anpassungen für DEV1 und D2 folgten als weitere Commits. `main` wurde nicht verändert; es gab keinen Merge.
 
 **Aktueller Stand der Zählhilfe:** Die alten 14er-Trefferflächen wurden ersetzt. Die interaktive D2-Figur ist mindestens 112 px hoch; Eckziele haben 20 SVG-Einheiten Radius, Seitenziele 40 SVG-Einheiten Strichbreite. Bei der Mindesthöhe ergeben beide mindestens 44,8 px. Der Zähler zeigt die Markierungen als „X von N“, prüft aber weiterhin nicht selbst, ob die Markierungen fachlich richtig gesetzt wurden. Die tatsächliche Bedienbarkeit muss in der Preview auf einem Smartphone bestätigt werden.
 
 ---
+
+## 4h. Verifikation nach Creative-Direction- und D2-Anpassungen (09.12.2026)
+
+**Geprüfter Stand:** Branch `deutsch`, Commit `f73c978386ed51d9f553294569e4fb5e4d64eb61`. Der Commit enthält den DEV1-Poolabgleich, die D2-Touchflächen, die Regressionstests und die dazugehörigen Dokumentationsänderungen.
+
+- `npm ci`: erfolgreich.
+- `npm test`: **233 von 233 Tests bestanden**, 0 fehlgeschlagen.
+- `npm run build`: erfolgreich; `tsc -b` und `vite build` abgeschlossen, 470 Module transformiert.
+- Ausgeführt in einer frischen Vercel-Sandbox mit Checkout des Branches `deutsch`; kein lokaler Lauf auf Ninas Gerät.
+
+**Noch offen:** Sichtprüfung der DEV1-Bildschärfe und Motiv-Eindeutigkeit in der tatsächlichen Pergamentfläche; Smartphone-Touchtest der D2-Zählhilfe (Ecken und Seiten einzeln treffen, auch bei zwei Figuren); Fokusbedienung per Tastatur. Die automatisierte Größenprüfung belegt die geometrische Mindestfläche von 44,8 px, nicht das reale Touchverhalten auf jedem Gerät.
 
 ## 5. Inhaltliche Leitplanken und redaktionelle Qualität
 
@@ -741,9 +752,9 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, Baseline (228 von 228) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
 | EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; `npm test` und `tsc -b` erfolgreich; Produktionsbuild offen |
-| EPIC-02 DEV1 | Implementiert, Pool korrigiert | 31 Bilder und 4 Tafeln eingebunden; exakt 20 freigegebene Motive aktiv, 11 Zusatzdateien zurückgestellt. V13 hüpfen über Frosch-Sprungmotiv abgedeckt; Bildgrößen bleiben für den ersten Preview-Test unverändert. Sichtprüfung offen. |
+| EPIC-02 DEV1 | Implementiert, Pool korrigiert | 31 Bilder und 4 Tafeln eingebunden; exakt 20 freigegebene Motive aktiv, 11 Zusatzdateien zurückgestellt. V13 hüpfen über Frosch-Sprungmotiv abgedeckt; Bildgrößen bleiben für den ersten Preview-Test unverändert. 233 Tests und Produktionsbuild auf Code-Stand `f73c978` erfolgreich; Sichtprüfung offen. |
 | EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, `npm test` und `tsc -b` erfolgreich, redaktionelle Vorprüfung ohne Befund; Sichtprüfung und Produktionsbuild offen |
-| EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; Smartphone-Sichtprüfung und Touch-Abnahme offen. |
+| EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; 233 Tests und Produktionsbuild auf Code-Stand `f73c978` erfolgreich. Smartphone-Sichtprüfung und Touch-Abnahme offen. |
 | EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
 | EPIC-06 Assets und Gesamt-QA | Offen | Abhängig von Freigaben und Implementierung |
 
