@@ -293,6 +293,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Vorhandene Promptvorgaben übernehmen: ein klares Hauptmotiv, genau eine Handlung, keine zweite Handlung im Hintergrund, Stilblock „Luminous Fantasy Adventure“, Einzelasset ohne Text, quadratisch 1024 × 1024, transparenter Hintergrund bzw. Creme-Fallback.
 - [x] Nina hat am 09.12.2026 ausdrücklich bestätigt, dass die hier dokumentierten Motivideen und Promptvorgaben freigegeben sind. Diese Freigabe ist in `docs/CHATGPT_PROMPTS_LERNBILDER.md` festgehalten.
 - [ ] Bilder der freigegebenen Serie generieren und jedes Einzelbild auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
+- [x] Erste Produktionsrunde als vier separate WebP-Kandidaten erzeugt: `lesen`, `schlafen`, `essen`, `lachen` (je 512 × 512 px). Die Dateien liegen zunächst außerhalb des Repositories im Paket `DEV1_Motivkandidaten_01.zip`; sie sind noch nicht als Produktionsassets freigegeben oder in die App integriert.
 - [ ] Generierte Motive auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
 - [ ] Freigegebene Einzelassets mit Dateinamen, Format, Abmessungen und Einsatzort dokumentieren.
 
