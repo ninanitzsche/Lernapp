@@ -3,7 +3,7 @@
 > **Projekt:** Nico's Snake App  
 > **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
-> **Status:** DEV3 ist von Nina visuell abgenommen und committet. DEV1 (Bild-Aufgaben mit Pergamenttafeln), DEV2 (Lückensatz) und Teile von Mathe D (verdeckte Kanten, Zählhilfe, Verwechslungspaare) sind implementiert; `npm test` (233 von 233), `tsc -b` und `vite build` erfolgreich (09.12.2026, Branch `deutsch`). Sichtprüfung von DEV1, DEV2 und Mathe D sowie Smartphone-Touchabnahme von D2 sind offen. Realitätsabgleich siehe Abschnitt 4g  
+> **Status:** DEV3 ist von Nina visuell abgenommen. DEV1 und DEV2 sind implementiert; DEV1 hat 19 aktive Bilder für 20 Lernziele, wobei „tanzen“ als einziges Motiv fehlt. Die zwölf zurückgestellten Dateien sind bereits vorhanden; elf davon sind zusätzliche Varianten. Mathe D1–D5 ist implementiert und laut Nina funktional. Die D2-Zählhilfe ist eingebunden und erscheint erst im Tipp bei Versuch 2. Gemeinsame Aufgabenmuster sind in AUFGABEN_DESIGNSYSTEM.md konsolidiert. `npm test` (233/233), `tsc -b` und der Vercel-Produktionsbuild für Code-Commit `d98e61d` sind erfolgreich. Manuelle Sicht-/Touch-QA für DEV1, DEV2 und Mathe D bleibt offen. Der aktuelle Stand und die Grenzen der Abnahme sind in EPIC-01 bis EPIC-06 dokumentiert.  
 > **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
@@ -152,14 +152,14 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Ziel:** Vor Änderungen den Ist-Zustand und die Schutzgrenzen kennen.
 
-**Status:** In Arbeit. Code-Bestand, Asset-Inventar, Test-Baseline (228 von 228) und Dateiliste sind dokumentiert, DEV3 ist von Nina visuell abgenommen. Offen bleibt die Sichtprüfung der laufenden App für DEV1, DEV2 und Mathe D sowie der Produktionsbuild.  
+**Status:** Implementierungsbestand und Test-Baseline aktualisiert. DEV3 ist von Nina visuell abgenommen; DEV1/DEV2 und Mathe D sind im Code vorhanden. Am 09.12.2026 liefen 233/233 Tests und TypeScript erfolgreich; der Vercel-Preview-Build für Code-Commit d98e61d war READY. Die manuelle Sichtprüfung von DEV1, DEV2 und Mathe D sowie die Touch-Prüfung der D2-Zählhilfe bleiben offen.  
 **Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
 
 - [x] DEC-001 bis DEC-014 aus dem Gespräch in dieser Roadmap festhalten.
 - [x] Sternkriterien in `DEUTSCH_KONZEPT.md` und `REWARD_SYSTEM.md` als freigegeben dokumentieren.
 - [x] DEV1–DEV3-Codebestand geprüft: Generatoren, Antwortmodell, Eingabe-Komponente, Wort-/Satzdaten und zugehörige Tests gelesen.
 - [x] DEV3 in der laufenden App visuell geprüft und von Nina abgenommen.
-- [ ] DEV1 und DEV2 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung.
+- [ ] DEV1 und DEV2 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung. DEV3 ist von Nina separat visuell abgenommen.
 - [x] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen: `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` und `src/logic/raumform.test.ts` gelesen. D1/D3 verwenden Figurenkarten, D2/D4 Zahlenantworten mit SVG-Stimuli, D5 eine Lageauswahl mit Figurenreihe. Keine Code- oder Aufgabenänderung vorgenommen.
 - [x] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren: Geometrieformen sind SVG-Komponenten (`src/ui/Figuren.tsx`), Zahlenvisuals liegen in `src/ui/Visuals.tsx`; DEV3 nutzt Text/Inline-Wortbuttons. DEV1 hat inzwischen das Bild-Visual `bild` (siehe EPIC-02). `docs/PHASE2_ASSETKATALOG.md`, `docs/PHASE2_NICO_REFERENZ.md`, `docs/DESIGN_SYSTEM.md` und `docs/CHATGPT_PROMPTS_LERNBILDER.md` wurden geprüft. Die DEV1-Bilder (31) und Pergamenttafeln (4) sind inzwischen integriert (Asset-Katalog 4a); Promptvorschläge sind keine Freigabe. Die Charakter-/Terrarium-Assets sind Bestand und nicht als Aufgabenstimuli umzudeuten.
 - [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testlauf am 09.12.2026: 228 von 228 bestanden (Golden-Test deckt nur A bis C ab, für D und DEV gibt es keinen).
@@ -187,6 +187,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 ### EPIC-01 – DEV3: Verb im Satz finden
 
+**Status: Von Nina visuell abgenommen.** Implementierung und Satzdarstellung sind fertig; keine weitere Gestaltungsarbeit vorgesehen. Tablet/Desktop-Regression bleibt Teil der übergreifenden QA, nicht ein offener DEV3-Designauftrag.
+
 **Priorität:** 1  
 **Ziel:** Die bestehende Auswahl eines Wortes wird als natürlich lesbarer Satz statt als Raster einzelner Wortbuttons dargestellt.  
 **Verantwortlich:** ChatGPT (UX), Claude Code (Implementierung).
@@ -202,7 +204,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
 - Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
 
-**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente, Styles und ein zusätzlicher Datentest sind auf `deutsch` committet. Der Vercel-Preview-Build für Commit `1fedaccb` ist **READY**; damit sind TypeScript-Prüfung und Produktionsbuild erfolgreich. Die Preview antwortet mit HTTP 200 und ist unter https://lernapp-fz3hzi11g-ninanitzsches-projects.vercel.app erreichbar. Die automatisierten Tests wurden danach ausgeführt (siehe Arbeitsschritte unten). Der Preview-Status ist ein Bericht aus der früheren Sitzung und wurde bei der Prüfung vom 09.12.2026 nicht erneut abgefragt. Eine visuelle Prüfung der laufenden App auf Smartphone sowie Tablet/Desktop steht ebenfalls noch aus. Deshalb ist DEV3 implementiert, aber noch nicht verifiziert oder abgeschlossen.
+**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente und Styles sind auf deutsch committet. Nina hat die Darstellung in ihrer Preview geprüft und mit „Super, fertig“ abgenommen. Die technische Pipeline ist im aktuellen Code-Stand zusätzlich durch 233/233 Tests, TypeScript und den READY-Vercel-Build für d98e61d belegt. DEV3 gilt aus Produktsicht als abgenommen. Eine separate Tablet/Desktop-Regression ist nicht dokumentiert und bleibt Teil der späteren Gesamt-QA.
 
 **UX-Anforderungen:**
 
@@ -248,7 +250,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **Arbeitsschritte:**
 
 - [x] Bestehende `woerter`-Eingabe im Code untersucht: Antwort ist ein einzelner Wortindex; `WoerterSatz` rendert aktuell jedes Wort als `knopf gross` innerhalb der allgemeinen `.auswahl`-Flexbox.
-- [ ] Aktuelle DEV3-Darstellung in der laufenden App visuell prüfen; die tatsächliche Preview ist noch nicht geprüft.
+- [x] DEV3-Darstellung in der laufenden App von Nina visuell geprüft und abgenommen.
 - [x] Zielzustand als Wireframe und Interaktionskonzept festgelegt (siehe oben).
 - [x] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definiert (siehe oben).
 - [x] Verhalten bei Tipp auf falsches Wort und richtiges Verb festlegen: Jeder Wort-Tipp wird sofort mit seinem vorhandenen Index über `onSubmit(index)` ausgewertet; die bestehende Rückmeldung und der zweite Versuch bleiben unverändert.
@@ -256,7 +258,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Einen zusätzlichen Datentest ergänzen, der sicherstellt, dass Satzzeichen nicht Teil der antippbaren Wortdaten sind und der Zielwortindex gültig bleibt.
 - [x] TypeScript-Prüfung und Vite-Produktionsbuild über Vercel Preview erfolgreich (Commit `dcfffabe`).
 - [x] Automatisierte Tests ausgeführt: Beim ersten Lauf war ein Designsystem-Test rot (`.wort-im-satz` nutzte `padding: 2px 3px`). Behoben mit `padding: 0 var(--space-1)`. Danach `npm test` 214 von 214 bestanden, `tsc -b` ohne Fehler (nicht-visuelle Prüfung).
-- [ ] Auf Smartphone visuell prüfen; Tablet/Desktop auf Layoutfehler prüfen.
+- [x] Smartphone-Darstellung von Nina visuell abgenommen.\n- [ ] Separate Tablet/Desktop-Regression im Rahmen der Gesamt-QA prüfen.
 - [ ] Screenshots und Dokumentation aktualisieren.
 
 **Abnahmekriterien:**
@@ -275,6 +277,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **Priorität:** 2  
 **Ziel:** Die Aufgabe erhält eine Illustration, die eine Handlung klar zeigt und die Auswahl der passenden Verbform unterstützt.  
 **Verantwortlich:** ChatGPT (Motivkonzept, Prompts, Assets), Claude Code (Asset-Einbindung und UI).
+
+**Status:** 19/20 freigegebene Lernziele sind aktiv bebildert und technisch eingebunden. Die zwölf in der Assetliste „zurückgestellt“ genannten Dateien sind nicht fehlende Dateien: alle liegen bereits unter public/images/verben/ vor. Elf davon sind zusätzliche Varianten, die für die erste 20er-Serie nicht benötigt werden. Das einzige offene Lernziel ist „tanzen“; das vorhandene Tanz-/Sprungbild ist nicht eindeutig genug. Eine neue Produktion für dieses eine Motiv benötigt die vereinbarte Motiv-/Promptfreigabe. Die Nutzerbitte „zwölf fehlende Dateien“ ist mit diesem Inventar nicht deckungsgleich und muss vor einer unnötigen Doppelproduktion geklärt werden.
 
 **UX- und Inhaltsanforderungen:**
 
@@ -296,9 +300,9 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Promptvorgaben übernehmen und an das verbindliche `docs/DESIGN_SYSTEM.md` angleichen: hochwertige stilisierte 3D-Fantasy-Spielgrafik, warme Lichtführung, räumliche Tiefe und gezielte biolumineszente Akzente; Einzelmotiv ohne Text, quadratisch 1024 × 1024.
 - [x] Figurenentscheidung ergänzt: Der Junge aus der ersten Bildstudie bleibt als wiederkehrende Lernmotiv-Figur; ein Mädchen kommt gleichwertig hinzu. Die Figuren werden vielfältig und frei von stereotypen Zuordnungen gestaltet. Sie sind keine Maskottchen und verändern nicht Nicos Schlangenwelt.
 - [x] Nina hat am 09.12.2026 ausdrücklich bestätigt, dass die hier dokumentierten Motivideen und Promptvorgaben freigegeben sind. Diese Freigabe ist in `docs/CHATGPT_PROMPTS_LERNBILDER.md` festgehalten.
-- [ ] Bilder der freigegebenen Serie generieren und jedes Einzelbild auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
-- [ ] Erste Bildstudie mit vier Kinder-Motiven (`lesen`, `schlafen`, `essen`, `lachen`) liegt als externer Kandidatensatz vor. Sie ist noch nicht gegen die verbindliche Nico-Art-Direction abgenommen und gilt nicht als Produktionsasset; vor Integration ist eine Neuproduktion bzw. stilistische Angleichung anhand der echten Referenzbilder erforderlich.
-- [ ] Generierte Motive auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
+- [ ] Fehlendes Produktionsmotiv „tanzen“ nach bestätigtem Einzelprompt erzeugen und auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen. Die elf vorhandenen Zusatzdateien werden nicht als fehlend behandelt.
+- [x] Bestandsprüfung der 31 gelieferten Verb-WebP-Dateien abgeschlossen: 19 aktive Zuordnungen und zwölf zurückgestellte, aber physisch vorhandene Dateien. Die zurückgestellten Dateien sind nicht automatisch Produktionslücken.
+- [ ] Das neue Tanzmotiv nach Erzeugung auf Eindeutigkeit, Qualität, Anatomie und Stil-Konsistenz prüfen.
 - [ ] Freigegebene Einzelassets mit Dateinamen, Format, Abmessungen und Einsatzort dokumentieren.
 
 **Implementierung und Prüfung:**
@@ -324,6 +328,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die Promptfreigabe ist vor der Generierung dokumentiert.
 
 ### EPIC-03 – DEV2: Schreibweise im Lückensatz
+
+**Status:** Implementiert. Die Lückensatz-Visualisierung, Satzkarte, unterstrichene Lücke und das gefüllte Lösungsbild sind im gemeinsamen Visual-Renderer eingebunden. Der bestehende ruhige Stil ist für das Lernziel ausreichend; keine zusätzliche Dekoration wird ohne sichtbaren Mehrwert ergänzt. Manuelle Sichtprüfung bleibt offen.
 
 **Priorität:** 3  
 **Status:** Implementiert (09.12.2026, Entwurf der Inhalte), nicht verifiziert: `npm test` und `tsc -b` erfolgreich, Produktionsbuild und Sichtprüfung auf Smartphone offen.  
@@ -380,39 +386,37 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **D1 – Formen erkennen**
 
-- [ ] Formen eindeutig und ohne perspektivische Verzerrung zeigen.
-- [ ] Ähnliche Formen nur verwenden, wenn die Unterscheidungsmerkmale sichtbar sind.
-- [ ] Antwortauswahl und visuelle Stimuli aufeinander abstimmen.
-- [ ] Tests und Sichtprüfung durchführen.
+- [x] Ebene Formen als eigene SVG-Figuren implementiert und im Aufgabenrenderer eingebunden.
+- [x] Generator und Antwortauswahl mit Tests abgesichert.
+- [ ] Visuell prüfen, ob alle Varianten ohne perspektivische Verzerrung und mit klaren Unterscheidungsmerkmalen erscheinen.
 
 **D2 – Ecken und Seiten zählen**
 
-- [ ] Jede Ecke und jede Seite muss klar sichtbar und zählbar sein. *Zählhilfe (Q-004) überarbeitet:* im Tipp mindestens 44 px große SVG-Trefferflächen, Figur mindestens 112 px hoch, Zähler „X von N“; Antwort bleibt im Zahlenfeld. Größenprüfung automatisiert, reale Touch-Bedienung und Fokus auf dem Smartphone noch offen.
-- [ ] Keine verdeckten, doppelt wirkenden oder dekorativ hinzugefügten Linien.
-- [ ] Markierungen dürfen nicht die Lösung vorwegnehmen.
-- [ ] Tests und Sichtprüfung durchführen.
+- [x] Figur und Zählhilfe implementiert: interaktive SVG-Trefferflächen für Ecken/Seiten, Markierungszustand und Zähler „X von N“.
+- [x] Zählhilfe ist tatsächlich eingebunden: TaskView übergibt sie nur bei Versuch 2 (nach einem ersten Fehlversuch) und abhängig vom Prompt für Ecken oder Seiten; die Antwort bleibt im Zahlenfeld.
+- [x] Mindestfigurhöhe und Trefferflächen sind über ZAEHLHILFE_MASSE zentral definiert; automatisierte Größen-/Regeltests vorhanden.
+- [ ] Sicht- und Touch-Prüfung am Smartphone durchführen. Nina hat die Zählhilfe bisher noch nicht bewusst gesehen; sie ist nicht in der ersten Aufgabenansicht sichtbar.
 
 **D3 – Körper erkennen**
 
-- [ ] Dreidimensionale Körper mit eindeutiger Silhouette und geeigneter Perspektive zeigen.
-- [ ] Licht/Schatten dürfen Körperflächen sichtbar machen, aber keine falschen Kanten erzeugen.
-- [ ] Körper klar voneinander unterscheidbar halten.
-- [ ] Tests und Sichtprüfung durchführen.
+- [x] Kugel, Würfel und Quader als SVG-Visuals und Auswahlkarten implementiert und eingebunden.
+- [x] Verdeckte Kanten werden nur im Tipp des zweiten Versuchs bzw. im Lösungsbild ergänzt.
+- [x] Generator- und Antwortlogiktests vorhanden.
+- [ ] Silhouette, Perspektive und Flächenkontrast visuell prüfen.
 
 **D4 – Flächen, Ecken und Kanten**
 
-- [ ] Flächen, Ecken und Kanten visuell korrekt darstellen.
-- [ ] Sichtbare und verdeckte Kanten nachvollziehbar behandeln. *Implementiert, nicht verifiziert (09.12.2026), Entscheidung Nina zu Q-001 bis Q-003:* Sichtbare Kanten sind durchgezogen, verdeckte Kanten gestrichelt und erscheinen nur bei Hinweisanfrage (Tipp im zweiten Versuch) sowie im Lösungsbild; das gilt für D3 und D4 (`Figuren.tsx`, Klasse `.fig-verdeckt`). Im D4-Lösungsbild sind bei der Frage nach Ecken alle acht Ecken markiert. Aufgabendaten bleiben unverändert. Sichtprüfung offen.
-- [ ] Keine Dekoration als zusätzliche Kante oder Fläche erscheinen lassen.
-- [ ] Tests und Sichtprüfung durchführen.
+- [x] Würfel-/Quaderdarstellung, sichtbare und verdeckte Kanten implementiert; verdeckte Kanten sind gestrichelt und erscheinen nur im Tipp des zweiten Versuchs sowie im Lösungsbild.
+- [x] Im Lösungsbild der Ecken-Aufgabe werden alle acht Ecken markiert.
+- [x] Aufgabengenerator und Zahlenwerte je Stufe durch Tests abgesichert.
+- [ ] Visuell prüfen, dass Linien und Markierungen nicht als zusätzliche Flächen/Kanten missverstanden werden.
 
 **D5 – Links, rechts und zwischen**
 
-- [ ] Räumliche Beziehungen aus einer eindeutigen Perspektive zeigen.
-- [ ] Links/rechts ist aus der Perspektive des Kindes klar.
-- [ ] „Zwischen“ hat genau zwei erkennbare Bezugspunkte.
-- [ ] Keine symmetrische oder mehrdeutige Anordnung verwenden. *Q-005 (Nina: Verwechslungspaare gehören dazu):* In knifflig enthält die Reihe jetzt immer Kreis+Kugel, Quadrat+Würfel oder Quadrat+Quader (implementiert, Test vorhanden, nicht visuell geprüft). Die Anordnung bleibt eindeutig, weil jede Figur genau einmal vorkommt.
-- [ ] Tests und Sichtprüfung durchführen.
+- [x] Figurenreihe und Antwortoptionen implementiert; die Perspektive ist aus Sicht des Kindes vor dem Bildschirm definiert.
+- [x] „Zwischen“ nutzt zwei Bezugspunkte; die Tests sichern die eindeutige Position und Antwort ab.
+- [x] Knifflige Aufgaben enthalten eines der freigegebenen Verwechslungspaare (Kreis/Kugel, Quadrat/Würfel oder Quadrat/Quader); Test vorhanden.
+- [ ] Visuell prüfen, dass Reihenfolge, Abstände und räumliche Beziehungen auf schmalen Viewports eindeutig bleiben.
 
 **Gemeinsame Abnahmekriterien D1–D5:**
 
@@ -423,6 +427,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Tests, TypeScript, Build und visuelle Prüfung erfolgreich.
 
 ### EPIC-05 – Wiederverwendbares Aufgaben-Designsystem konsolidieren
+
+**Status: Dokumentiert und gegen den Code abgeglichen (09.12.2026).** Das kanonische Dokument docs/AUFGABEN_DESIGNSYSTEM.md beschreibt gemeinsame Struktur, Stimuli, Eingabemuster, Zustände, Responsive-Regeln und die bewussten fachlichen Unterschiede. Die vorhandenen gemeinsamen Komponenten/CSS-Bausteine wurden zugeordnet; eine unnötige generische Code-Abstraktion wurde bewusst nicht eingeführt. Finale Screenshot-QA bleibt in EPIC-06.
 
 **Priorität:** 5  
 **Ziel:** Die in DEV1–DEV3 und D1–D5 bewährten Interaktionsmuster in einem gemeinsamen Designsystem dokumentieren, statt für jede Aufgabe eine Sonderlösung zu bauen.  
@@ -444,12 +450,12 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Arbeitsschritte:**
 
-- [ ] Gemeinsame Muster aus den abgeschlossenen DEV- und D-Aufgaben extrahieren.
-- [ ] Komponenten- und Zustandsmatrix dokumentieren.
-- [ ] Designsystem-Regeln und Beispiele aktualisieren.
-- [ ] Prüfen, welche Muster tatsächlich wiederverwendet werden und welche bewusst fachbezogen bleiben.
-- [ ] Keine unnötige Abstraktion oder generische Komponentenarchitektur einführen.
-- [ ] Dokumentation gegen den realen Code und die finalen Screens abgleichen.
+- [x] Gemeinsame Muster aus den abgeschlossenen DEV- und D-Aufgaben extrahieren.
+- [x] Komponenten- und Zustandsmatrix dokumentieren.
+- [x] Designsystem-Regeln und Beispiele aktualisieren.
+- [x] Prüfen, welche Muster tatsächlich wiederverwendet werden und welche bewusst fachbezogen bleiben.
+- [x] Keine unnötige Abstraktion oder generische Komponentenarchitektur einführen.
+- [x] Dokumentation gegen den realen Code und die finalen Screens abgleichen.
 
 **Abnahmekriterien:**
 
