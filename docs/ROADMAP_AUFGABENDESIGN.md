@@ -3,7 +3,7 @@
 > **Projekt:** Nico's Snake App  
 > **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
-> **Status:** DEV3 ist von Nina visuell abgenommen und committet. DEV1 (Bild-Aufgaben mit Pergamenttafeln), DEV2 (Lückensatz) und Teile von Mathe D (verdeckte Kanten, Zählhilfe, Verwechslungspaare) sind implementiert; `npm test` (228 von 228) und `tsc -b` erfolgreich (09.12.2026, Branch `deutsch`). Produktionsbuild sowie Sichtprüfung von DEV1, DEV2 und Mathe D sind offen. Realitätsabgleich siehe Abschnitt 4g  
+> **Status:** DEV3 ist von Nina visuell abgenommen und committet. DEV1 (Bild-Aufgaben mit Pergamenttafeln), DEV2 (Lückensatz) und Teile von Mathe D (verdeckte Kanten, Zählhilfe, Verwechslungspaare) sind implementiert; `npm test` (233 von 233), `tsc -b` und `vite build` erfolgreich (09.12.2026, Branch `deutsch`). Sichtprüfung von DEV1, DEV2 und Mathe D sowie Smartphone-Touchabnahme von D2 sind offen. Realitätsabgleich siehe Abschnitt 4g  
 > **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
@@ -195,7 +195,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Bestandsaufnahme (Codeprüfung, 09.12.2026):**
 
-- DEV1 erzeugt eine reine Textauswahl mit genau einem Verb unter den Optionen. Es gibt noch kein Bild-Visual für DEV1.
+- DEV1 verwendet das Bild-Visual mit Pergamenttafel und genau einem Verb als richtiger Antwort. Aktuell sind 19 der 20 freigegebenen Motive aktiv; „tanzen“ bleibt bis zu einem geeigneten Bild aus dem Pool.
 - DEV2 zeigt das Zielwort als kleingeschriebenen Text im Prompt und lässt die Schreibweise wählen. Auf Stufe 1 steht die Regelerklärung bereits im Prompt; zusätzlich gibt es bei Versuch 2 einen separaten Hinweis. Die Redundanz ist damit im Generator angelegt.
 - DEV3 liefert `input.kind: 'woerter'` mit genau einem korrekten Index. Die Antwortlogik unterstützt bereits die gewünschte Einzelauswahl.
 - Die UI rendert DEV3 derzeit als mehrere große Buttons in einer zentrierten, umbrechenden Flexbox (`.auswahl`). Das wirkt strukturell wie ein Button-Raster und nicht wie ein natürlicher Satz. In den Wortdaten sind Satzzeichen derzeit nicht als eigene Datenbestandteile enthalten; die UI ergänzt sie auch nicht.
@@ -582,16 +582,16 @@ Dieser Abschnitt sammelt, was Claude Code nicht allein entscheiden darf oder noc
 
 ## 4c. Bestandsinventur (Codestand 09.12.2026, keine Sichtprüfung)
 
-**Regression-Baseline:** `npm test` 221 von 221 bestanden (gemessen am 09.12.2026; Ausgangswert 214, danach Geometrie-Tests, D5-Test und DEV1-Test ergänzt), `tsc -b` ohne Fehler. Golden-Test (`golden.test.ts`, Fixture `golden.fixture.json`) deckt Aufgabenlisten für Mix-, Knobel-, Buch- und Themenrunden ab; D und DEV sind nicht im Mix. Produktionsbuild nur auf dem Mac oder per Vercel prüfbar.
+**Regression-Baseline:** Aktueller Lauf nach den DEV1- und D2-Korrekturen: `npm test` 233 von 233 bestanden, `npm run build` (inkl. `tsc -b` und `vite build`) erfolgreich. Golden-Test (`golden.test.ts`, Fixture `golden.fixture.json`) deckt Aufgabenlisten für Mix-, Knobel-, Buch- und Themenrunden ab; D und DEV sind nicht im Mix.
 
-**Bildassets (`public/images`):** Logo (`logo.webp`, `logo/`), Schlangen-Stufen und Gefühlszustände (`snake/app`, Baby, Kleinkind, Kind, Teen, Erwachsen), Shop-Objekte (`snake/app/shop`, laut Asset-Katalog 45 WebP). **Für die Lernaufgaben gibt es keine Illustrationen**: weder für DEV1 noch für DEV2, DEV3 oder Mathe D. Geometrie wird vollständig als SVG-Komponente (`src/ui/Figuren.tsx`) gezeichnet, Sätze als Text. Der Asset-Katalog (`docs/PHASE2_ASSETKATALOG.md`) enthält bisher keine Verben-Motive.
+**Bildassets (`public/images`):** Logo (`logo.webp`, `logo/`), Schlangen-Stufen und Gefühlszustände (`snake/app`), Shop-Objekte (`snake/app/shop`) sowie Aufgabenbilder. DEV1 hat 31 gelieferte Verb-WebP und vier Pergamenttafeln; 19 eindeutige Motive sind aktiv, zwölf Dateien zurückgestellt. Das Lernziel „tanzen“ bleibt ohne Bild, weil das vorhandene Jungenmotiv eher einen Sprung zeigt. DEV2/DEV3 nutzen Text-UI; Geometrie wird als SVG-Komponente (`src/ui/Figuren.tsx`) gezeichnet.
 
 **Betroffene Dateien je Arbeitspaket:**
 
 | Paket | Logik | Darstellung | Tests |
 |---|---|---|---|
 | EPIC-01 DEV3 | `verben.ts`, `verbenDaten.ts` | `TaskView.tsx` (`WoerterSatz`), `index.css` (`.satzkarte`, `.satztext`, `.wort-im-satz`) | `verben.test.ts`, `designSystem.test.ts` |
-| EPIC-02 DEV1 | `verben.ts`, `verbenDaten.ts` (später Asset-Zuordnung) | `Visuals.tsx` (neuer Visual-Typ erst nach Freigabe) | `verben.test.ts` |
+| EPIC-02 DEV1 | `verben.ts`, `verbenDaten.ts`, `verbenBilder.ts` | `Visuals.tsx` (`bild`), `index.css` (`.pergament`, `.verbbild`) | `verben.test.ts`, `verbenBilder.test.ts` |
 | EPIC-03 DEV2 | `verben.ts`, `tasks.ts` (Visual `luecke`) | `Visuals.tsx` (`LueckenSatz`), `index.css` (`.luecke`) | `verben.test.ts` |
 | EPIC-04 D1–D5 | `raumform.ts` | `Figuren.tsx`, `Visuals.tsx`, `TaskView.tsx` (`FigurenKarten`), `index.css` (`.figur*`) | `raumform.test.ts` |
 | EPIC-05 Designsystem | | `docs/DESIGN_SYSTEM.md` | `designSystem.test.ts` |
@@ -654,21 +654,21 @@ Geprüft wurden `VERBEN`, `NOMEN`, `KLEINWOERTER`, `NAMEN` und `VERB_SAETZE` in 
 
 ## 4g. Realitätsabgleich der Roadmap (09.12.2026)
 
-Diese Prüfung hat die Aussagen der Roadmap gegen Code, Tests, Git und Dokumente abgeglichen. Gelesen wurden `TaskView.tsx`, `Figuren.tsx`, `Visuals.tsx`, `verben.ts`, `verbenDaten.ts`, `raumform.ts`, die zugehörigen Tests, `index.css` (Satzkarte, Lücke, Figuren), `config.ts`, `git log` und `git status`. Nicht möglich war alles, was die laufende App oder den Vercel-Build braucht.
+Diese Prüfung dokumentiert den historischen Code-/Dokumentabgleich vom 09.12.2026. Die damaligen offenen Punkte zu Build und Asset-Integration wurden später weiterbearbeitet; der aktuelle Stand ist in Abschnitt 4h und der Fortschrittsübersicht dokumentiert.
 
 | Aussage | Befund |
 |---|---|
 | DEV3 ist auf `deutsch` committet | Bestätigt. `git log origin/deutsch..HEAD` ist leer, die DEV3-Commits `ab59840` bis `1fedacc` liegen auch auf `origin/deutsch`. |
 | DEV3 rendert Inline-Wortbuttons, Punkt nicht antippbar, 44 px Höhe, Fokusrahmen | Bestätigt im Code (`WoerterSatz`, `.wort-im-satz` mit `min-height: 44px` und `:focus-visible`; Punkt mit `aria-hidden`). Breite der Wortfläche ist nicht auf 44 px garantiert. |
-| Vercel-Preview READY, HTTP 200 | Nicht geprüft. Bericht aus früherer Sitzung, hier nicht abgefragt. |
-| DEV2-Lückensatz implementiert | Bestätigt im Code und in den Tests. Nicht committet. |
+| Vercel-Preview | Deployment für den aktuellen Code-Stand `d98e61d` ist READY; die Preview ist durch Vercel SSO geschützt. Ein anonymer HTTP-Aufruf wird auf den SSO-Login umgeleitet. |
+| DEV2-Lückensatz implementiert | Bestätigt im Code und in den Tests; auf `deutsch` committet. |
 | Sternkriterien DEV stimmen mit `config.ts` überein | Bestätigt durch die Tests `DEV-Sterne: ...`; die Konfiguration gilt global. |
 | Mathe D1–D5: Zahlen, Antworten und Auswahl sind korrekt | Per Test bestätigt (D1 Prompt gegen Karte, D2 Ecken und Seiten, D3, D4 mit 6, 8, 12). Die SVG-Geometrie (Viereck konvex) wurde nur von Hand nachgerechnet. |
 | Verdeckte Kanten, Ecken-Markierung, Zählhilfe (D2 bis D4) | Im Code vorhanden und mit `tsc` geprüft. Per Test nicht abgedeckt, weil `Figuren.tsx` im Node-Testlauf nicht lädt. Nicht visuell geprüft. |
 | D5 Verwechslungspaare | Bestätigt durch Test (300 Seeds, alle drei Paare kommen vor). |
 | DEV1-Anpassung (Q-010) | Bestätigt durch Test: Stufe 1 hat 1, Stufe 2 hat 3, Stufe 3 hat 4 kleingeschriebene Optionen. |
-| `npm test` und `tsc -b` | 221 von 221 bestanden, `tsc -b` ohne Fehler (am 09.12.2026 gelaufen). |
-| Produktionsbuild (`vite build`) | Nicht gelaufen. In der Sandbox fehlt die native Bindung. |
+| `npm test` und `tsc -b` | Aktueller Lauf: 233 von 233 bestanden; `tsc -b` und `vite build` erfolgreich (siehe 4h). |
+| Produktionsbuild (`vite build`) | Erfolgreich mit `npm run build` (siehe 4h). |
 | Sichtprüfung Smartphone, Tablet, Desktop | Nicht gelaufen. Checkliste in 4e. |
 
 **Gefundene Abweichungen und was damit passiert ist:**
@@ -752,11 +752,11 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
-| EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, Baseline (228 von 228) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
-| EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; `npm test` und `tsc -b` erfolgreich; Produktionsbuild offen |
+| EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, aktuelle Baseline (233 von 233) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
+| EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; Tests und Produktionsbuild erfolgreich; weitere Geräteprüfung offen |
 | EPIC-02 DEV1 | Implementiert, Bildlücke dokumentiert | 31 Bilder und 4 Tafeln eingebunden; 19 eindeutige Motive aktiv, 12 Dateien zurückgestellt. V06 „tanzen“ bleibt bis zu einem geeigneten freigegebenen Bild aus dem Pool. Bildgrößen bleiben für den ersten Preview-Test unverändert. 233 Tests und Produktionsbuild auf Code-Stand `071bc20` erfolgreich; Sichtprüfung offen. |
-| EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, `npm test` und `tsc -b` erfolgreich, redaktionelle Vorprüfung ohne Befund; Sichtprüfung und Produktionsbuild offen |
-| EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; 233 Tests und Produktionsbuild auf Code-Stand `f73c978` erfolgreich. Smartphone-Sichtprüfung und Touch-Abnahme offen. |
+| EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, Tests und Produktionsbuild erfolgreich, redaktionelle Vorprüfung ohne Befund; Smartphone-Sichtprüfung offen |
+| EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; 233 Tests und Produktionsbuild auf Code-Stand `071bc20` erfolgreich. Smartphone-Sichtprüfung und Touch-Abnahme offen. |
 | EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
 | EPIC-06 Assets und Gesamt-QA | Offen | Abhängig von Freigaben und Implementierung |
 
