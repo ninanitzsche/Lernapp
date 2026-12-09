@@ -78,6 +78,7 @@ function Eingabe({ task, onSubmit }: { task: Task; onSubmit: (r: Response) => vo
     case 'line': return <StrahlEingabe input={input} onSubmit={onSubmit} />
     case 'cards': return <Karten pool={input.pool} laenge={input.answer.length} onSubmit={onSubmit} />
     case 'figuren': return <FigurenKarten karten={input.karten} onSubmit={onSubmit} />
+    case 'woerter': return <WoerterSatz woerter={input.woerter} onSubmit={onSubmit} />
   }
 }
 
@@ -161,6 +162,17 @@ function Auswahl({ options, onSubmit }: { options: string[]; onSubmit: (r: Respo
     <div className="auswahl">
       {options.map((o, i) => (
         <button key={i} className="knopf gross" type="button" onClick={() => onSubmit(i)}>{o}</button>
+      ))}
+    </div>
+  )
+}
+
+/** Ein Satz aus antippbaren Wörtern. Das Kind tippt das gesuchte Wort an, die Antwort ist dessen Index. */
+function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: Response) => void }) {
+  return (
+    <div className="auswahl">
+      {woerter.map((w, i) => (
+        <button key={i} className="knopf gross" type="button" onClick={() => onSubmit(i)}>{w}</button>
       ))}
     </div>
   )

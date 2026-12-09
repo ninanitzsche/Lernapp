@@ -71,6 +71,9 @@ export const TIPPS: Record<TaskType, string> = {
   D3: 'Findet Dinge, die Kugel, Würfel oder Quader sind: Ball, Spielwürfel, Schuhkarton.',
   D4: 'Nehmt einen Schuhkarton und zählt gemeinsam Flächen, Ecken und Kanten.',
   D5: 'Stellt drei bis fünf Dinge in eine Reihe und fragt: Was steht links vom Ball? Was steht zwischen Becher und Buch?',
+  DEV1: 'Fragt beim Vorlesen: Welches Wort sagt, was jemand tut? Sammelt gemeinsam Verben wie laufen, lachen oder essen.',
+  DEV2: 'Schreibt Verben und Nomen auf Zettel und sortiert sie: Verben klein, Nomen groß. Fragt: Kann man es tun, oder ist es ein Ding?',
+  DEV3: 'Lest einen kurzen Satz aus dem Lieblingsbuch und tippt gemeinsam mit dem Finger auf das Wort, das sagt, was jemand tut.',
 }
 
 export interface Empfehlung {

@@ -71,6 +71,8 @@ export type Input =
   | { kind: 'cards'; pool: string[]; answer: string[] }
   /** Große Figurenkarten. Die Antwort ist der Index der gewählten Karte. `label` ist der Text für Screenreader. */
   | { kind: 'figuren'; karten: (FigurRef & { label: string })[]; answer: number }
+  /** Sätze aus antippbaren Wörtern (Deutsch). Die Antwort ist der Index des gewählten Worts. */
+  | { kind: 'woerter'; woerter: string[]; answer: number }
 
 export interface Task {
   type: TaskType
@@ -124,6 +126,7 @@ export function correctResponse(task: Task): Response {
     case 'line': return i.answer
     case 'cards': return [...i.answer]
     case 'figuren': return i.answer
+    case 'woerter': return i.answer
   }
 }
 
@@ -137,6 +140,7 @@ export function checkAnswer(task: Task, response: Response): boolean {
     case 'number':
     case 'choice':
     case 'figuren':
+    case 'woerter':
       return typeof response === 'number' && response === i.answer
     case 'line':
       return typeof response === 'number' && Math.abs(response - i.answer) <= i.tolerance

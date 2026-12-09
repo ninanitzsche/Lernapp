@@ -17,7 +17,7 @@ const tag = (n: number) => new Date(2026, 10, 1 + n, 10, 0, 0)
 const skill0 = initialState('S').skill
 
 test('Raum und Form ist registriert, aber nicht im Mix', () => {
-  assert.deepEqual(TOPICS, ['A', 'B', 'C', 'D'])
+  assert.deepEqual(TOPICS, ['A', 'B', 'C', 'D', 'DEV'])
   assert.deepEqual(MIX_TOPICS, ['A', 'B', 'C'])
   assert.deepEqual(D_TYPEN, ['D1', 'D2', 'D3', 'D4', 'D5'])
 })
