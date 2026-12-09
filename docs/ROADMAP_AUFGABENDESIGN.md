@@ -157,7 +157,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 - [x] DEC-001 bis DEC-012 aus dem Gespräch in dieser Roadmap festhalten.
 - [x] Sternkriterien in `DEUTSCH_KONZEPT.md` und `REWARD_SYSTEM.md` als freigegeben dokumentieren.
-- [ ] Aktuelle DEV1–DEV3-Implementierung und tatsächliche UI-Zustände im Branch erneut prüfen.
+- [x] DEV1–DEV3-Codebestand geprüft: Generatoren, Antwortmodell, Eingabe-Komponente, Wort-/Satzdaten und zugehörige Tests gelesen.
+- [ ] DEV1–DEV3 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung.
 - [ ] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen.
 - [ ] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren.
 - [ ] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen.
@@ -177,6 +178,19 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **Ziel:** Die bestehende Auswahl eines Wortes wird als natürlich lesbarer Satz statt als Raster einzelner Wortbuttons dargestellt.  
 **Verantwortlich:** ChatGPT (UX), Claude Code (Implementierung).
 
+
+
+**Bestandsaufnahme (Codeprüfung, 09.12.2026):**
+
+- DEV1 erzeugt eine reine Textauswahl mit genau einem Verb unter den Optionen. Es gibt noch kein Bild-Visual für DEV1.
+- DEV2 zeigt das Zielwort als kleingeschriebenen Text im Prompt und lässt die Schreibweise wählen. Auf Stufe 1 steht die Regelerklärung bereits im Prompt; zusätzlich gibt es bei Versuch 2 einen separaten Hinweis. Die Redundanz ist damit im Generator angelegt.
+- DEV3 liefert `input.kind: 'woerter'` mit genau einem korrekten Index. Die Antwortlogik unterstützt bereits die gewünschte Einzelauswahl.
+- Die UI rendert DEV3 derzeit als mehrere große Buttons in einer zentrierten, umbrechenden Flexbox (`.auswahl`). Das wirkt strukturell wie ein Button-Raster und nicht wie ein natürlicher Satz. In den Wortdaten sind Satzzeichen derzeit nicht als eigene Datenbestandteile enthalten; die UI ergänzt sie auch nicht.
+- Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
+- Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
+
+**Noch nicht belegt:** Eine echte visuelle Prüfung der laufenden App/Preview wurde in diesem Schritt nicht durchgeführt. Deshalb bleibt die Sichtprüfung als eigener offener Punkt bestehen.
+
 **UX-Anforderungen:**
 
 - Der Satz liest sich von links nach rechts als zusammenhängender Satz.
@@ -191,7 +205,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Arbeitsschritte:**
 
-- [ ] Ist-UI und bestehende `woerter`-Eingabe untersuchen.
+- [x] Bestehende `woerter`-Eingabe im Code untersucht: Antwort ist ein einzelner Wortindex; `WoerterSatz` rendert aktuell jedes Wort als `knopf gross` innerhalb der allgemeinen `.auswahl`-Flexbox.
+- [ ] Aktuelle DEV3-Darstellung in der laufenden App visuell prüfen; die tatsächliche Preview ist noch nicht geprüft.
 - [ ] Zielzustand als kleines Wireframe / Interaktionskonzept festlegen.
 - [ ] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definieren.
 - [ ] Verhalten bei Tipp auf falsches Wort und richtiges Verb definieren.
@@ -473,7 +488,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
-| EPIC-00 Anforderungen und Bestand | In Arbeit | Dokumentation vorhanden; Sternwerte im Code abgeglichen, restlicher Bestands- und Testabgleich offen |
+| EPIC-00 Anforderungen und Bestand | In Arbeit | DEV1–DEV3-Codebestand geprüft; Mathe D, Assets, Regression-Baseline und Preview-Sichtprüfung offen |
 | EPIC-01 DEV3 | Offen | Nicht begonnen |
 | EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
