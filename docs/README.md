@@ -15,8 +15,9 @@ Diese Seite ist der Einstieg in alle Projektdokumente. Sie sagt, **wo eine Infor
 | Produktvision | [product-vision.md](./product-vision.md) | Langfristige Produktidee und fachübergreifende Architekturleitplanken |
 | Mathe Klasse 2 und Lernfeld Raum und Form (Entwurf) | [MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md](./MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md) | Lehrplan-Themenliste Stufe B (und C in Teilen), gemeinsames Architektur- und Umsetzungskonzept für das Lernfeld D und Zuordnung der Aufgabentypen zu Raum und Form (Abschnitt 9); Entwurf, noch nicht freigegeben |
 | Deutsch als zweites Fach | [DEUTSCH_KONZEPT.md](./DEUTSCH_KONZEPT.md) | Fachkonzept, Entscheidungen und Implementierungsstand; DEV-Sternkriterien freigegeben, weitere Inhalte bleiben Entwurf bzw. späterer Umfang |
-| Prompts für Lernbilder (Entwurf) | [CHATGPT_PROMPTS_LERNBILDER.md](./CHATGPT_PROMPTS_LERNBILDER.md) | Aufträge an ChatGPT für Verben-Bilder, Lesespur, Schreibschrift-Wortkarten und Erklärblätter; nichts produziert oder freigegeben |
+| Prompts für Lernbilder | [CHATGPT_PROMPTS_LERNBILDER.md](./CHATGPT_PROMPTS_LERNBILDER.md) | Freigegebene DEV1-Motivliste und Stilvorgaben sowie weitere getrennt statusgeführte Bildideen |
 | Aufgaben- und Interaktionsdesign | [ROADMAP_AUFGABENDESIGN.md](./ROADMAP_AUFGABENDESIGN.md) | Verbindlicher Requirements- und Task-Tracker für DEV1–DEV3 und Mathe D1–D5, inklusive Abnahmekriterien, Reihenfolge, Zuständigkeiten und Prompt-Freigabe |
+| Gemeinsames Aufgaben-Designsystem | [AUFGABEN_DESIGNSYSTEM.md](./AUFGABEN_DESIGNSYSTEM.md) | Tatsächlich implementierte Aufgabenmuster, Antwortarten, Zustände, Visuals und Responsive-Regeln |
 | Phasen und nächste Schritte | [ROADMAP_DESIGN.md](./ROADMAP_DESIGN.md) | Phasenstatus und Prioritäten |
 | Implementierte Funktionen | [../FEATURES.md](../FEATURES.md) | Kompakte Bestandsübersicht; keine neue Produktregel |
 | Zusammenarbeit | [AI_COLLABORATION_SPEC.md](./AI_COLLABORATION_SPEC.md) | Rollen, Arbeitsablauf und Konfliktlösung |
