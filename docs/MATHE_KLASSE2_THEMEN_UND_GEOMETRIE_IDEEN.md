@@ -86,7 +86,7 @@ Geometrische Objekte darstellen
 
 ## 3. Aktueller Stand in der App
 
-Die bestehenden Aufgabentypen (`src/logic/coverage.ts`, Transparenzpapier zum Test am 24.11.2026) decken nur den Bereich Zahlen und Operationen ab: Zehner und Einer, Zahlbilder, Zahlenraum bis 100 am Zahlenstrahl. Es gibt noch keinen Geometrie-Aufgabentyp.
+Die bestehenden Aufgabentypen (`src/logic/coverage.ts`, Transparenzpapier zum Test am 24.11.2026) decken nur den Bereich Zahlen und Operationen ab: Zehner und Einer, Zahlbilder, Zahlenraum bis 100 am Zahlenstrahl. Stand 25.11.2026 gab es keinen Geometrie-Aufgabentyp. **Aktualisiert 09.12.2026 (Branch `deutsch`):** Seit dem Lernfeld D gibt es fünf Geometrie-Aufgabentypen D1 bis D5 in `src/logic/raumform.ts` (Entwurf, siehe 5.7). `coverage.ts` ordnet weiterhin nur das Transparenzpapier zu und enthält nichts zu D.
 
 Architektur-Anknüpfungspunkte (aus `src/logic/tasks.ts`): Eine Aufgabe besteht aus einem `visual` (z. B. `zahlbilder`, `strahl`, `stellentafel`) und einem `input` (`number`, `pair`, `choice`, `order`, `build`, `line`, `cards`). Geometrie braucht vor allem **neue `visual`-Arten**, kann aber `choice`, `number` und `cards` weiterverwenden. Wie die Architektur Themenbereiche, Sterne und Meilensteine führt und was ein neues Lernfeld berührt, steht in Abschnitt 5.
 
@@ -271,7 +271,7 @@ Diese Geometrie-Inhalte stehen im Rahmenlehrplan in Niveaustufe C: Parallele und
 
 ## 9. Zuordnung Raum und Form, Niveaustufe B und C in Teilen
 
-Status: **Entworfen** (Stand 25.11.2026). Reine Dokumentation. Es wurden weder Code noch Spiellogik, Datenmodell oder Belohnungssystem geändert, und es wurde keine Roadmap-Aufgabe abgehakt. Die Zuordnung zeigt den Ist-Zustand auf dem Branch `matheaufgaben` und ist keine Stoffverteilung der konkreten Klasse.
+Status: **Entworfen** (Stand 25.11.2026, in den Abschnitten 3, 9.2, 9.3, 9.5 und 9.7 am 09.12.2026 an den Code-Stand von Branch `deutsch` angepasst). Der ursprüngliche Stand war reine Dokumentation. Es wurden weder Code noch Spiellogik, Datenmodell oder Belohnungssystem geändert, und es wurde keine Roadmap-Aufgabe abgehakt. Die Zuordnung zeigt den Ist-Zustand auf dem Branch `matheaufgaben` und ist keine Stoffverteilung der konkreten Klasse.
 
 Aufbau: 9.1 Quellenprüfung, 9.2 Prüfung der vorhandenen Aufgabentypen, 9.3 Zuordnungstabelle, 9.4 angrenzende Inhalte, 9.5 Zusammenfassung, 9.6 Entscheidungen und Arbeitsannahmen, 9.7 Stufe C in Teilen, 9.8 Quellen.
 
@@ -292,7 +292,7 @@ Nicht geprüft: das Kapitel 2.2 mit den einzelnen Standards zu "Raum und Form" (
 
 ### 9.2 Prüfung der vorhandenen Aufgabentypen
 
-Geprüft wurden `TASK_TYPES`, `TYPE_NAMES`, die `Visual`- und `Input`-Arten in `src/logic/tasks.ts`, die Aufgabentexte, `src/logic/bookTasks.ts` und `src/logic/coverage.ts`. Es gibt zehn Aufgabentypen. Alle gehören inhaltlich zur Leitidee "Zahlen und Operationen".
+Geprüft wurden `TASK_TYPES`, `TYPE_NAMES`, die `Visual`- und `Input`-Arten in `src/logic/tasks.ts`, die Aufgabentexte, `src/logic/bookTasks.ts` und `src/logic/coverage.ts`. Stand 25.11.2026 gab es zehn Aufgabentypen (A1 bis C4), die alle zur Leitidee "Zahlen und Operationen" gehören. Die Tabelle unten zeigt diese zehn. **Aktualisiert 09.12.2026:** Im Code gibt es inzwischen 15 Aufgabentypen im Fach Mathe. Hinzu kamen D1 bis D5 (Raum und Form, Entwurf, in `src/logic/raumform.ts`). Sie sind in der Tabelle nicht aufgeführt, ihre Zuordnung steht in 9.3.
 
 | Typ | Name in der App | Leitidee des Lehrplans | Berührung mit Raum und Form |
 |---|---|---|---|
@@ -311,7 +311,7 @@ Belege: Die Visuals sind ausschließlich `zahlbilder` (Zehnerstangen und Einerw�
 
 ### 9.3 Zuordnungstabelle Raum und Form, Stufe B
 
-Spalten: **Typen** nennt vorhandene Aufgabentypen. **Status** ist in allen Zeilen "Lücke", weil kein Aufgabentyp existiert. **App-Eignung** schätzt, was eine Bildschirmaufgabe leisten kann: *ja* (Erkennen, Auswählen oder Tippen genügt), *teilweise* (die App kann einen Teil üben, die eigentliche Handlung oder das Sprechen nicht ersetzen) oder *Handlung* (nur mit echtem Material sinnvoll). **Idee** verweist auf die Nummer in Abschnitt 4.1. **U** verweist auf die Entscheidungen und Arbeitsannahmen in 9.6. Die Eignung ist eine fachliche Einschätzung, kein Beschluss.
+Spalten: **Typen** nennt vorhandene Aufgabentypen. **Status** war am 25.11.2026 in allen Zeilen "Lücke". **Aktualisiert 09.12.2026:** "Entwurf" heißt, dass ein Aufgabentyp im Code existiert (D1 bis D5). Das bedeutet nicht "abgedeckt" oder "fertig": Die Typen sind ein erster Entwurf, nicht am Lehrwerk abgeglichen (U9), die Figuren sind nicht gesichtet, `vite build` lief nicht. **App-Eignung** schätzt, was eine Bildschirmaufgabe leisten kann: *ja* (Erkennen, Auswählen oder Tippen genügt), *teilweise* (die App kann einen Teil üben, die eigentliche Handlung oder das Sprechen nicht ersetzen) oder *Handlung* (nur mit echtem Material sinnvoll). **Idee** verweist auf die Nummer in Abschnitt 4.1. **U** verweist auf die Entscheidungen und Arbeitsannahmen in 9.6. Die Eignung ist eine fachliche Einschätzung, kein Beschluss.
 
 | Nr | Lehrplaninhalt Stufe B (gekürzt) | Typen | Status | App-Eignung | Idee | U |
 |---|---|---|---|---|---|---|
@@ -321,20 +321,30 @@ Spalten: **Typen** nennt vorhandene Aufgabentypen. **Status** ist in allen Zeile
 | RF-3 | Bewegungen nach mündlichen, bildlichen und schriftlichen Anweisungen ausführen | keine | Lücke | teilweise (Anweisung lesen, Bild wählen; Ausführen mit dem Körper nicht) | 4.1 Nr. 6 | U4, U5 |
 | RF-4 | Spiegelbilder erzeugen (mit Spiegel, durch Klecksen) | keine | Lücke | teilweise (Spiegelhälfte antippen nähert an, ersetzt Spiegel und Klecksen nicht) | 4.1 Nr. 5 | U5 |
 | **Geometrische Objekte beschreiben** | | | | | | |
-| RF-5 | Kugel, Würfel, Quader in Umwelt und am Modell erkennen, benennen, mit einzelnen Merkmalen beschreiben | keine | Lücke | ja | 4.1 Nr. 2 | U3, U4 |
-| RF-6 | Dreieck, Viereck, Quadrat, Rechteck, Kreis erkennen, benennen, mit einzelnen Merkmalen beschreiben | keine | Lücke | ja | 4.1 Nr. 1 | U2, U4 |
-| RF-7 | Ecken, Kanten, Seiten, Strecken, Punkte erkennen, benennen und zur Beschreibung nutzen | keine | Lücke | ja | 4.1 Nr. 3 | U7 |
+| RF-5 | Kugel, Würfel, Quader in Umwelt und am Modell erkennen, benennen, mit einzelnen Merkmalen beschreiben | D3 | Entwurf | ja | 4.1 Nr. 2 | U3, U4 |
+| RF-6 | Dreieck, Viereck, Quadrat, Rechteck, Kreis erkennen, benennen, mit einzelnen Merkmalen beschreiben | D1 | Entwurf | ja | 4.1 Nr. 1 | U2, U4 |
+| RF-7 | Ecken, Kanten, Seiten, Strecken, Punkte erkennen, benennen und zur Beschreibung nutzen | D2, D4 | Entwurf | ja | 4.1 Nr. 3 | U7 |
 | RF-8 | Rechte Winkel erkennen (z. B. mit Faltwinkel) | keine | Lücke | ja (Tippen; virtueller Faltwinkel möglich) | 4.1 Nr. 4 | |
 | RF-9 | Spiegelsymmetrische Figuren durch Falten und Spiegeln erkennen | keine | Lücke | ja (Faltlinie prüfen); echtes Falten ist Handlung | 4.1 Nr. 5 | U5 |
 | **Beziehungen beschreiben** | | | | | | |
-| RF-10 | Lagebeziehungen (links von, rechts von, innen, außen, zwischen) | keine | Lücke | ja | 4.1 Nr. 7 | U6 |
-| RF-11 | Körper mithilfe ihrer Begrenzungsflächen beschreiben | keine | Lücke | ja | 4.1 Nr. 2 und 3 | U7 |
+| RF-10 | Lagebeziehungen (links von, rechts von, innen, außen, zwischen) | D5 | Entwurf | ja | 4.1 Nr. 7 | U6 |
+| RF-11 | Körper mithilfe ihrer Begrenzungsflächen beschreiben | D4 | Entwurf | ja | 4.1 Nr. 2 und 3 | U7 |
 | **Geometrische Objekte darstellen** | | | | | | |
 | RF-12 | Würfelbauten herstellen und ergänzen | keine | Lücke | teilweise (Würfel zählen, Fehlendes ergänzen; Bauen mit Material nicht) | 4.1 Nr. 8 | U5 |
 | RF-13 | Körper formen, bauen, falten (verschiedene Materialien) | keine | Lücke | Handlung | 4.2 | U5 |
 | RF-14 | Ebene Figuren legen, zerlegen, auslegen, zusammensetzen, falten, schneiden, spannen, drucken | keine | Lücke | teilweise (Zerlegen und Zusammensetzen am Bildschirm denkbar; Falten, Schneiden, Spannen, Drucken nicht). Keine Idee in 4.1. | | U5, U8 |
 | RF-15 | Ebene Figuren frei Hand und mit Lineal, Geodreieck, Schablone zeichnen, überwiegend auf Rasterpapier | keine | Lücke | teilweise (Rasterzeichnen als neuer Eingabetyp denkbar; Zeichengeräte nicht) | 4.1 Nr. 10 | U5 |
 | RF-16 | Ebene Figuren durch Zeichnen (Raster), Legen und Drucken zu achsensymmetrischen Figuren ergänzen | keine | Lücke | teilweise (Kästchen der Spiegelhälfte antippen; Legen und Drucken nicht) | 4.1 Nr. 5 | U5 |
+
+**Was die Entwürfe D1 bis D5 tatsächlich berühren (geprüft am Code, 09.12.2026, `src/logic/raumform.ts`):**
+
+- RF-5 durch D3: Kugel, Würfel, Quader erkennen und benennen. "In Umwelt und am Modell" kommt nur über die Hinweistexte vor (Ball, Spielwürfel, Schuhkarton), nicht als eigene Aufgabe.
+- RF-6 durch D1: Dreieck, Kreis, Quadrat, Rechteck, Viereck erkennen und benennen. Das Viereck steht nur in Stufe knifflig in der Auswahl (U2).
+- RF-7 durch D2 und D4: Ecken und Seiten zählen (ebene Figuren), Flächen, Ecken und Kanten (Würfel, Quader). Strecken und Punkte kommen nicht vor.
+- RF-10 durch D5: links, rechts und zwischen. "Innen" und "außen" kommen nicht vor.
+- RF-11 durch D4: Flächen, Ecken und Kanten von Würfel und Quader.
+- **Bekannter Mangel D1:** Für Quadrat und Rechteck gibt der Code denselben Hinweis aus ("Ein Viereck hat vier Ecken und vier Seiten"). Der Hinweis hilft also nicht, Quadrat und Rechteck zu unterscheiden.
+- Nicht berührt: RF-1 bis RF-4, RF-8, RF-9, RF-12 bis RF-16.
 
 ### 9.4 Angrenzende Inhalte aus anderen Leitideen
 
@@ -348,9 +358,9 @@ Geometrische Muster stehen im Plan nicht unter "Raum und Form", sondern unter "G
 
 ### 9.5 Zusammenfassung
 
-Von 16 Inhalten zu Raum und Form in Stufe B ist keiner durch einen vorhandenen Aufgabentyp abgedeckt. Nach der fachlichen Einschätzung in 9.3 sind 8 Inhalte (RF-2, RF-5 bis RF-11) mit Erkennen, Auswählen oder Tippen gut in der App zu üben, 7 Inhalte (RF-1, RF-3, RF-4, RF-12, RF-14, RF-15, RF-16) nur teilweise, und 1 Inhalt (RF-13) ist eine reine Handlungsaufgabe. Zusätzlich fehlen die geometrischen Muster aus 9.4. Alle zehn vorhandenen Aufgabentypen bleiben der Leitidee "Zahlen und Operationen" zugeordnet.
+Stand 25.11.2026: Von 16 Inhalten zu Raum und Form in Stufe B war keiner durch einen vorhandenen Aufgabentyp abgedeckt. **Aktualisiert 09.12.2026:** Fünf Inhalte (RF-5, RF-6, RF-7, RF-10, RF-11) werden jetzt von den Entwurfstypen D1 bis D5 berührt, elf bleiben ohne Aufgabentyp. "Berührt" ist nicht "abgedeckt" und nicht "fertig": Die Typen sind ein erster Entwurf ohne Buchabgleich (U9), ohne Sichtprüfung und ohne `vite build`, und bei RF-7 und RF-10 fehlen Teile des Lehrplaninhalts (siehe Hinweis unter 9.3). Die folgenden Zählungen der Eignung gelten unverändert. Nach der fachlichen Einschätzung in 9.3 sind 8 Inhalte (RF-2, RF-5 bis RF-11) mit Erkennen, Auswählen oder Tippen gut in der App zu üben, 7 Inhalte (RF-1, RF-3, RF-4, RF-12, RF-14, RF-15, RF-16) nur teilweise, und 1 Inhalt (RF-13) ist eine reine Handlungsaufgabe. Zusätzlich fehlen die geometrischen Muster aus 9.4. Die zehn Typen A1 bis C4 bleiben der Leitidee "Zahlen und Operationen" zugeordnet. D1 bis D5 gehören zu Raum und Form.
 
-Dieser Befund deckt sich mit Abschnitt 3 und stützt die Entscheidung aus 5.2, Geometrie als eigenes Lernfeld D zu führen. Zusätzlich sind die 25 Stufe-C-Inhalte in 9.7 zugeordnet, ebenfalls ohne vorhandene Abdeckung. Eine Umsetzung ist weiterhin nicht freigegeben (Abschnitt 7).
+Dieser Befund deckt sich mit Abschnitt 3 und stützt die Entscheidung aus 5.2, Geometrie als eigenes Lernfeld D zu führen. Zusätzlich sind die 25 Stufe-C-Inhalte in 9.7 zugeordnet, am 25.11.2026 ebenfalls ohne vorhandene Abdeckung (Aktualisierung zu 9.7 dort). Die Umsetzung von D ist als Entwurf auf Ninas ausdrückliche Anweisung erfolgt (siehe 5.7), eine fachliche Freigabe gibt es nicht (Abschnitt 7).
 
 ### 9.6 Entscheidungen und Arbeitsannahmen
 
@@ -375,7 +385,7 @@ Folgen für die Zuordnung in 9.3: Die Handlungsinhalte (RF-13 vollständig, bei 
 
 ### 9.7 Stufe C in Teilen
 
-Stand 25.11.2026. Grundlage: Kapitel 3.3 "Raum und Form", Stufe C (Wortlaut gekürzt). Status in allen Zeilen: Lücke, weil kein Aufgabentyp existiert. Die Spalte App-Eignung gilt wie in 9.3.
+Stand 25.11.2026. Grundlage: Kapitel 3.3 "Raum und Form", Stufe C (Wortlaut gekürzt). Status am 25.11.2026 in allen Zeilen: Lücke. **Aktualisiert 09.12.2026:** Berührt (als Entwurf) sind nur RC-10 durch D3 und D4 sowie RC-14 durch D5, und RC-14 nur in der Grundform (Figuren in einer Reihe, keine Karten, Stadtpläne oder Lageskizzen). Alle anderen Zeilen sind weiter Lücke, auch RC-18 (zurückgestellt). Auch hier gilt: berührt heißt nicht abgedeckt. Die Spalte App-Eignung gilt wie in 9.3.
 
 Einordnung zu den bisherigen Inhalten: Die vorhandenen Aufgaben bleiben im Zahlenraum bis 100 (`inRange` in `tasks.ts` prüft 0 bis 100, `hard.test.ts` sichert das auch für die schweren Aufgaben). Das ist Stufe B. Stufe C reicht beim Zählen und Rechnen bis 1 Million. Die bisherigen Lernfelder A bis C der App (Zehner und Einer, Zahlbilder, Zahlenstrahl) sind also inhaltlich Stufe B. Die C-Inhalte zu Raum und Form sind daher neu und keine Fortsetzung früherer C-Inhalte.
 

@@ -14,6 +14,8 @@ Diese Seite ist der Einstieg in alle Projektdokumente. Sie sagt, **wo eine Infor
 | Langfristige Fachwelten | [VISUELLES_WELTENKONZEPT.md](./VISUELLES_WELTENKONZEPT.md) | Leitidee für eigenständige Tier- und Themenwelten je Schulfach |
 | Produktvision | [product-vision.md](./product-vision.md) | Langfristige Produktidee und fachübergreifende Architekturleitplanken |
 | Mathe Klasse 2 und Lernfeld Raum und Form (Entwurf) | [MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md](./MATHE_KLASSE2_THEMEN_UND_GEOMETRIE_IDEEN.md) | Lehrplan-Themenliste Stufe B (und C in Teilen), gemeinsames Architektur- und Umsetzungskonzept für das Lernfeld D und Zuordnung der Aufgabentypen zu Raum und Form (Abschnitt 9); Entwurf, noch nicht freigegeben |
+| Deutsch als zweites Fach (Entwurf) | [DEUTSCH_KONZEPT.md](./DEUTSCH_KONZEPT.md) | Konzept, Entscheidungen DE-1 bis DE-12, Fach-Schicht (Abschnitt 11 und 14) und Umsetzungsstand des Lernfelds Verben (Abschnitt 15); Entwurf, Inhalte nicht freigegeben |
+| Prompts für Lernbilder (Entwurf) | [CHATGPT_PROMPTS_LERNBILDER.md](./CHATGPT_PROMPTS_LERNBILDER.md) | Aufträge an ChatGPT für Verben-Bilder, Lesespur, Schreibschrift-Wortkarten und Erklärblätter; nichts produziert oder freigegeben |
 | Phasen und nächste Schritte | [ROADMAP_DESIGN.md](./ROADMAP_DESIGN.md) | Phasenstatus und Prioritäten |
 | Implementierte Funktionen | [../FEATURES.md](../FEATURES.md) | Kompakte Bestandsübersicht; keine neue Produktregel |
 | Zusammenarbeit | [AI_COLLABORATION_SPEC.md](./AI_COLLABORATION_SPEC.md) | Rollen, Arbeitsablauf und Konfliktlösung |

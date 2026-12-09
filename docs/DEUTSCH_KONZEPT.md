@@ -1,6 +1,6 @@
 # Deutsch als zweites Fach: Konzept und Entscheidungsvorlage
 
-Status: Entwurf zur Abstimmung (Branch `deutsch`, abgezweigt von `matheaufgaben`, 07.12.2026, aktualisiert 09.12.2026 mit Ninas Entscheidungen, siehe Abschnitt 6). Keine Code-Änderung, keine Roadmap-Aufgabe abgehakt. Umsetzung ist noch nicht freigegeben.
+Status: Entwurf zur Abstimmung (Branch `deutsch`, abgezweigt von `matheaufgaben`, 07.12.2026, aktualisiert 09.12.2026 mit Ninas Entscheidungen, siehe Abschnitt 6). Stand 09.12.2026: Die Fach-Schicht (Abschnitt 14) und ein erster Entwurf des Lernfelds Verben (Abschnitt 15) sind im Code. Inhalte sind nicht freigegeben, keine Roadmap-Aufgabe ist abgehakt.
 
 ## 1. Auftrag (Nina, 07.12.2026)
 
@@ -303,7 +303,8 @@ Das passt zur Fach-Schicht aus Abschnitt 11: E wäre das erste Lernfeld, das als
 | 9 | Vorlesen für Deutsch: Test auf dem Gerät (Umlaute, Buchstaben) | Claude, Nina am Gerät | Vorlesen in Deutsch |
 | 10 | Münzbilanz beobachten und `REWARD_SYSTEM.md` ergänzen | Claude, Nina | Livegang von Deutsch |
 | 11 | Mathe D: Sichtprüfung der Figuren, Tablet und Desktop, `vite build`, D1-Hinweis, Doku-Widerspruch in Abschnitt 9.5 | Nina, Claude | Stabilität von Lernfeld D |
-| 12 | Dokument `DEUTSCH_KONZEPT.md` committen | Nina entscheidet | Nachvollziehbarkeit im Branch |
+| 12 | Erledigt (09.12.2026): `DEUTSCH_KONZEPT.md` und `CHATGPT_PROMPTS_LERNBILDER.md` sind auf `deutsch` committet (`7813e22`) | Nina | |
+| 13 | Lernfeld Verben (DEV): Wort- und Satzlisten fachlich freigeben, Sichtprüfung und `vite build` auf dem Mac, Klärung, ob Sätze mit Verb in der Personalform zum Stand der Klasse passen (Abschnitt 15) | Nina, Claude | Livegang von Deutsch |
 
 ## 14. Umsetzungsstand Fach-Schicht (09.12.2026)
 
@@ -333,4 +334,26 @@ Nina hat die Fach-Schicht freigegeben ("passt") und verlangt, auf `design/lumino
 - `vite build`: in meiner Umgebung nicht möglich (Rolldown-Binärdatei für diese Plattform fehlt in `node_modules`). Muss auf dem Mac laufen.
 - Sichtprüfung der Oberfläche: nicht gemacht. Es wurde keine Oberfläche geändert, aber ohne Build ist das nicht belegt.
 
-**Bewusst nicht Teil dieses Schritts:** Kein Deutsch-Lernfeld, keine neuen Eingabearten, kein Fach-Umschalter in der Oberfläche, keine Gruppierung nach Fach im Elternbereich, keine Änderung an Sternen, Münzen oder Spielständen. Nichts ist committed.
+**Bewusst nicht Teil dieses Schritts:** Kein Deutsch-Lernfeld, keine neuen Eingabearten, kein Fach-Umschalter in der Oberfläche, keine Gruppierung nach Fach im Elternbereich, keine Änderung an Sternen, Münzen oder Spielständen. Dieser Schritt ist als `f946427` auf `deutsch` committet (Stand 09.12.2026, nicht gepusht).
+
+## 15. Umsetzungsstand Lernfeld Verben (09.12.2026, Entwurf)
+
+Nina hat die Umsetzung beauftragt ("setze um") und als Umfang die Typen "Verb erkennen", "Verb oder Nomen" und die Eingabe im Satz gewählt. Dazu der Wunsch, auch Wörter mit Schlangen- und Reptilienbezug zu nutzen. Stand: Branch `deutsch`, Commit `806a104`, nicht gepusht, nicht in den Design-Branch übernommen.
+
+**Implementiert (Entwurf):**
+
+- Fach `deutsch` (`src/logic/faecher/deutsch.ts`), Lernfeld `DEV` "Verben", `imMix: false`. Deutsch ist nur über die Themenkarte erreichbar (DE-3).
+- `DEV1` Verb erkennen (Auswahl, `choice`), `DEV2` Verb oder Nomen schreiben (Auswahl, `choice`), `DEV3` Verb im Satz finden (neue Eingabeart `woerter`, ergänzt in `tasks.ts` und `ui/TaskView.tsx`). Zusammen erfüllen sie die Regel von mindestens drei Typen je Lernfeld.
+- Generatoren in `src/logic/verben.ts`, Inhalte als Daten in `src/logic/verbenDaten.ts` (eigene Wörter und Sätze, nicht aus Jo-Jo übernommen, mit Schlangen- und Reptilienwörtern wie zischen, Schildkröte, Gecko, Terrarium). Die Daten sind als Entwurf markiert.
+- Drei Elterntipps in `src/logic/lernstand.ts`.
+- Die Stufen: leicht (kurze Sätze, wenige Optionen), mittel, knifflig (längere Sätze, mehr kleine Wörter als Optionen, vier Schreibweisen bei DEV2).
+
+**Nicht umgesetzt:** Grundform und Personalform als eigene Aufgabentypen, "Was macht ...?" mit Bildern (braucht Motive vom Creative Director), Nomen und Artikel, Rechtschreiben, Lesen, Schreibschrift, Sterne-Kriterien, Pokalmotive, Fach-Gruppierung in Themenkarte und Elternbereich, Vorlesetest auf dem Gerät.
+
+**Fachliche Hinweise, die ich offen benenne:** Die Sätze enthalten das Verb zwangsläufig in der Personalform (zum Beispiel "schläft"). Das Kind soll es nur finden, nicht beugen. Ob die Klasse das schon so übt, ist nicht abgeglichen. Die Wortlisten sind eigene Entwürfe. Für den Livegang gilt: Nina prüft jedes Wort und jeden Satz.
+
+**Geprüft (ausgeführt):** `npm test` (209 von 209 bestanden), `tsc -b` ohne Fehler. Neue Tests in `src/logic/verben.test.ts` prüfen die Daten (Verben klein, Nomen groß, keine Doppelten) und die Aufgaben (genau eine richtige Option, Satzlänge je Stufe, richtige Antwort wird akzeptiert).
+
+**Änderung an bestehenden Tests (benannt):** Sieben Testdateien erwarteten genau die Lernfelder A bis D. Dort wurde nur `DEV: 0` bzw. `DEV: []` ergänzt, wie damals beim Lernfeld D (`f86145f`). Der Satz aus 11.3, die Mathe-Golden-Tests blieben unverändert, gilt deshalb nur für ihre Inhalte, nicht für die Form der Spielstandobjekte.
+
+**Nicht geprüft:** `vite build`, Sichtprüfung der Themenkarte mit zwei Fächern, Darstellung der antippbaren Wörter auf Smartphone, Tablet und Desktop, Verhalten der Sprachausgabe bei Umlauten.
