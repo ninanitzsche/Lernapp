@@ -289,10 +289,10 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Prompt-Freigabe – Pflicht vor jeder Bildgenerierung:**
 
-- [ ] Motivliste für DEV1 erstellen (Handlung, Tier/Figur, Objekt und Lernziel je Motiv).
-- [ ] Prompt-Stichpunkte je Motiv vorlegen: Handlung, Perspektive, Komposition, Stil, Format und Ausschlüsse.
-- [ ] Nina prüft und gibt die Prompt-Ideen frei.
-- [ ] Erst nach Freigabe Bilder generieren.
+- [x] Vorhandene Motivliste übernehmen: 20 freigegebene Verben aus `docs/CHATGPT_PROMPTS_LERNBILDER.md` (12 Kinderhandlungen: lesen, schlafen, essen, weinen, lachen, tanzen, tragen, sitzen, niesen, frieren, schwitzen, schreiben; 8 Tierhandlungen: hüpfen/Frosch, summen/Biene, quaken/Frosch oder Ente, fliegen/Vogel, tauchen/Wal, piepsen/Küken, muhen/Kuh, blöken/Schaf).
+- [x] Vorhandene Promptvorgaben übernehmen: ein klares Hauptmotiv, genau eine Handlung, keine zweite Handlung im Hintergrund, Stilblock „Luminous Fantasy Adventure“, Einzelasset ohne Text, quadratisch 1024 × 1024, transparenter Hintergrund bzw. Creme-Fallback.
+- [x] Nina hat am 09.12.2026 ausdrücklich bestätigt, dass die hier dokumentierten Motivideen und Promptvorgaben freigegeben sind. Diese Freigabe ist in `docs/CHATGPT_PROMPTS_LERNBILDER.md` festgehalten.
+- [ ] Bilder der freigegebenen Serie generieren und jedes Einzelbild auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
 - [ ] Generierte Motive auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
 - [ ] Freigegebene Einzelassets mit Dateinamen, Format, Abmessungen und Einsatzort dokumentieren.
 
