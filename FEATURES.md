@@ -2,8 +2,8 @@
 
 > **Zweck:** Diese Datei beschreibt den aktuell im Repository erkennbaren Funktionsumfang. Sie soll als praktische Übersicht für Produktentwicklung und Pflege dienen.
 >
-> **Stand:** 25.11.2026  
-> **Grundlage:** Quellcode- und Dokumentationsprüfung sowie automatisierte Tests. Nicht jede Funktion wurde in einem echten Browserdurchlauf oder auf einem Endgerät manuell getestet.
+> **Stand:** 09.12.2026 · Branch deutsch  
+> **Grundlage:** aktueller Quellcode, Tests (233/233), TypeScript-Prüfung und Vercel-Preview-Build vom 09.12.2026 sowie Ninas Funktions-/Abnahmerückmeldungen. Wo eine manuelle Sicht- oder Geräteprüfung fehlt, ist das ausdrücklich angegeben.
 
 ## Status-Legende
 
@@ -107,7 +107,7 @@ Mathe enthält die Lernfelder A bis D. A bis C umfassen zehn bestehende Aufgaben
 
 ## 4. Belohnungen und Motivation
 
-- **Implementiert (25.11.2026, Stand 09.12.2026 ergänzt):** Drei geprüfte Lernfelder (Zehner und Einer, Zahlbilder, Zahlenstrahl) mit je fünf Kompetenzsternen. Die Lernfelder D (Raum und Form) und DEV (Deutsch, Verben) laufen als Entwurf nach demselben Muster, ihre Sterne-Kriterien sind für D nicht freigegeben; für DEV hat Nina die fünf Stufen am 09.12.2026 freigegeben (`docs/REWARD_SYSTEM.md`, Abschnitt 4.1). Die Sterne werden nacheinander verdient, aus selbstständig gelösten Aufgaben (erster Versuch richtig) über mehrere Aufgabenarten und mehrere Runden. Es gibt keine Mindestzahl an Spieltagen. Die Kriterien stehen als Startwerte in `CONFIG.kompetenz` und sind fachlich außer für DEV noch nicht freigegeben.
+- **Implementiert:** Drei geprüfte Lernfelder (Zehner und Einer, Zahlbilder, Zahlenstrahl) mit je fünf Kompetenzsternen. Die Lernfelder D (Raum und Form) und DEV (Deutsch, Verben) laufen als Entwurf nach demselben Muster, ihre Sterne-Kriterien sind für D nicht freigegeben; für DEV hat Nina die fünf Stufen am 09.12.2026 freigegeben (`docs/REWARD_SYSTEM.md`, Abschnitt 4.1). Die Sterne werden nacheinander verdient, aus selbstständig gelösten Aufgaben (erster Versuch richtig) über mehrere Aufgabenarten und mehrere Runden. Es gibt keine Mindestzahl an Spieltagen. Die Kriterien stehen als Startwerte in `CONFIG.kompetenz` und sind fachlich außer für DEV noch nicht freigegeben.
 - **Implementiert:** Die Themenkarte zeigt das nächste Ziel mit einer Fortschrittsanzeige aus den gespeicherten Nachweisen und dem Hinweis, was noch fehlt (keine Prozentzahlen).
 - **Implementiert:** Abschluss eines Lernfeldes (fünf Sterne): einmaliger Meilenstein mit Feier, Eintrag im Wissensalbum und Pokal im Terrarium. Das Lernfeld bleibt normal spielbar, ohne erneute Sterne oder Auszeichnung. Die Pokal- und Albumgrafik ist ein Platzhalter (`src/ui/pokal.ts`) bis zur freigegebenen Illustration.
 - **Implementiert:** Terrarium als Sammlung: Pokale stehen automatisch im Terrarium und lassen sich wie gekaufte Dinge verschieben. Das Wissensalbum bleibt unabhängig von der Platzierung vollständig.
