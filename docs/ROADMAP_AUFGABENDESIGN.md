@@ -556,3 +556,6 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 
 | 09.12.2026 | Nina hat DEV3 visuell abgenommen. Roadmap-Status angepasst: DEV3-Sichtprüfung geschlossen; DEV1/DEV2-Sichtprüfung und Ausführung der automatisierten Tests bleiben offen. |
 | 09.12.2026 | DEV1-Bildsprache präzisiert: keine separate Mini-Stilwelt. Nico bleibt zentraler Schlangenbegleiter und darf selbst Handlungen ausführen; Kinder (Jungen und Mädchen, vielfältig dargestellt) verdeutlichen weitere Situationen. Maßgeblich ist DESIGN_SYSTEM.md. Erste vier Bildkandidaten sind noch nicht als Produktionsassets abgenommen. |
+
+
+| 09.12.2026 | Promptbibliothek erweitert: DEV1 mit 20 konkreten Einzelbildprompts und Prüfprompt; DEV2 mit Lückensatz-/Groß-Kleinschreibungs-Prompt; DEV3 mit Satz-/Tokenisierungs-Prompt; ergänzend L1 sowie Geometrie-Spezifikationen für D1–D5. Bildgenerator wird bei Geometrie nicht als Wahrheitsquelle verwendet; Schreibschrift bleibt vorlagenpflichtig. Dokumentiert in `docs/CHATGPT_PROMPTS_LERNBILDER.md` §8. |
