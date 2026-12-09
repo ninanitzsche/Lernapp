@@ -162,7 +162,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [ ] DEV1 und DEV2 in einer laufenden Preview tatsächlich visuell prüfen (Smartphone-Hochformat); Quellcodeprüfung allein gilt nicht als Sichtprüfung. DEV3 ist von Nina separat visuell abgenommen.
 - [x] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen: `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` und `src/logic/raumform.test.ts` gelesen. D1/D3 verwenden Figurenkarten, D2/D4 Zahlenantworten mit SVG-Stimuli, D5 eine Lageauswahl mit Figurenreihe. Keine Code- oder Aufgabenänderung vorgenommen.
 - [x] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren: Geometrieformen sind SVG-Komponenten (`src/ui/Figuren.tsx`), Zahlenvisuals liegen in `src/ui/Visuals.tsx`; DEV3 nutzt Text/Inline-Wortbuttons. DEV1 hat inzwischen das Bild-Visual `bild` (siehe EPIC-02). `docs/PHASE2_ASSETKATALOG.md`, `docs/PHASE2_NICO_REFERENZ.md`, `docs/DESIGN_SYSTEM.md` und `docs/CHATGPT_PROMPTS_LERNBILDER.md` wurden geprüft. Die DEV1-Bilder (31) und Pergamenttafeln (4) sind inzwischen integriert (Asset-Katalog 4a); Promptvorschläge sind keine Freigabe. Die Charakter-/Terrarium-Assets sind Bestand und nicht als Aufgabenstimuli umzudeuten.
-- [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testlauf am 09.12.2026: 228 von 228 bestanden (Golden-Test deckt nur A bis C ab, für D und DEV gibt es keinen).
+- [x] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen: `src/logic/golden.test.ts` samt Fixture, `verben.test.ts`, `raumform.test.ts`, `faecher.test.ts`, `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts` und `shop.test.ts` inventarisiert. Die Golden-Fixture schützt deterministische Aufgabenlisten und Altspielstand-Migration. Testlauf am 09.12.2026: 233 von 233 bestanden (Golden-Test deckt nur A bis C ab, für D und DEV gibt es keinen).
 - [x] Aktuelle Werte in `src/logic/config.ts` mit den freigegebenen DEV-Sternkriterien vergleichen: Zahlenwerte stimmen überein; die Konfiguration ist derzeit global.
 - [x] Kompetenztests geprüft und gezielt ergänzt: `src/logic/kompetenz.test.ts` enthält nun Assertions für die fünf exakt freigegebenen DEV-Schwellen, die Reihenfolge, die drei Aufgabentypen, leichte vs. mittlere Nachweise und die Rundenzahl. Der irreführende Kommentar in `src/logic/config.ts` wurde präzisiert: Freigabe gilt ausschließlich für DEV; die globale technische Verwendung wird ausdrücklich benannt. Keine Zahlenwerte oder Laufzeitlogik geändert. Testlauf am 09.12.2026 erfolgreich.
 - [x] Für jedes Arbeitspaket die betroffenen Dateien und technischen Abhängigkeiten ergänzt (siehe Datei-/Abhängigkeitsmatrix direkt unter diesem Epic).
@@ -177,7 +177,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 | Mathe D1–D5 | `src/logic/raumform.ts`, `src/ui/Figuren.tsx`, `src/ui/Visuals.tsx`, `src/logic/tasks.ts`, `src/logic/faecher/mathe.ts` | `src/logic/raumform.test.ts`, `src/logic/faecher.test.ts`; vorhandene SVG-Formen und Eingabearten `figuren`, `choice`, `number` |
 | Gemeinsame Kompetenz-/Spielregeln | `src/logic/config.ts`, `src/logic/kompetenz.ts`, `src/logic/game.ts`, `src/logic/shop.ts` | `kompetenz.test.ts`, `lernfeld.test.ts`, `meilensteine.test.ts`, `shop.test.ts`, `golden.test.ts`; Reward-Regeln in `docs/REWARD_SYSTEM.md` |
 
-**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Nina hat DEV3 inzwischen visuell abgenommen; diese Abnahme ersetzt die zuvor offene DEV3-Sichtprüfung. Die manuelle Prüfung von DEV1 und DEV2 auf Smartphone-Hochformat sowie gegebenenfalls Tablet/Desktop steht noch aus. `npm test` und `tsc -b` sind am 09.12.2026 erfolgreich gelaufen, der Produktionsbuild nicht. Diese Nachweise dürfen nicht durch Quellcodeprüfung oder einen früheren Buildstatus ersetzt werden.
+**Prüfgrenze:** Die Code- und Dokumentationsprüfung erfolgte auf Branch `deutsch`. Nina hat DEV3 inzwischen visuell abgenommen; diese Abnahme ersetzt die zuvor offene DEV3-Sichtprüfung. Die manuelle Prüfung von DEV1 und DEV2 auf Smartphone-Hochformat sowie gegebenenfalls Tablet/Desktop steht noch aus. `npm test` (233/233), `tsc -b` und der Vercel-Produktionsbuild für Code-Commit d98e61d sind erfolgreich. Diese Nachweise ersetzen keine manuelle Sichtprüfung.
 
 **Abnahmekriterien:**
 
@@ -695,7 +695,7 @@ Diese Prüfung dokumentiert den historischen Code-/Dokumentabgleich vom 09.12.20
 
 ## 4h. Verifikation nach Creative-Direction- und D2-Anpassungen (09.12.2026)
 
-**Geprüfter Stand:** Branch `deutsch`, Commit `071bc2079decbf44626bde59cf78701ed25610c1`. Der Stand enthält den DEV1-Poolabgleich (19 aktive Motive, Tanzbild offen), die D2-Touchflächen, die Regressionstests und die dazugehörigen Dokumentationsänderungen.
+**Ausgangsstand der damaligen Sandbox-Prüfung:** Branch `deutsch`, Commit `071bc2079decbf44626bde59cf78701ed25610c1`. Der spätere Code-Stand `d98e61d` wurde zusätzlich von Vercel gebaut und mit READY bestätigt; seitdem hinzugekommene Änderungen in diesem Arbeitsstrang sind Dokumentationsänderungen.
 
 - `npm ci`: erfolgreich.
 - `npm test`: **233 von 233 Tests bestanden**, 0 fehlgeschlagen.
@@ -762,10 +762,10 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | Code-Bestand, Asset-Inventar, aktuelle Baseline (233 von 233) und Dateiliste dokumentiert; DEV3 visuell abgenommen; Sichtprüfung DEV1/DEV2/Mathe D offen |
 | EPIC-01 DEV3 | Visuell abgenommen | Nina hat DEV3 visuell abgenommen; Tests und Produktionsbuild erfolgreich; weitere Geräteprüfung offen |
-| EPIC-02 DEV1 | Implementiert, Bildlücke dokumentiert | 31 Bilder und 4 Tafeln eingebunden; 19 eindeutige Motive aktiv, 12 Dateien zurückgestellt. V06 „tanzen“ bleibt bis zu einem geeigneten freigegebenen Bild aus dem Pool. Bildgrößen bleiben für den ersten Preview-Test unverändert. 233 Tests und Produktionsbuild auf Code-Stand `071bc20` erfolgreich; Sichtprüfung offen. |
+| EPIC-02 DEV1 | Implementiert, Bildlücke dokumentiert | 31 Bilder und 4 Tafeln eingebunden; 19 eindeutige Motive aktiv. Die zwölf zurückgestellten Dateien sind vorhanden, elf davon Zusatzvarianten. V06 „tanzen“ bleibt bis zu einem geeigneten freigegebenen Bild aus dem Pool. 233 Tests und Vercel-Produktionsbuild auf Code-Stand `d98e61d` erfolgreich; Sichtprüfung offen. |
 | EPIC-03 DEV2 | Implementiert | Lückensatz umgesetzt, Tests und Produktionsbuild erfolgreich, redaktionelle Vorprüfung ohne Befund; Smartphone-Sichtprüfung offen |
-| EPIC-04 Mathe D1–D5 | In Arbeit | D1–D5 implementiert; D2-Zählhilfe mit mindestens 44 px großen Treffern und Zähler „X von N“ überarbeitet. Geometrie- und Größen-Tests ergänzt; 233 Tests und Produktionsbuild auf Code-Stand `071bc20` erfolgreich. Smartphone-Sichtprüfung und Touch-Abnahme offen. |
-| EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
+| EPIC-04 Mathe D1–D5 | Implementiert, visuelle QA offen | D1–D5 implementiert; D2-Zählhilfe ist eingebunden und erscheint im Tipp bei Versuch 2. Geometrie- und Größen-Tests vorhanden; 233 Tests und Vercel-Produktionsbuild auf Code-Stand `d98e61d` erfolgreich. Smartphone-Sichtprüfung und Touch-Abnahme offen. |
+| EPIC-05 Designsystem | Dokumentiert | Gemeinsame Muster in `docs/AUFGABEN_DESIGNSYSTEM.md` konsolidiert und gegen den Code abgeglichen; finale Screenshots bleiben EPIC-06. |
 | EPIC-06 Assets und Gesamt-QA | Offen | Abhängig von Freigaben und Implementierung |
 
 ### Änderungsprotokoll
