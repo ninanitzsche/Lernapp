@@ -1,13 +1,13 @@
 # Deutsch als zweites Fach: Konzept und Entscheidungsvorlage
 
-Status: Entwurf zur Abstimmung (Branch `deutsch`, abgezweigt von `matheaufgaben`, 07.12.2026, aktualisiert 09.12.2026 mit Ninas Entscheidungen, siehe Abschnitt 6). Stand 09.12.2026: Die Fach-Schicht (Abschnitt 14) und ein erster Entwurf des Lernfelds Verben (Abschnitt 15) sind im Code. Inhalte sind nicht freigegeben, keine Roadmap-Aufgabe ist abgehakt.
+**Aktueller Stand (09.12.2026, Branch deutsch):** Die Fach-Plug-in-Schicht und das Lernfeld DEV „Verben“ sind implementiert. DEV1 mit Bildstimuli, DEV2 als Lückensatz und DEV3 als Inline-Wortauswahl sind im Aufgabenrenderer registriert. Nina hat DEV3 visuell abgenommen; DEV1 und DEV2 sind implementiert, ihre manuelle Sichtprüfung bleibt offen. Bei DEV1 ist aktuell genau ein Lernziel ohne geeignetes Produktionsbild: „tanzen“. Die zwölf als zurückgestellt gelisteten Dateien sind bereits im Repository vorhanden; elf davon sind zusätzliche Varianten, keine fehlenden Dateien. Mathe D1–D5 ist implementiert und die Aufgaben funktionieren nach Ninas Rückmeldung; die D2-Zählhilfe ist technisch eingebunden und erscheint erst im Tipp des zweiten Versuchs. Details und Nachweise: docs/ROADMAP_AUFGABENDESIGN.md. Automatisierte Tests (233/233), TypeScript und Produktionsbuild sind für den Stand vom 09.12.2026 belegt. Die Wort- und Satzlisten bleiben redaktionelle Entwürfe bis zur späteren fachlichen Freigabe bzw. zum Jo-Jo-Abgleich.
 
 ## 1. Auftrag (Nina, 07.12.2026)
 
 - Deutsch kommt parallel zu Mathe in die App, als eigener Fachbereich mit gemeinsamer Schlange.
 - Bereiche: Rechtschreiben, Wortarten und Grammatik, Lesen und Verstehen, Schreibschrift (Umsetzbarkeit offen).
 - Absoluter Fokus: Verben (sie sind gerade im Unterricht) und bestimmte/unbestimmte Artikel.
-- Erst Konzept, kein Code.
+- Ursprünglicher Startauftrag vom 07.12.2026; die Umsetzung wurde später ausdrücklich freigegeben (siehe Abschnitte 14 und 15 sowie docs/ROADMAP_AUFGABENDESIGN.md).
 
 ## 2. Quellenlage
 
@@ -39,7 +39,9 @@ Reihenfolge nach deiner Priorität. Die Aufgabentypen sind erste Ideen, keine Fe
 
 Verben und Artikel sind zwei getrennte Lernfelder, weil ein gemeinsamer Stern sonst Verb- und Artikelkönnen vermischt. Das ist dieselbe Begründung wie bei der Entscheidung für Lernfeld D in Mathe.
 
-## 4. Technische Voraussetzungen (am Code geprüft, 07.12.2026)
+## 4. Technische Voraussetzungen – historischer Ausgangsstand (am Code geprüft, 07.12.2026)
+
+**Hinweis:** Dieser Abschnitt beschreibt den Stand vor der später freigegebenen Fach- und DEV-Implementierung. Aussagen wie „kein Fachbegriff im Code“ oder „keine Eingabe für Wörter im Satz“ sind historische Bestandsbefunde und keine Beschreibung des aktuellen Branches.
 
 Was schon trägt:
 
@@ -174,21 +176,22 @@ Nina hat die folgenden fünf Kompetenzstufen am 09.12.2026 ausdrücklich freigeg
 
 Die fachliche Einstufung der Aufgaben in leicht, mittel und knifflig muss je Typ dokumentiert werden. Bei DEV1–DEV3 werden dafür klare, kindgerechte und eindeutige Inhaltsregeln verwendet. Die Zahlenwerte in `CONFIG.kompetenz` wurden am 09.12.2026 per Quelltextabgleich geprüft und stimmen mit der Tabelle überein. Die Konfiguration ist derzeit global und gilt damit technisch für alle Lernfelder. Die fachliche Freigabe hier bezieht sich auf DEV; für andere oder künftige Lernfelder werden keine abweichenden Kriterien unterstellt. Automatisierte Tests und Laufzeitverhalten bleiben zu prüfen.
 
-## 8. Vorgeschlagene Reihenfolge
+## 8. Umsetzungsstand statt ursprünglicher Reihenfolge
 
-1. **Offene Punkte klären:** Lehrwerk (DE-6), Schulschrift (DE-2), Foto-Frage (DE-11). Lehrwerk sichten und Verben- und Artikel-Aufgaben dagegen prüfen.
-2. **Fach-Schicht** (erledigt am 09.12.2026, siehe Abschnitt 14) nach Abschnitt 11: Fach-Module, Fach-Vertragstest, alle bestehenden Tests unverändert grün. Das ist ein eigener Schritt und erst nach Freigabe.
-3. **Lernfeld Verben** mit zwei bis drei Aufgabentypen und geprüfter Verbliste.
-4. **Nomen und Artikel.**
-5. **Rechtschreiben.**
-6. **Lesen und Verstehen** und, falls gewünscht, Schreibschrift lesen.
+Die ursprünglich vorgeschlagene Reihenfolge ist durch Ninas spätere Freigaben überholt. Der aktuelle Stand lautet:
 
-Ich rate davon ab, Schritt 3 vor Schritt 2 zu beginnen. Sonst entsteht Deutsch als Sonderfall im Mathe-Code und muss später umgebaut werden.
+1. **Fach-Schicht:** umgesetzt in src/logic/fach.ts, src/logic/faecher/ und src/logic/tasks.ts; Vertragstest in src/logic/faecher.test.ts.
+2. **Lernfeld DEV – Verben:** DEV1, DEV2 und DEV3 sind registriert und im gemeinsamen TaskView tatsächlich eingebunden. DEV3 ist von Nina visuell abgenommen.
+3. **DEV1-Bilder:** 19 von 20 freigegebenen Verben haben ein aktives, zugeordnetes Bild. Für „tanzen“ fehlt ein eindeutiges Produktionsmotiv. Die elf weiteren zurückgestellten Dateien sind bereits vorhanden und zusätzliche Varianten.
+4. **Mathe D – Raum und Form:** D1–D5 sind implementiert. Die Zählhilfe für D2 ist in FigurenReihe integriert und wird erst bei Versuch 2 angezeigt.
+5. **Gemeinsames Aufgaben-Designsystem:** Die tatsächlich verwendeten Muster sind in docs/AUFGABEN_DESIGNSYSTEM.md konsolidiert.
 
+Offen bleiben insbesondere die visuelle QA von DEV1/DEV2 und Mathe D auf schmalen Viewports, die Touch-Prüfung der D2-Zählhilfe am Gerät, der Jo-Jo-Abgleich sowie spätere Inhalte außerhalb des aktuellen MVP.
 ## 9. Einordnung zu Mathe
 
-Lernfeld D ist noch nicht mit dem Lehrwerk abgeglichen und die Figuren sind visuell ungeprüft. Wenn Deutsch jetzt parallel dazukommt, verteilt sich die Redaktionsarbeit (Lehrwerk-Abgleich, Sichtprüfung, Wortlisten) auf zwei Fächer. Der Vorschlag: Mathe D erst stabilisieren und Deutsch zunächst auf das Lernfeld Verben begrenzen, bis der Aufwand für Inhalte realistisch eingeschätzt ist.
+Mathe D1–D5 ist inzwischen im Code implementiert und nach Ninas Rückmeldung funktional nutzbar. Die Generatoren und Figurenvisuals sind in src/logic/faecher/mathe.ts, src/logic/raumform.ts, src/ui/Figuren.tsx und src/ui/Visuals.tsx eingebunden. Die D2-Zählhilfe ist Bestandteil des zweiten Versuchs (Tipp), nicht der ersten Darstellung. Nina hat sie bisher noch nicht bewusst gesehen; deshalb bleibt ihre praktische Sicht- und Touch-Prüfung offen.
 
+Der Abgleich von Lernfeld D mit dem konkreten Jo-Jo-Material ist weiterhin offen, blockiert aber nicht den aktuellen Funktionsstand. Die Fach- und Aufgabenarchitektur ist so angelegt, dass weitere Lernfelder als Fachmodule ergänzt werden können.
 ## 10. Abgleich mit dem Schulmaterial (Fotos vom 09.12.2026)
 
 Nina hat neun Fotos von Unterrichtsmaterial geschickt. Ausgewertet wurden nur Aufgabenformat und Niveau. Aufgaben, Texte und Zeichnungen aus Jo-Jo und den Kopiervorlagen werden nicht übernommen, wir bauen die Formate mit eigenen Wörtern, Sätzen und Bildern nach.
@@ -281,23 +284,23 @@ Technische Hinweise:
 
 Das passt zur Fach-Schicht aus Abschnitt 11: E wäre das erste Lernfeld, das als Modul im Fach Mathe ergänzt wird, ohne den Kern zu verändern.
 
-## 13. Offene Punkte (Stand 09.12.2026)
+## 13. Offene Punkte (aktualisiert 09.12.2026)
 
-| Nr | Offen | Wer | Blockiert |
-|---|---|---|---|
-| 1 | Schreibschrift-Wortkarten: ChatGPT erzeugt sie nach `docs/CHATGPT_PROMPTS_LERNBILDER.md`, Nina prüft jede Karte gegen das Heft | Nina, ChatGPT | Schreibschrift-Spiele und Infografiken |
-| 2 | Entfällt (Nina, 09.12.2026): Es genügt der Rahmenlehrplan und das gelieferte Material. Deutsch ist ebenfalls Jo-Jo. | Nina | |
-| 3 | Jo-Jo-Mathe: Inhaltsverzeichnis und Seiten zu Raum und Form. Nina: später. | Nina | Abgleich Lernfeld D (U9) |
-| 4 | Lernfeld E "Rechnen bis 100": Nina hat zugestimmt (09.12.2026). Offen: Ob die Klasse den Zehnerübergang schon übt. Umsetzung noch nicht gestartet. | Nina | Zehnerübergang-Aufgaben |
-| 5 | Erledigt (09.12.2026): Fach-Schicht freigegeben und umgesetzt, siehe Abschnitt 14 | Nina, Claude | |
-| 6 | Erledigt (09.12.2026): `deutsch` setzt auf `design/luminous-fantasy-adventure` auf (Merge, siehe Abschnitt 14). Offen bleibt, ob `deutsch` später in den Design-Branch übernommen wird. | Nina | Design und Lernfelder auf einem Stand |
-| 7 | Sterne-Kriterien Deutsch (DE-5), Pokalmotive (DE-10), App-Name (DE-8) | Nina, ChatGPT | später, Vorschläge liegen vor |
-| 8 | Bildmotive für "Was macht ...?" und Lesespur | ChatGPT (Creative Director) | Bildaufgaben. Ohne Bilder sind Wortkarten und Satzlücken möglich. |
-| 9 | Vorlesen für Deutsch: Test auf dem Gerät (Umlaute, Buchstaben) | Claude, Nina am Gerät | Vorlesen in Deutsch |
-| 10 | Münzbilanz beobachten und `REWARD_SYSTEM.md` ergänzen | Claude, Nina | Livegang von Deutsch |
-| 11 | Mathe D: Sichtprüfung der Figuren, Tablet und Desktop, `vite build`, D1-Hinweis, Doku-Widerspruch in Abschnitt 9.5 | Nina, Claude | Stabilität von Lernfeld D |
-| 12 | Erledigt (09.12.2026): `DEUTSCH_KONZEPT.md` und `CHATGPT_PROMPTS_LERNBILDER.md` sind auf `deutsch` committet (`7813e22`) | Nina | |
-| 13 | Lernfeld Verben (DEV): Wort- und Satzlisten fachlich freigeben, Sichtprüfung und `vite build` auf dem Mac, Klärung, ob Sätze mit Verb in der Personalform zum Stand der Klasse passen (Abschnitt 15) | Nina, Claude | Livegang von Deutsch |
+| Nr. | Offen / nächster Schritt | Status und Auswirkung |
+|---|---|---|
+| 1 | Schreibschrift-Wortkarten in Schulausgangsschrift (SAS) | Spätere Erweiterung. Jede Karte muss gegen das Unterrichtsheft geprüft werden. Kein Teil des aktuellen DEV-MVP. |
+| 2 | Rahmenlehrplan-/Deutsch-Grundlage | Erledigt: Nina hat bestätigt, dass Rahmenlehrplan und geliefertes Material genügen; Deutsch ist ebenfalls Jo-Jo. |
+| 3 | Jo-Jo-Mathe: Inhaltsverzeichnis und Seiten zu Raum und Form | Von Nina auf später verschoben; Lehrwerksabgleich D bleibt offen. |
+| 4 | Lernfeld E „Rechnen bis 100“ | Von Nina grundsätzlich befürwortet, aber noch nicht umgesetzt. Zehnerübergang muss vor Aufgabenproduktion geklärt werden. |
+| 5 | Fach-Plug-in-Schicht | Implementiert; Fach-Vertragstest vorhanden. |
+| 6 | Historische Design-Branch-Integration | Die Doku-Historie zur Integration von design/luminous-fantasy-adventure bleibt bestehen. Der zusätzliche Branch design/phase2-visual-foundation ist ein separater Arbeitsstrang und nicht Teil des aktuellen deutsch-Arbeitsumfangs. |
+| 7 | Pokalmotive, App-Name und spätere Fachinhalte | Zurückgestellt; keine Blockade für DEV1–DEV3 oder D1–D5. |
+| 8 | DEV1-Bilder | 19/20 aktive Motive; nur „tanzen“ fehlt als eindeutiges Produktionsmotiv. Elf weitere Dateien sind vorhanden, aber zusätzliche Varianten. |
+| 9 | Vorlesen für Deutsch | Die gemeinsame Vorlesefunktion ist in der Aufgabenansicht vorhanden. Aussprache von Umlauten und Buchstaben muss auf Ninas Gerät geprüft werden. |
+| 10 | Münzbilanz Deutsch | Deutsch-Sterne werden in die gemeinsame Stern-/Münzlogik einbezogen. Praxisauswirkung nach Nutzung beobachten; keine Änderung an Belohnungsregeln ohne gesonderte Freigabe. |
+| 11 | Mathe D – visuelle Abnahme | Aufgaben sind implementiert und laut Nina funktional. Sichtprüfung auf Smartphone/Tablet/Desktop sowie D2-Touchprüfung bleiben offen. |
+| 12 | Dokumentation und Promptbasis | Die aktuelle Aufgaben-Roadmap, das Aufgaben-Designsystem und die DEV1-Promptvorgaben sind im Branch deutsch vorhanden. |
+| 13 | DEV-Inhalte | Wort- und Satzlisten sind eigene Entwürfe. Fachliche Schlussfreigabe und Jo-Jo-Abgleich bleiben offen; dies blockiert die technische/visuelle Weiterentwicklung nicht. |
 
 ## 14. Umsetzungsstand Fach-Schicht (09.12.2026)
 
@@ -329,24 +332,46 @@ Nina hat die Fach-Schicht freigegeben ("passt") und verlangt, auf `design/lumino
 
 **Bewusst nicht Teil dieses Schritts:** Kein Deutsch-Lernfeld, keine neuen Eingabearten, kein Fach-Umschalter in der Oberfläche, keine Gruppierung nach Fach im Elternbereich, keine Änderung an Sternen, Münzen oder Spielständen. Dieser Schritt ist als `f946427` auf `deutsch` committet (Stand 09.12.2026, nicht gepusht).
 
-## 15. Umsetzungsstand Lernfeld Verben (09.12.2026, Implementierungsentwurf)
+## 15. Aktueller Umsetzungsstand Lernfeld Verben (09.12.2026)
 
-Nina hat die Umsetzung beauftragt ("setze um") und als Umfang die Typen "Verb erkennen", "Verb oder Nomen" und die Eingabe im Satz gewählt. Dazu der Wunsch, auch Wörter mit Schlangen- und Reptilienbezug zu nutzen. Stand: Branch `deutsch`, Commit `806a104`, nicht gepusht, nicht in den Design-Branch übernommen.
+**Status:** Implementiert; DEV3 von Nina visuell abgenommen. DEV1 und DEV2 sind implementiert, ihre manuelle Sichtprüfung in der laufenden App bleibt offen. Der aktuelle, feinere Aufgabenstatus steht in docs/ROADMAP_AUFGABENDESIGN.md.
 
-**Implementiert (Entwurf):**
+### 15.1 Fach- und Lernfeldregistrierung
 
-- Fach `deutsch` (`src/logic/faecher/deutsch.ts`), Lernfeld `DEV` "Verben", `imMix: false`. Deutsch ist nur über die Themenkarte erreichbar (DE-3).
-- `DEV1` Verb erkennen (Auswahl, `choice`), `DEV2` Schreibweise im Lückensatz (Auswahl, `choice`, mit dem neuen Visual `luecke`; Verb klein, Nomen groß; Stand 09.12.2026), `DEV3` Verb im Satz finden (Eingabeart `woerter`). Die fachliche und gestalterische Weiterentwicklung der drei vorhandenen Typen ist Gegenstand von `ROADMAP_AUFGABENDESIGN.md`.
-- Generatoren in `src/logic/verben.ts`, Inhalte als Daten in `src/logic/verbenDaten.ts` (eigene Wörter und Sätze, nicht aus Jo-Jo übernommen, mit Schlangen- und Reptilienwörtern wie zischen, Schildkröte, Gecko, Terrarium). Die Daten sind als Entwurf markiert.
-- Drei Elterntipps in `src/logic/lernstand.ts`.
-- Die Stufen: leicht (kurze Sätze, wenige Optionen), mittel, knifflig (längere Sätze, bei DEV1 mehr kleine Wörter als Optionen, bei DEV2 und DEV3 längere Sätze). DEV2 hat immer zwei Optionen (richtige und vertauschte Schreibweise). Leicht fragt nur Verben, ab mittel kann auch ein Nomen fehlen.
+- Fach deutsch ist in src/logic/faecher/deutsch.ts registriert.
+- Lernfeld DEV „Verben“ ist mit imMix: false über die Themenkarte erreichbar.
+- DEV1–DEV3 sind im Fachkatalog registriert und über die gemeinsame Aufgabensteuerung erreichbar.
+- Generatoren liegen in src/logic/verben.ts; Wort- und Satzdaten in src/logic/verbenDaten.ts.
+- Die gemeinsamen Aufgabenrenderer behandeln die Eingabearten und Visuals tatsächlich: TaskView.tsx rendert die Eingabe, VisualView in Visuals.tsx rendert bild und luecke.
 
-**Noch nicht umgesetzt bzw. nicht Teil des aktuellen Aufgaben-MVP:** Grundform und Personalform als eigene Lerninhalte/Aufgabentypen (werden für eine spätere Erweiterung vorgemerkt und erst nach Abgleich mit dem Unterrichtsmaterial konkretisiert), bildgestützte DEV1-Variante (Motive und Prompts brauchen Ninas Freigabe, siehe `ROADMAP_AUFGABENDESIGN.md`), Nomen und Artikel als eigenes Lernfeld, Rechtschreiben, Lesen, Schreibschrift, Pokalmotive, Fach-Gruppierung in Themenkarte und Elternbereich sowie Vorlesetest auf dem Gerät. Die Sternkriterien für DEV sind freigegeben. Ihre Übereinstimmung mit `CONFIG.kompetenz` ist seit dem 09.12.2026 per Test gesichert (`src/logic/verben.test.ts`). Die Lückensatz-Darstellung von DEV2 und die Inline-Darstellung von DEV3 sind implementiert, aber noch nicht in der laufenden App geprüft.
+### 15.2 DEV1 – Verb erkennen mit Bild
 
-**Fachliche Leitplanken:** DEV3 erkennt ein Verb in einem Satz; das Kind soll es finden, nicht beugen. Die Sätze und Wortlisten sind eigene Entwürfe und werden redaktionell geprüft. Grundform und Personalform sind als spätere Lerninhalte vorgemerkt, werden aber erst nach Abgleich mit dem Unterrichtsmaterial in konkrete Aufgaben übersetzt. Für den aktuellen MVP übernimmt ChatGPT die redaktionelle Vorprüfung; ungeklärte oder mehrdeutige Fälle werden nicht als sichere Lernaufgabe ausgegeben.
+- Der aktive Bildpool liegt in src/logic/verbenBilder.ts; er enthält 19 von 20 freigegebenen Lernzielen.
+- VisualView rendert visual.kind === 'bild' über VerbBildKarte; die Komponente lädt die Bilddatei aus public/images/verben/ und eine der vier Pergamenttafeln aus public/images/hintergruende/.
+- Die 19 aktiven Zuordnungen sind in VERB_BILDER registriert. Der Test src/logic/verbenBilder.test.ts prüft Zuordnung, Dateien, Alt-Texte und Seed-Stabilität.
+- „Tanzen“ bleibt ohne eindeutiges Bild aus dem aktiven Pool. Das vorhandene Bild a_06_tanzenHuepfen_junge.webp zeigt eher eine Sprungpose und ist nicht geeignet.
+- Die elf übrigen zurückgestellten Dateien sind bereits im Repository vorhanden. Sie sind zusätzliche Varianten und keine fehlenden Pflichtdateien der freigegebenen 20er-Serie.
+- **Noch offen:** ein eindeutiges Tanzmotiv als Produktionsasset sowie Sichtprüfung der Bildgröße, Tafel und Antwortoptionen auf Smartphone.
 
-**Geprüft (ausgeführt):** `npm test` (209 von 209 bestanden), `tsc -b` ohne Fehler. Neue Tests in `src/logic/verben.test.ts` prüfen die Daten (Verben klein, Nomen groß, keine Doppelten) und die Aufgaben (genau eine richtige Option, Satzlänge je Stufe, richtige Antwort wird akzeptiert).
+### 15.3 DEV2 – Schreibweise im Lückensatz
 
-**Änderung an bestehenden Tests (benannt):** Sieben Testdateien erwarteten genau die Lernfelder A bis D. Dort wurde nur `DEV: 0` bzw. `DEV: []` ergänzt, wie damals beim Lernfeld D (`f86145f`). Der Satz aus 11.3, die Mathe-Golden-Tests blieben unverändert, gilt deshalb nur für ihre Inhalte, nicht für die Form der Spielstandobjekte.
+- Der Generator erzeugt einen Satz mit einer Lücke im Satzinneren und zwei Schreibweisen derselben Lösung.
+- visual.kind === 'luecke' wird in src/ui/Visuals.tsx über LueckenSatz gerendert; die Lücke erhält die CSS-Regeln .luecke in src/index.css.
+- Das Lösungsbild füllt die Lücke mit der korrekten Form.
+- Die Regelerklärung steht im Hinweis bei Versuch 2, nicht redundant im Prompt.
+- Die Satzkarte nutzt dieselbe helle Oberflächenfamilie wie DEV3. Die Lücke ist als klare Unterstreichung gestaltet. Eine zusätzliche Dekoration ist derzeit nicht nötig; die Aufgabe soll die Schreibweise und nicht eine dekorative Oberfläche in den Vordergrund stellen.
+- **Noch offen:** Sichtprüfung von Satzkarte, Lücke, Optionen, Hinweis und Lösungsbild auf Smartphone; prüfen, ob Hinweis und Rückmeldung im tatsächlichen Ablauf klar getrennt bleiben.
 
-**Nicht geprüft:** `vite build`, Sichtprüfung der Themenkarte mit zwei Fächern, Darstellung der antippbaren Wörter auf Smartphone, Tablet und Desktop, Verhalten der Sprachausgabe bei Umlauten.
+### 15.4 DEV3 – Verb im Satz finden
+
+- input.kind === 'woerter' wird über WoerterSatz als natürlicher Inline-Satz mit einzeln antippbaren Wörtern gerendert.
+- Das Wort wird sofort über den vorhandenen Index ausgewertet; der Satzpunkt ist nicht antippbar.
+- Nina hat DEV3 als fertig und visuell passend bestätigt. DEV3 gilt damit aus Produktsicht als abgenommen.
+
+### 15.5 Fachliche und technische Grenzen
+
+- Wort- und Satzlisten sind eigenständige Entwürfe, nicht aus Jo-Jo übernommen. Der genaue Titel und die Ausgabe des Deutsch-Materials können später nachgereicht werden.
+- Grundform und Personalform als eigene Aufgabentypen, Zeitformen, Nomen/Artikel als separates Lernfeld, Rechtschreiben, Lesen und Schreibschrift gehören nicht zum aktuellen DEV-MVP.
+- Die fünf Sternkriterien für DEV sind freigegeben und durch Tests gegen die Konfiguration abgesichert. Sie gelten nicht automatisch für andere Lernfelder.
+- Automatisierter Stand vom 09.12.2026: npm test 233/233 bestanden, tsc -b erfolgreich; der Vercel-Preview-Build für den aktuellen Code-Stand war READY. Diese Prüfungen ersetzen keine manuelle Sichtprüfung der noch offenen Typen.
+
