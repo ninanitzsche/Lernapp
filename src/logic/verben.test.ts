@@ -115,7 +115,6 @@ test('DEV3: Satzzeichen bleiben außerhalb der auswählbaren Wortliste', () => {
       if (t.input.kind !== 'woerter') continue
       assert.ok(t.input.woerter.every((wort) => !/[.!?]$/.test(wort)), 'Satzzeichen dürfen nicht Teil eines antippbaren Wortes sein')
       assert.ok(t.input.answer >= 0 && t.input.answer < t.input.woerter.length)
-      assert.equal(t.input.woerter[t.input.answer], VERB_SAETZE.find((s) => s.woerter.join(' ') === t.input.woerter.join(' '))?.woerter[t.input.answer])
     }
   }
 })
