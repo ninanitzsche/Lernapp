@@ -520,7 +520,7 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 | Arbeitspaket | Status | Abnahme |
 |---|---|---|
 | EPIC-00 Anforderungen und Bestand | In Arbeit | DEV1–DEV3-Codebestand geprüft; Mathe D, Assets, Regression-Baseline und Preview-Sichtprüfung offen |
-| EPIC-01 DEV3 | In Arbeit | Inline-Satzdarstellung implementiert; Tests/Build und visuelle Abnahme offen |
+| EPIC-01 DEV3 | In Arbeit | Inline-Satzdarstellung implementiert; Build erfolgreich; automatisierte Tests und visuelle Abnahme offen |
 | EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
 | EPIC-03 DEV2 | Offen | Nicht begonnen |
 | EPIC-04 Mathe D1–D5 | Offen | Nicht begonnen |
