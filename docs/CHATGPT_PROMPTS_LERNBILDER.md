@@ -252,3 +252,114 @@ Genau diese Zahlen verwenden. Freundliche Schlange (Nico-Referenz) als Begleiter
 2. Freigegebene Dateien kommen in einen Ordner außerhalb des Repos (wie bei den Nico-Kandidaten im Asset-Katalog). Erst danach übernimmt Claude sie in den Asset-Pfad und bindet sie ein.
 3. Der Creative Director trägt die Motive im Asset-Katalog ein. Claude ändert den Katalog nicht.
 4. Dateinamen mit Fachpräfix (`deutsch_...`, `mathe_...`), damit spätere Fach-Asset-Sets getrennt bleiben.
+
+---
+## 8. Vollständige Prompt-Abdeckung der aktiven Aufgabentypen
+
+Dieser Abschnitt ordnet jedem aktiven Aufgabentyp einen verbindlichen Produktionsprompt zu. Er unterscheidet zwischen Bildstimuli, Aufgabeninhalten (Text bleibt echte App-Oberfläche) und mathematischen Darstellungen (vorzugsweise SVG/Code).
+
+### 8.1 DEV1 – Verb erkennen: 20 konkrete Bildprompts
+
+Gemeinsame Produktionsvorgabe: Den Stilblock aus Abschnitt 1 voranstellen. Bei Nico zusätzlich ein kanonisches Referenzbild aus PHASE2_NICO_REFERENZ.md verwenden. Jedes Bild zeigt genau eine Handlung. Keine Schrift, Buchstaben, Zahlen, Antwortoptionen, Rahmen oder UI. Einzelasset, 1024 × 1024, transparenter Hintergrund, mittig mit Rand. Alle Motive müssen wie aus derselben hochwertigen 3D-Spielwelt wirken.
+
+| ID | Verb / Subjekt | Konkreter Bildprompt und eindeutiges Handlungssignal | Datei |
+|---|---|---|---|
+| V01 | lesen – Mädchen | Ein etwa siebenjähriges Mädchen mit dunkler, lockiger Haarstruktur hält ein geöffnetes Bilderbuch mit beiden Händen und blickt konzentriert auf die Seiten. Das Buch ist klar geöffnet und im Fokus; keine weitere Tätigkeit. | deutsch_verb_lesen.webp |
+| V02 | schlafen – Junge | Ein etwa siebenjähriger Junge mit warmem braunem Hautton schläft sichtbar: geschlossene Augen, entspannter Gesichtsausdruck, Kopf auf einem weichen Kissen. Ruhige Schlafpose, kein Lesen oder Dösen im Sitzen. | deutsch_verb_schlafen.webp |
+| V03 | essen – Mädchen | Ein Mädchen hält einen deutlich erkennbaren Apfel direkt am Mund und beißt gerade hinein. Der Biss und die Hand-Mund-Beziehung machen Essen eindeutig. | deutsch_verb_essen.webp |
+| V04 | weinen – Junge | Ein Junge weint sichtbar: Tränen laufen über beide Wangen, Mundwinkel nach unten, trauriger Gesichtsausdruck. Keine Angst- oder Verletzungsszene. | deutsch_verb_weinen.webp |
+| V05 | lachen – Mädchen | Ein Mädchen lacht herzlich mit offenem, lächelndem Mund und sichtbar fröhlichen Augen. Keine Tränen, kein bloßes neutrales Lächeln. | deutsch_verb_lachen.webp |
+| V06 | tanzen – Junge | Ein Junge tanzt in einer dynamischen, aber klar lesbaren Tanzpose: ein Fuß angehoben, Arme rhythmisch bewegt, Körper in Bewegung. Keine Sport- oder Sprungpose. | deutsch_verb_tanzen.webp |
+| V07 | tragen – Mädchen | Ein Mädchen trägt eine mittelgroße Kiste mit beiden Armen vor dem Körper. Die Kiste ist sichtbar angehoben und wird gehalten; keine Schiebe- oder Ziehbewegung. | deutsch_verb_tragen.webp |
+| V08 | sitzen – Junge | Ein Junge sitzt auf einem einfachen Hocker, beide Beine angewinkelt und das Gesäß klar auf der Sitzfläche. Aufrechte, ruhige Sitzhaltung; keine andere Handlung. | deutsch_verb_sitzen.webp |
+| V09 | niesen – Mädchen | Ein Mädchen niest gerade in die Armbeuge: Augen geschlossen, Kopf leicht abgewandt, typische kurze Niesbewegung. Keine Krankheitsszene und kein Ekel. | deutsch_verb_niesen.webp |
+| V10 | frieren – Junge | Ein Junge friert sichtbar: Schultern hochgezogen, Arme eng um den Oberkörper gelegt, leicht zitternde Haltung. Dezente kühle Atemluft ist erlaubt; keine Schneelandschaft nötig. | deutsch_verb_frieren.webp |
+| V11 | schwitzen – Mädchen | Ein Mädchen schwitzt sichtbar: kleine Schweißperlen auf Stirn und Schläfen, sie wischt sich mit dem Handrücken über die Stirn. Keine Verwechslung mit Weinen. | deutsch_verb_schwitzen.webp |
+| V12 | schreiben – Junge | Ein Junge schreibt mit einem Stift auf ein Blatt Papier, die Stiftspitze berührt das Blatt und die Hand befindet sich klar in Schreibhaltung. Keine lesbaren Zeichen oder Wörter auf dem Papier. | deutsch_verb_schreiben.webp |
+| V13 | hüpfen – Frosch | Ein grüner Frosch befindet sich eindeutig mitten in einem einzelnen Sprung: Hinterbeine kräftig gestreckt, Körper über dem Boden, klarer Abstand zum Untergrund. Keine menschliche Kleidung. | deutsch_verb_huepfen.webp |
+| V14 | summen – Biene | Eine Biene schwebt direkt vor einer Blüte; feine, dezente Bewegung an den Flügeln vermittelt das Summen. Keine Sprechblasen, Lautzeichen oder Schrift. | deutsch_verb_summen.webp |
+| V15 | quaken – Frosch | Ein Frosch sitzt am Teichrand mit deutlich aufgeblähter Kehle und geöffnetem Maul in typischer Quak-Pose. Der Körper bleibt ruhig; keine Sprungpose. | deutsch_verb_quaken.webp |
+| V16 | fliegen – Vogel | Ein kleiner Vogel fliegt frei durch die Luft, beide Flügel deutlich ausgebreitet und vom Körper weg in einer erkennbaren Flugbewegung. Kein Sitzen auf einem Ast. | deutsch_verb_fliegen.webp |
+| V17 | tauchen – Wal | Ein freundlicher Wal gleitet unter einer klar erkennbaren Wasseroberfläche nach unten in das Wasser. Die Unterwasserperspektive zeigt eindeutig das Abtauchen, ohne Sprung aus dem Wasser. | deutsch_verb_tauchen.webp |
+| V18 | piepsen – Küken | Ein kleines Küken steht mit geöffnetem Schnabel in einer klaren Rufpose. Keine Lautschrift, keine Buchstaben und keine Sprechblase. | deutsch_verb_piepsen.webp |
+| V19 | muhen – Kuh | Eine freundliche Kuh steht in ruhiger Pose mit geöffnetem Maul und leicht angehobener Schnauze, als würde sie muhen. Keine Schrift oder Lautzeichen. | deutsch_verb_muhen.webp |
+| V20 | blöken – Schaf | Ein Schaf steht mit geöffnetem Maul in einer klaren Rufpose; Kopf leicht angehoben. Flauschige Wolle, aber keine übertriebene Verniedlichung oder Lautschrift. | deutsch_verb_bloeken.webp |
+
+**Zusatzmotive mit Nico – ergänzende Bildbibliothek, keine Änderung der freigegebenen 20er-Liste:**
+
+| Motiv | Prompt | Datei |
+|---|---|---|
+| zischen | Nico zischt mit leicht geöffnetem Maul und sichtbarer gespreizter Zungenspitze. Der lange, zusammenhängende Schlangenkörper bleibt sichtbar; lebendig und eindeutig, nicht aggressiv gegen den Betrachter. Kanonische Referenz verwenden. | deutsch_verb_zischen_nico.webp |
+| schlängeln | Nico bewegt sich in einer klaren S-förmigen Wellenbewegung vorwärts. Der ganze Körper liegt in einer zusammenhängenden Kurve am Boden; keine Beine, Flossen oder Flügel. | deutsch_verb_schlaengeln_nico.webp |
+| ruhen | Nico liegt entspannt eingerollt auf weichem Moos, Augen ruhig geschlossen. Die Haltung zeigt Ausruhen, nicht Schlafen in einem Bett. | deutsch_verb_ruhen_nico.webp |
+
+Nico-Zusatzmotive werden nur dann als Aufgabenoption eingesetzt, wenn das zugehörige Verb im Lernstoff bzw. in der Aufgabenliste vorkommt. Sie erweitern nicht eigenmächtig den fachlich freigegebenen Wortschatz.
+
+### 8.2 DEV1 – Prompt für Aufgaben- und Distraktorprüfung
+
+> Du bist Deutschdidaktiker:in für Klasse 2 und prüfst eine Auswahlaufgabe „Was macht ...?“. Verwende ausschließlich die bereitgestellten Bildbeschreibungen und Verboptionen. Prüfe: Ist die Handlung ohne Text eindeutig? Gibt es genau eine passende Verboption in der Grundform? Sind falsche Optionen plausibel, aber visuell klar falsch? Sind Wörter altersgerecht und im vorgegebenen Lernwortschatz? Werden ähnliche Handlungen (lachen/weinen, frieren/schwitzen, hüpfen/tanzen) nicht verwechselt? Gib je Aufgabe Bild-ID, richtige Lösung, Distraktoren, Mehrdeutigkeit, Entscheidung BESTANDEN/ÜBERARBEITEN und eine konkrete Korrektur aus. Erfinde keine neuen Lernziele und ändere den Wortschatz nicht stillschweigend.
+
+### 8.3 DEV2 – Verb oder Nomen im Satz: Lückensatz-Prompt
+
+DEV2 benötigt keine generierten Bilder. Der Satz ist der Stimulus; Lücke und Optionen sind echte UI-Elemente. Die Lücke muss im Satzinneren stehen.
+
+> Du erstellst redaktionell geprüfte Aufgaben für Klasse 2 zum Erkennen der Groß- und Kleinschreibung von Verben und Nomen. Erzeuge jeweils einen kurzen, natürlichen deutschen Satz mit genau einer Lücke im Satzinneren. Das Zielwort ist entweder ein Verb (klein) oder ein Nomen (groß). Zwei Antwortoptionen unterscheiden sich nur in der Groß-/Kleinschreibung. Der Satzkontext macht genau eine Schreibweise grammatisch eindeutig. Keine Eigennamen, Satzanfänge, Überschriften oder mehrdeutigen Kontexte als Zielwort. Keine Erklärung im Aufgabensatz und keine Lösung im Hinweis. Wortschatz und Satzlänge passen zur angegebenen Schwierigkeitsstufe. Gib Satz mit Lücke, Zielwort, Option A, Option B, richtige Option, Wortart, Begründung der Eindeutigkeit und Stufe aus. Verwirf jeden Satz, bei dem beide Schreibweisen denkbar sind. Verwende Nico-/Terrarium-Wortschatz nur dort, wo der Satz natürlich und eindeutig bleibt.
+
+Muster: „Der Gecko ___ flink auf den Ast.“ → „klettert“ / „Klettert“, Verb klein. Keine Lücke direkt am Satzanfang; keine Aufgabe, deren Lösung allein durch ein Satzzeichen verraten wird.
+
+### 8.4 DEV3 – Verb im Satz finden: Satz- und Wortmaterial-Prompt
+
+DEV3 benötigt keine generierten Bilder. Der vollständige Satz wird als zusammenhängender Text angezeigt; das Kind tippt genau ein Verb an. Die Wortsegmente müssen technisch aus demselben Satz stammen.
+
+> Du erstellst kurze, grammatisch eindeutige Sätze für Klasse 2. Das Kind soll in jedem Satz genau ein Verb finden und antippen. Genau ein eindeutiges Zielverb pro Satz; keine weiteren finiten Verben und keine konkurrierenden Verbformen. Keine zusammengesetzten oder trennbaren Verbformen, wenn dadurch mehrere Satzteile als Zielwort infrage kommen. Keine Modalverb-/Infinitivkonstruktionen. Der Satz ist natürlich, kurz und altersgerecht. Das Verb steht nicht zwingend am Satzende; variiere die Position. Nomen, Adjektive und andere Wortarten dürfen vorkommen, sind aber keine Ziele. Nico und Schlangenwelt dürfen natürlich vorkommen. Schwierigkeitsstufen unterscheiden sich über Satzlänge und Zahl der Nicht-Zielwörter, nicht über mehr als ein mögliches Verb. Gib Satz, Tokenisierung in Originalreihenfolge, genau ein Zieltoken, Begründung und Stufe aus. Verwirf jeden Satz, bei dem ein zweites Wort als Verb analysiert werden könnte. Erfinde keine Grammatikziele außerhalb „ein Verb im Satz finden“.
+
+### 8.5 Lesespur L1 – Satz-Bild-Zuordnung
+
+L1 ist ein ergänzendes Lesespurformat aus dem Deutsch-Konzept, nicht einer der drei DEV-MVP-Aufgabentypen. Bildkarten werden generiert; Satz und Buchstabenleiste bleiben UI.
+
+> Erzeuge eine einzelne Bildkarte im verbindlichen Luminous-Fantasy-3D-Stil. Satz: „[SATZ]“. Zeige ausschließlich: [KONKRETE SZENE]. Ein Hauptmotiv, klare Handlung/Position, ruhiger und möglichst transparenter Hintergrund. Keine Schrift, Buchstaben, Zahlen, Rätsel, Rahmen oder UI. Die Karte darf nicht zugleich zu einem anderen Satz der Serie passen. Wenn Nico vorkommt, nutze seine kanonische Referenz und verändere weder Kopfidentität noch Schlangen-Anatomie. Datei deutsch_lesespur_[nr].webp, 1024 × 1024.
+
+### 8.6 Mathe D1–D5 – Geometrie-Prompts
+
+**Wichtige Produktionsentscheidung:** Geometrische Aufgabenstimuli werden nach Möglichkeit als SVG bzw. mit vorhandenen UI-Komponenten erzeugt. Bildgeneratoren sind für exakte Ecken, Seiten, Kanten und räumliche Beziehungen nicht verlässlich genug. Die Prompts dienen zur Konzeption und nur falls ein separates Bildasset wirklich nötig ist als kontrollierte Vorlage. Mathematische Korrektheit wird nie dem Bildgenerator überlassen.
+
+**D1 – Formen erkennen**
+
+> Erstelle einen neutralen, fachlich exakten Stimulus für „Formen erkennen“ (Klasse 2). Zeige genau die angeforderte ebene Form: [FORM]. Frontale orthogonale Ansicht, keine Perspektive, keine Verzerrung, keine Überlagerung. Die Kontur ist geschlossen und klar. Keine Muster, Schattenkanten oder Dekorationen, die als zusätzliche Seiten interpretiert werden könnten. Heller ruhiger Hintergrund, kontrastreiche Kontur, keine Beschriftung. Gib Eckenanzahl und Seitenanzahl separat an und prüfe, dass Bild und Spezifikation übereinstimmen.
+
+**D2 – Ecken und Seiten zählen**
+
+> Konzipiere einen klaren Stimulus zum Zählen von Ecken und Seiten an [FORM]. Zeige die vollständige Form frontal, ohne Perspektive und ohne verdeckte Kontur. Jede Ecke ist ein einzelner eindeutiger Treffpunkt zweier Seiten. Jede Seite ist genau ein gerades Liniensegment zwischen zwei benachbarten Ecken. Keine Pfeile, Punkte, Nummern oder Hervorhebungen, die die Lösung vorwegnehmen. Gib die erwartete Ecken- und Seitenzahl separat als Inhaltsangabe aus. Der Stimulus muss exakt dazu passen.
+
+**D3 – Körper erkennen**
+
+> Erstelle eine fachlich korrekte 3D-Darstellung des geometrischen Körpers [KÖRPER]. Nutze eine ruhige isometrische bzw. kindgerechte Dreiviertelansicht, in der die charakteristische Silhouette erkennbar bleibt. Keine perspektivische Übertreibung. Licht und Schatten dürfen Flächen sichtbar machen, aber keine zusätzlichen Kanten vortäuschen. Keine aufgedruckten Muster, Dekorationen oder Beschriftungen. Hintergrund neutral und hell. Gib die geometrischen Merkmale separat an.
+
+**D4 – Flächen, Ecken und Kanten**
+
+> Erstelle eine geometrisch korrekte Darstellung von [KÖRPER] für eine Aufgabe zu Flächen, Ecken und Kanten. Verwende eine feste, nachvollziehbare Dreiviertelperspektive. Sichtbare Kanten sind klar; verdeckte Kanten werden nur dann gestrichelt dargestellt, wenn die Aufgabenstellung dies ausdrücklich verlangt. Keine dekorativen Linien, Materialnähte oder Lichtreflexe, die als Kanten missverstanden werden könnten. Keine Beschriftung und keine Zählmarkierungen. Liefere die erwartete Anzahl von Flächen, Ecken und Kanten separat und prüfe die Konsistenz zwischen Darstellung und Angabe.
+
+**D5 – Links, rechts und zwischen**
+
+> Erstelle eine eindeutige räumliche Anordnung für die Beziehung [RELATION]. Kamera frontal auf die Szene gerichtet; links und rechts beziehen sich auf die Perspektive des Kindes vor dem Bildschirm, nicht auf die Figuren. Für „zwischen“ gibt es genau zwei klar getrennte Bezugspunkte und genau ein Objekt dazwischen. Keine Symmetrie, keine überlappenden Objekte, keine Perspektivtäuschung und keine zusätzlichen Objekte, die eine zweite Lösung ermöglichen. Ruhiger heller Hintergrund, klare Abstände, keine Schrift oder UI. Beschreibe separat die korrekte Relation aus Sicht des Kindes.
+
+### 8.7 Schreibschrift und Schreibweg – Qualitätsgrenze
+
+Die Prompts aus Abschnitt 4 und 5 bleiben ergänzende, nicht automatisch aktive Aufgabenformate. Jede erzeugte Schreibschriftkarte muss mit der konkreten Heftvorlage Zeichen für Zeichen verglichen werden. Schreibwege dürfen ausschließlich nach geprüfter Vorlage erstellt werden. Keine automatische Übernahme in die App ohne diese Prüfung.
+
+### 8.8 Abdeckungsmatrix
+
+| Aufgabentyp | Prompt-Art | Bild erforderlich? | Quelle / Einsatz |
+|---|---|---:|---|
+| DEV1 Verb erkennen | 20 Einzelbildprompts + Aufgabenprüfprompt | Ja | Aktiver Deutsch-MVP |
+| DEV2 Groß-/Kleinschreibung im Lückensatz | Satz-/Inhaltsprompt | Nein | Aktiver Deutsch-MVP |
+| DEV3 Verb im Satz finden | Satz-/Tokenisierungsprompt | Nein | Aktiver Deutsch-MVP |
+| L1 Lesespur | Bildkartenprompt + Satz-Bild-Prüfung | Ja | Ergänzendes Deutsch-Konzept |
+| Schreibschrift-Wortkarten | Wortkartenprompt | Ja, Text ist Lerninhalt | Ergänzendes Format, Vorlage zwingend |
+| Schreibweg-Infografik | Infografikprompt | Ja, Vorlage zwingend | Ergänzendes Format |
+| D1 Formen erkennen | Geometrie-Spezifikation | Vorzugsweise nein (SVG/UI) | Mathe |
+| D2 Ecken und Seiten zählen | Geometrie-Spezifikation | Vorzugsweise nein (SVG/UI) | Mathe |
+| D3 Körper erkennen | Geometrie-Spezifikation | Vorzugsweise nein (SVG/UI) | Mathe |
+| D4 Flächen, Ecken und Kanten | Geometrie-Spezifikation | Vorzugsweise nein (SVG/UI) | Mathe |
+| D5 Links, rechts und zwischen | Szenen-/Relationsspezifikation | Vorzugsweise nein (SVG/UI) | Mathe |
+| Mathe-Erklärblätter | Erklärinfografikprompt | Ja, nur außerhalb der App | Zusatzmaterial |
