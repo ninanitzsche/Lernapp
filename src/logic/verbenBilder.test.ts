@@ -6,7 +6,7 @@ import { createRng } from './rng.ts'
 import { generateTask } from './tasks.ts'
 import type { Stufe } from './tasks.ts'
 import { NOMEN, VERBEN } from './verbenDaten.ts'
-import { DEV1_FREIGEGEBENE_VERBEN, DEV1_ZURUECKGESTELLTE_BILDER, TAFELN, VERB_BILDER } from './verbenBilder.ts'
+import { DEV1_FREIGEGEBENE_VERBEN, DEV1_NOCH_OHNE_BILD, DEV1_ZURUECKGESTELLTE_BILDER, TAFELN, VERB_BILDER } from './verbenBilder.ts'
 
 const STUFEN: Stufe[] = [1, 2, 3]
 const SEEDS = 200
@@ -31,7 +31,8 @@ test('Bilder: alle gelieferten Dateien sind entweder aktiv oder ausdrücklich zu
   for (const datei of [...aktiv, ...zurueckgestellt]) assert.ok(existsSync(new URL(datei, ORDNER_VERBEN)), `Datei fehlt: ${datei}`)
   const geliefert = new Set(readdirSync(ORDNER_VERBEN).filter((d) => d.endsWith('.webp')))
   for (const datei of geliefert) assert.ok(aktiv.has(datei) || zurueckgestellt.has(datei), `Bild weder aktiv noch dokumentiert zurückgestellt: ${datei}`)
-  assert.equal(aktiv.size, 20, 'DEV1 muss genau 20 freigegebene Motive nutzen')
+  assert.equal(aktiv.size, 19, 'DEV1 nutzt nur die 19 eindeutig bebilderten freigegebenen Motive')
+  for (const verb of DEV1_NOCH_OHNE_BILD) assert.ok(DEV1_FREIGEGEBENE_VERBEN.includes(verb), `Unbekanntes freigegebenes Lernziel ohne Bild: ${verb}`)
 })
 
 test('Bilder: Verb steht in VERBEN und ist klein, der Dateiname nennt das Verb', () => {
@@ -47,8 +48,11 @@ test('Bilder: Verb steht in VERBEN und ist klein, der Dateiname nennt das Verb',
 
 test('DEV1: aktiver Bildpool deckt exakt die 20 freigegebenen Verben ab', () => {
   const verben = [...new Set(VERB_BILDER.map((b) => b.verb))].sort()
-  assert.deepEqual(verben, [...DEV1_FREIGEGEBENE_VERBEN].sort())
-  assert.equal(VERB_BILDER.length, DEV1_FREIGEGEBENE_VERBEN.length)
+  const erwartet = DEV1_FREIGEGEBENE_VERBEN.filter((verb) => !DEV1_NOCH_OHNE_BILD.includes(verb)).sort()
+  assert.deepEqual(verben, erwartet)
+  assert.equal(VERB_BILDER.length, erwartet.length)
+  assert.deepEqual(DEV1_NOCH_OHNE_BILD, ['tanzen'])
+  assert.ok(!verben.includes('tanzen'), 'mehrdeutiges Sprungbild darf nicht als Tanzen ausgegeben werden')
 })
 
 test('Bilder: Ausschluss-Nomen stammen aus NOMEN, Alt-Text ist vorhanden und verrät das Verb nicht', () => {
