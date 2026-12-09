@@ -1,0 +1,486 @@
+# Roadmap Aufgaben- und Interaktionsdesign
+
+> **Projekt:** Nico's Snake App  
+> **Arbeitsbranch:** \`deutsch\`  
+> **Stand:** 09.12.2026  
+> **Status:** Anforderungen und Entscheidungen erfasst; Umsetzung der Designpakete offen  
+> **Schutzregel:** \`main\` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
+
+Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
+
+Die Checkboxen werden nur nach tatsächlicher Umsetzung und Prüfung gesetzt. Ein Konzept, ein Mock-up oder ein erfolgreicher Build allein erfüllt keine vollständige Abnahme.
+
+## 1. Verbindliche Arbeitsweise
+
+### 1.1 Rollen
+
+| Rolle | Verantwortung |
+|---|---|
+| Nina – Product Owner | Letzte Entscheidungsinstanz, fachliche Freigaben und Abnahme der sichtbaren Ergebnisse |
+| ChatGPT – Creative Director / UX Lead | Anforderungen strukturieren, UX-Entscheidungen treffen, Interaktions- und Visual-Konzepte, Prompt-Vorschläge, Bildassets nach Promptfreigabe, Design-Dokumentation und visuelle Qualitätsprüfung |
+| Claude Code – Technical Lead / Implementierung | Technische Bestandsaufnahme, Implementierung, Integration der Assets, Tests, TypeScript, Build und technische Fehlerbehebung |
+
+ChatGPT entscheidet innerhalb des freigegebenen Umfangs selbstständig über sinnvolle UX-Details und Reihenfolge. Produktregeln, Lernlogik oder Umfang werden dadurch nicht stillschweigend verändert.
+
+### 1.2 Statusmodell
+
+- **Offen:** Noch nicht begonnen oder noch nicht umgesetzt.
+- **In Arbeit:** Bearbeitung läuft; Abnahmekriterien sind noch nicht vollständig erfüllt.
+- **Blockiert:** Eine konkrete Voraussetzung fehlt. Der Grund steht direkt an der Aufgabe.
+- **Implementiert:** Im Branch vorhanden, aber noch nicht vollständig geprüft.
+- **Verifiziert:** Umsetzung und alle zugehörigen Prüfungen sind erfolgreich; erst dann wird die Checkbox gesetzt.
+- **Zurückgestellt:** Bewusst nicht Teil des aktuellen Umfangs.
+
+### 1.3 Definition of Done (DoD)
+
+Ein Arbeitspaket ist erst abgeschlossen, wenn alle zutreffenden Punkte erfüllt sind:
+
+- [ ] Die Anforderung ist in dieser Roadmap eindeutig beschrieben.
+- [ ] Das UX-Konzept / der Entwurf entspricht den freigegebenen Anforderungen.
+- [ ] Die Implementierung ist im Zielbranch vorhanden.
+- [ ] Fachliche Inhalte und Antwortlogik sind auf Eindeutigkeit geprüft.
+- [ ] Automatisierte Tests sind ergänzt oder bestehende passende Tests nachweislich erfolgreich.
+- [ ] TypeScript-Prüfung und Produktionsbuild sind erfolgreich.
+- [ ] Die tatsächliche Darstellung wurde in der App geprüft – mindestens auf einem schmalen Smartphone im Hochformat.
+- [ ] Relevante Zustände wurden geprüft: Standard, Auswahl, richtig, falsch, Hinweis und deaktiviert, soweit vorhanden.
+- [ ] Tablet/Desktop wurden geprüft, sofern das Layout davon betroffen ist.
+- [ ] Dokumentation und Asset-Katalog entsprechen dem realen Stand.
+- [ ] Die Änderungen sind sinnvoll und nachvollziehbar committet.
+
+Ein nicht zutreffender Punkt wird mit Begründung dokumentiert, nicht kommentarlos übersprungen.
+
+### 1.4 Änderungs- und Wahrheitsregel
+
+1. Produktregeln stehen in \`docs/REWARD_SYSTEM.md\`.
+2. Fachliche Inhalte und der vereinbarte Deutsch-Umfang stehen in \`docs/DEUTSCH_KONZEPT.md\`.
+3. Diese Roadmap ist die Quelle für Aufgaben, Reihenfolge, Zuständigkeiten und Umsetzungsstatus.
+4. Gemeinsame visuelle Regeln stehen im zentralen Designsystem und werden dort nach Abschluss der Designarbeit konsolidiert.
+5. Der Code beschreibt den tatsächlichen Implementierungsstand, darf aber nicht stillschweigend eine Produktentscheidung ersetzen.
+
+Wird eine Abweichung zwischen Dokumentation und Code gefunden, wird sie sichtbar gemeldet. Nina entscheidet, welche Seite gelten soll; anschließend wird die unterlegene Seite angeglichen. Es darf keine zweite, widersprüchliche Wahrheit bestehen bleiben.
+
+### 1.5 Bildgenerierung: verbindliches Freigabegate
+
+**Vor jeder Bildgenerierung werden die geplanten Motive und Prompts Nina gezeigt.** Eine knappe Stichpunktliste reicht aus. Sie enthält mindestens:
+
+- Motiv und Lernziel: Was soll das Kind im Bild erkennen?
+- Handlung / geometrischer Sachverhalt: Was passiert oder was wird gezeigt?
+- Bildaufbau und Perspektive.
+- Stil und Verhältnis zur übrigen App bzw. zum Mini-Stil des Lernfelds.
+- Wichtige Ausschlüsse: Was darf nicht erscheinen oder missverständlich sein?
+- Geplantes Format und Einsatzort.
+
+Erst nach Sichtung und Freigabe der Prompt-Ideen wird das Bild erzeugt. Keine Bildgenerierung auf Basis eines nur intern angenommenen Motivs. Generierte Bilder sind **Einzelassets**, keine fertigen App-Screenshots. Text, Antwortoptionen und Bedienelemente bleiben echte UI.
+
+---
+
+## 2. Verbindliche Entscheidungen und Requirements
+
+Die folgenden IDs dienen der Rückverfolgbarkeit. Sie werden in den Arbeitspaketen referenziert.
+
+| ID | Entscheidung / Requirement | Status |
+|---|---|---|
+| DEC-001 | Aktueller Umfang: die drei vorhandenen Deutsch-Aufgabentypen DEV1, DEV2 und DEV3 weiterentwickeln. | Freigegeben |
+| DEC-002 | Grundform und Personalform werden als spätere Lerninhalte vorgemerkt. Konkrete Aufgabenformate erst nach Abgleich mit Unterrichtsmaterial festlegen. | Freigegeben – spätere Phase |
+| DEC-003 | DEV1 erhält passende Illustrationen. Vor jeder Bildgenerierung werden Motivideen und Prompts in Stichpunkten vorgelegt. | Freigegeben |
+| DEC-004 | DEV2 wird als Lückensatz mit Auswahl der passenden Schreibweise gestaltet. Keine doppelte Erklärung im Aufgabentext und im separaten Hinweis. | Freigegeben |
+| DEC-005 | DEV3 bleibt im aktuellen Umfang. Die Wörter eines Satzes werden als natürlich lesbarer, zusammenhängender Satz dargestellt; das Zielwort wird angetippt. | Freigegeben |
+| DEC-006 | Für DEV3 bleibt die aktuelle fachliche Aufgabe zunächst: genau ein Verb im Satz finden. Keine Mehrfachauswahl weiterer Wortarten im MVP. | Freigegeben |
+| DEC-007 | Die fünf Sternkriterien für DEV gelten wie in Abschnitt 3 dokumentiert. | Freigegeben |
+| DEC-008 | Mathe D1–D5 wird gestalterisch weiterentwickelt. Mathematische Stimuli müssen neutral, korrekt, klar und eindeutig erkennbar bleiben. | Freigegeben |
+| DEC-009 | Wiederverwendbare Interaktionsmuster werden fachübergreifend eingesetzt. Ein Lernfeld darf trotzdem einen eigenen konsistenten Mini-Stil haben. | Freigegeben |
+| DEC-010 | Bilder werden als eigenständige Assets produziert, nicht als generierte Screenshots. | Freigegeben |
+| DEC-011 | Die Reihenfolge wird durch ChatGPT innerhalb des Umfangs festgelegt. Die gewählte Reihenfolge ist Arbeitsorganisation und ändert nicht den vereinbarten Umfang. | Freigegeben |
+| DEC-012 | Die Arbeit erfolgt auf Branch \`deutsch\`; \`main\` bleibt unangetastet. | Freigegeben |
+
+### 2.1 Aktueller MVP-Umfang
+
+**Enthalten:**
+
+- DEV1 – Verb erkennen, künftig mit passender Illustration.
+- DEV2 – richtige Schreibweise im Satzkontext wählen, als Lückensatz.
+- DEV3 – Verb in einem Satz finden, mit natürlicher Inline-Wortdarstellung.
+- Mathe D1–D5 – visuelle und interaktive Gestaltung der fünf bestehenden Aufgabentypen.
+- Wiederverwendbare Aufgabenoberflächen, Zustände und Interaktionsregeln.
+- Dokumentation, Asset-Prompts, Asset-Produktion nach Freigabe, Integration und Qualitätsprüfung.
+
+**Nicht enthalten (bewusst zurückgestellt):**
+
+- Eigene Aufgabentypen für Grundform und Personalform. Die Inhalte sind vorgemerkt, aber Unterrichtsmaterial muss zuerst abgeglichen werden.
+- Zeitformen.
+- Nomen und Artikel als neues Lernfeld.
+- Weitere Wortarten in DEV3 oder Mehrfachauswahl mehrerer Wörter.
+- Neue Deutsch-Lernfelder wie Rechtschreiben, Lesen oder Schreibschrift.
+- Änderung der bestehenden Futter-, Münz-, Wachstums- oder Reliktlogik.
+- Änderungen an Mathe A–C.
+- Allgemeiner Fachwechsel / neue Navigation, sofern nicht als gesonderter Auftrag freigegeben.
+- Merge nach \`main\`.
+
+---
+
+## 3. Freigegebene Sternkriterien – Lernfeld DEV Verben
+
+Die fachlichen Kriterien wurden von Nina am 09.12.2026 freigegeben und sind in \`docs/REWARD_SYSTEM.md\` sowie \`docs/DEUTSCH_KONZEPT.md\` festgehalten.
+
+| Stern | Schwierigkeit | Aufgabentypen | Treffer im ersten Versuch | Abgeschlossene Runden |
+|---|---|---:|---:|---:|
+| 1 | leicht | mindestens 2 von 3 | 4 | 2 |
+| 2 | leicht | alle 3 | 6 | 3 |
+| 3 | mittel | mindestens 2 von 3 | 5 | 3 |
+| 4 | mittel | alle 3 | 8 | 4 |
+| 5 | mittel | alle 3 | 14 | 6 |
+
+Zusätzliche Regeln:
+
+- Sterne werden zwingend nacheinander verdient.
+- Treffer zählen bei richtiger Lösung im ersten Antwortversuch.
+- Der Denkimpuls bleibt gemäß der allgemeinen Produktregel zulässig und schließt einen Kompetenznachweis nicht aus.
+- Die geforderte Aufgabentyp-Vielfalt und Rundenzahl müssen ebenfalls erfüllt sein.
+- Knifflige Aufgaben sind freiwilliger Bonus und keine Voraussetzung für einen Stern.
+- Diese Kriterien gelten nur für DEV. Andere Lernfelder benötigen eigene fachliche Freigaben.
+- Die technische Übereinstimmung mit \`src/logic/config.ts\`, \`src/logic/kompetenz.ts\` und den Tests muss noch verifiziert werden.
+
+---
+
+## 4. Umsetzungsreihenfolge und Arbeitspakete
+
+Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden weiteren Deutsch-Aufgabentypen und anschließend Mathe D. Wiederverwendbare Regeln werden währenddessen angewendet und nach den Aufgabenpaketen als Designsystem konsolidiert.
+
+### EPIC-00 – Anforderungen und Bestand absichern
+
+**Ziel:** Vor Änderungen den Ist-Zustand und die Schutzgrenzen kennen.
+
+**Status:** In Arbeit – Dokumentationsbasis erstellt; technischer Abgleich noch offen.  
+**Verantwortlich:** ChatGPT (UX-Anforderungen), Claude Code (Code-Bestand).
+
+- [x] DEC-001 bis DEC-012 aus dem Gespräch in dieser Roadmap festhalten.
+- [x] Sternkriterien in \`DEUTSCH_KONZEPT.md\` und \`REWARD_SYSTEM.md\` als freigegeben dokumentieren.
+- [ ] Aktuelle DEV1–DEV3-Implementierung und tatsächliche UI-Zustände im Branch erneut prüfen.
+- [ ] Aktuelle Mathe-D1–D5-Implementierung, Visuals und Antwortmodelle prüfen.
+- [ ] Vorhandene Bildassets, Bildreferenzen und Designvorlagen inventarisieren.
+- [ ] Bestehende Tests und Golden-Tests als Regression-Baseline erfassen.
+- [ ] Für jedes Arbeitspaket die betroffenen Dateien und technischen Abhängigkeiten ergänzen.
+
+**Abnahmekriterien:**
+
+- Der tatsächliche Ist-Zustand ist von geplanten Änderungen getrennt dokumentiert.
+- Keine bestehende Lern- oder Belohnungslogik wird als Teil eines Designpakets unbeabsichtigt verändert.
+- Die betroffenen Dateien und Tests sind bekannt.
+
+### EPIC-01 – DEV3: Verb im Satz finden
+
+**Priorität:** 1  
+**Ziel:** Die bestehende Auswahl eines Wortes wird als natürlich lesbarer Satz statt als Raster einzelner Wortbuttons dargestellt.  
+**Verantwortlich:** ChatGPT (UX), Claude Code (Implementierung).
+
+**UX-Anforderungen:**
+
+- Der Satz liest sich von links nach rechts als zusammenhängender Satz.
+- Wörter behalten natürliche Abstände und Satzzeichen.
+- Jedes Wort ist einzeln antippbar, ohne dass der Satz wie eine gewöhnliche Button-Matrix aussieht.
+- Der ausgewählte Zustand ist eindeutig sichtbar und auch bei kleinen Smartphone-Displays gut bedienbar.
+- Die Eingabe bleibt bei genau einem gesuchten Verb.
+- Die Aufgabenstellung erklärt knapp, was zu tun ist; sie verrät nicht die Lösung.
+- Hinweis und Rückmeldung bleiben getrennte, klar erkennbare Zustände.
+- Der Satz bleibt auch bei Zeilenumbrüchen gut lesbar und die Wortreihenfolge bleibt eindeutig.
+- Die Darstellung respektiert Touch-Bedienung, Fokus und zugängliche Beschriftungen.
+
+**Arbeitsschritte:**
+
+- [ ] Ist-UI und bestehende \`woerter\`-Eingabe untersuchen.
+- [ ] Zielzustand als kleines Wireframe / Interaktionskonzept festlegen.
+- [ ] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definieren.
+- [ ] Verhalten bei Tipp auf falsches Wort und richtiges Verb definieren.
+- [ ] Implementierung im vorhandenen Antwortmodell umsetzen; keine Mehrfachauswahl einführen.
+- [ ] Tests für Zielwortindex, falsche Auswahl, Satzzeichen und Umbruch-/Darstellungsdaten ergänzen.
+- [ ] Auf Smartphone visuell prüfen; Tablet/Desktop auf Layoutfehler prüfen.
+- [ ] Screenshots und Dokumentation aktualisieren.
+
+**Abnahmekriterien:**
+
+- Ein Satz wird als zusammenhängender Text wahrgenommen, nicht als Wort-Raster.
+- Das richtige Wort kann zuverlässig einzeln ausgewählt werden.
+- Genau ein Zielwort ist pro Aufgabe korrekt.
+- Falsche Auswahl, richtige Auswahl, Hinweis und Rückmeldung funktionieren.
+- Keine Regression der bestehenden DEV3-Antwortprüfung.
+- Build, TypeScript und relevante Tests erfolgreich.
+
+**Explizit nicht Teil von DEV3:** Nomen, Adjektive oder andere Wortarten markieren; mehrere Wörter auswählen; Satzglieder bestimmen.
+
+### EPIC-02 – DEV1: Verb erkennen mit Illustration
+
+**Priorität:** 2  
+**Ziel:** Die Aufgabe erhält eine Illustration, die eine Handlung klar zeigt und die Auswahl der passenden Verbform unterstützt.  
+**Verantwortlich:** ChatGPT (Motivkonzept, Prompts, Assets), Claude Code (Asset-Einbindung und UI).
+
+**UX- und Inhaltsanforderungen:**
+
+- Das Bild zeigt eine klare, konkrete Handlung, nicht nur ein Tier oder Objekt.
+- Die Handlung ist visuell eindeutig und passt zu genau einer passenden Verboption.
+- Das Bild ersetzt nicht die eigentliche Wortauswahl; Optionen bleiben echte UI-Elemente.
+- Bild und Wortauswahl sind auf Smartphone im Hochformat gut lesbar.
+- Keine Schrift, Beschriftungen oder Antwortoptionen in das Bild rendern lassen.
+- Kein dekorativer Hintergrund darf die Handlung verdecken oder mehrere Interpretationen erzeugen.
+- Die Illustrationen erhalten einen zusammenhängenden Mini-Stil für DEV1; dieser darf sich vom allgemeinen App-Stil unterscheiden, muss aber hochwertig und konsistent sein.
+- Schlangen- und Reptilienbezug darf genutzt werden, sofern er das Lernziel unterstützt.
+
+**Prompt-Freigabe – Pflicht vor jeder Bildgenerierung:**
+
+- [ ] Motivliste für DEV1 erstellen (Handlung, Tier/Figur, Objekt und Lernziel je Motiv).
+- [ ] Prompt-Stichpunkte je Motiv vorlegen: Handlung, Perspektive, Komposition, Stil, Format und Ausschlüsse.
+- [ ] Nina prüft und gibt die Prompt-Ideen frei.
+- [ ] Erst nach Freigabe Bilder generieren.
+- [ ] Generierte Motive auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
+- [ ] Freigegebene Einzelassets mit Dateinamen, Format, Abmessungen und Einsatzort dokumentieren.
+
+**Implementierung und Prüfung:**
+
+- [ ] Geeignete Visual-/Illustrationsdarstellung im bestehenden Aufgabensystem ergänzen oder wiederverwenden.
+- [ ] Bilddarstellung responsiv und ohne Verzerrung integrieren.
+- [ ] Alternativtext bzw. semantische Beschreibung hinterlegen, soweit für die Aufgabe sinnvoll.
+- [ ] Tests für Asset-Zuordnung und Aufgabeninhalt ergänzen.
+- [ ] Smartphone-Sichtprüfung und Ladeverhalten prüfen.
+- [ ] Build, TypeScript und relevante Tests erfolgreich ausführen.
+
+**Abnahmekriterien:**
+
+- Das Motiv macht die gemeinte Handlung ohne zusätzliche Erklärung erkennbar.
+- Bild und Aufgabe passen fachlich zusammen.
+- Die richtige Antwort ist eindeutig; Distraktoren sind plausibel, aber nicht ebenfalls korrekt.
+- Das Bild ist ein separates Asset und kein Screenshot.
+- Die Promptfreigabe ist vor der Generierung dokumentiert.
+
+### EPIC-03 – DEV2: Schreibweise im Lückensatz
+
+**Priorität:** 3  
+**Ziel:** Die bisherige isolierte Auswahl zur Groß-/Kleinschreibung wird als Satzlücke mit Antwortoptionen umgesetzt.  
+**Verantwortlich:** ChatGPT (Aufgaben- und UX-Konzept), Claude Code (Implementierung).
+
+**UX-Anforderungen:**
+
+- Ein kurzer, natürlicher Satz enthält eine Lücke an der Stelle des Zielworts.
+- Das Kind wählt die passende Schreibweise aus klaren Optionen.
+- Beispielstruktur: „Der Gecko ___ auf den Ast.“ mit den Optionen „klettert“ / „Klettert“.
+- Die Lücke liegt im Satzinneren, sodass die Groß-/Kleinschreibung nicht nur durch Satzanfang oder Satzzeichen vorgegeben ist.
+- Der Aufgabentext bleibt neutral und knapp.
+- Keine in den Aufgabentext eingebettete Erklärung wie „Das Wort ist ein Verb“.
+- Ein separater Hinweis erscheint nur bei Bedarf und wiederholt nicht die Aufgabenstellung.
+- Sätze müssen grammatisch korrekt und inhaltlich eindeutig sein.
+- Fälle, in denen beide Schreibweisen je nach Kontext korrekt sein könnten, werden ausgeschlossen.
+- Antwortoptionen bleiben echte UI-Elemente.
+
+**Arbeitsschritte:**
+
+- [ ] Bestehende DEV2-Daten und Aufgabenlogik prüfen.
+- [ ] Lückensatz-Komponente und neutrale Aufgabenformulierung spezifizieren.
+- [ ] Regeln für eindeutige Satzkontexte und Distraktoren dokumentieren.
+- [ ] Satz- und Wortlisten redaktionell prüfen.
+- [ ] Hinweise überarbeiten und redundante Prompt-Erklärungen entfernen.
+- [ ] Implementierung und Tests für richtige/falsche Schreibweise umsetzen.
+- [ ] Prüfen, dass Tipp/Hinweis und Feedback nicht doppelt informieren.
+- [ ] Smartphone-Sichtprüfung durchführen.
+- [ ] Dokumentation und Screens aktualisieren.
+
+**Abnahmekriterien:**
+
+- Das Kind versteht die Aufgabe ohne eingebettete Lösungserklärung.
+- Pro Lückensatz gibt es genau eine richtige Option.
+- Die Groß-/Kleinschreibung ist aus dem Satzkontext eindeutig.
+- Der separate Hinweis ist hilfreich, aber nicht redundant.
+- Tests, TypeScript und Build erfolgreich.
+
+### EPIC-04 – Mathe D1–D5: Visuelle Aufgaben gestalten
+
+**Priorität:** 4  
+**Ziel:** Die fünf bestehenden Aufgabentypen des Lernfelds „Raum und Form“ erhalten eine klare, konsistente und kindgerechte visuelle Darstellung.  
+**Verantwortlich:** ChatGPT (Visual-Konzept und Prompts), Claude Code (Integration).
+
+**Übergreifende Anforderungen:**
+
+- Mathematische Objekte sind geometrisch korrekt und eindeutig.
+- Lernstimuli bleiben neutral und klar; Fantasy-Atmosphäre darf die Erkennbarkeit nicht beeinträchtigen.
+- Keine unnötigen Dekorationen, die als mathematische Merkmale missverstanden werden können.
+- Kontrast, Perspektive und Größenverhältnisse unterstützen die Aufgabe.
+- Für die fünf Aufgabentypen gilt ein konsistenter Mini-Stil.
+- Vor jeder erforderlichen Bildgenerierung werden Motiv und Prompt-Stichpunkte Nina vorgelegt.
+
+**D1 – Formen erkennen**
+
+- [ ] Formen eindeutig und ohne perspektivische Verzerrung zeigen.
+- [ ] Ähnliche Formen nur verwenden, wenn die Unterscheidungsmerkmale sichtbar sind.
+- [ ] Antwortauswahl und visuelle Stimuli aufeinander abstimmen.
+- [ ] Tests und Sichtprüfung durchführen.
+
+**D2 – Ecken und Seiten zählen**
+
+- [ ] Jede Ecke und jede Seite muss klar sichtbar und zählbar sein.
+- [ ] Keine verdeckten, doppelt wirkenden oder dekorativ hinzugefügten Linien.
+- [ ] Markierungen dürfen nicht die Lösung vorwegnehmen.
+- [ ] Tests und Sichtprüfung durchführen.
+
+**D3 – Körper erkennen**
+
+- [ ] Dreidimensionale Körper mit eindeutiger Silhouette und geeigneter Perspektive zeigen.
+- [ ] Licht/Schatten dürfen Körperflächen sichtbar machen, aber keine falschen Kanten erzeugen.
+- [ ] Körper klar voneinander unterscheidbar halten.
+- [ ] Tests und Sichtprüfung durchführen.
+
+**D4 – Flächen, Ecken und Kanten**
+
+- [ ] Flächen, Ecken und Kanten visuell korrekt darstellen.
+- [ ] Sichtbare und verdeckte Kanten nachvollziehbar behandeln.
+- [ ] Keine Dekoration als zusätzliche Kante oder Fläche erscheinen lassen.
+- [ ] Tests und Sichtprüfung durchführen.
+
+**D5 – Links, rechts und zwischen**
+
+- [ ] Räumliche Beziehungen aus einer eindeutigen Perspektive zeigen.
+- [ ] Links/rechts ist aus der Perspektive des Kindes klar.
+- [ ] „Zwischen“ hat genau zwei erkennbare Bezugspunkte.
+- [ ] Keine symmetrische oder mehrdeutige Anordnung verwenden.
+- [ ] Tests und Sichtprüfung durchführen.
+
+**Gemeinsame Abnahmekriterien D1–D5:**
+
+- Jede Aufgabe prüft den vorgesehenen mathematischen Inhalt und nichts unbeabsichtigt anderes.
+- Die Darstellung ist auf Smartphone gut erkennbar.
+- Es gibt keine fachlich falschen oder mehrdeutigen Visuals.
+- Alle fünf Typen sind in leicht, mittel und knifflig mit korrekten Stimuli abgedeckt.
+- Tests, TypeScript, Build und visuelle Prüfung erfolgreich.
+
+### EPIC-05 – Wiederverwendbares Aufgaben-Designsystem konsolidieren
+
+**Priorität:** 5  
+**Ziel:** Die in DEV1–DEV3 und D1–D5 bewährten Interaktionsmuster in einem gemeinsamen Designsystem dokumentieren, statt für jede Aufgabe eine Sonderlösung zu bauen.  
+**Verantwortlich:** ChatGPT (UX-System), Claude Code (Komponentenabgleich).
+
+**Zu dokumentierende Muster:**
+
+- Aufgabenüberschrift und knappe Handlungsaufforderung.
+- Visueller Stimulus: Illustration, geometrisches Objekt, Satz oder Zahlendarstellung.
+- Antwortmuster: Auswahl, Inline-Wortauswahl, Lückensatz und weitere bereits vorhandene Eingabearten.
+- Zustände: neutral, fokussiert, ausgewählt, richtig, falsch und deaktiviert.
+- Hinweisbereich: getrennt vom Prompt, nur bei Bedarf, ohne redundante Erklärung.
+- Rückmeldung nach Antwort und Übergang zur nächsten Aufgabe.
+- Schwierigkeitshinweis und Fortschrittsdarstellung.
+- Responsive Verhalten und Touch-Zielgrößen.
+- Lesbarkeit, Kontrast, Fokus und Reduced Motion.
+
+**Leitprinzip:** Wiederverwendbare Interaktionsregeln bedeuten nicht, dass alle Lernfelder gleich aussehen müssen. Ein Lernfeld kann einen eigenen konsistenten Mini-Stil haben (z. B. eine Bildsprache für Verben oder eine zurückhaltende Sternbild-/Formensprache für Geometrie), solange die Interaktion verständlich und die mathematische bzw. sprachliche Aussage eindeutig bleibt.
+
+**Arbeitsschritte:**
+
+- [ ] Gemeinsame Muster aus den abgeschlossenen DEV- und D-Aufgaben extrahieren.
+- [ ] Komponenten- und Zustandsmatrix dokumentieren.
+- [ ] Designsystem-Regeln und Beispiele aktualisieren.
+- [ ] Prüfen, welche Muster tatsächlich wiederverwendet werden und welche bewusst fachbezogen bleiben.
+- [ ] Keine unnötige Abstraktion oder generische Komponentenarchitektur einführen.
+- [ ] Dokumentation gegen den realen Code und die finalen Screens abgleichen.
+
+**Abnahmekriterien:**
+
+- Die wiederverwendbaren Muster sind dokumentiert und im Code nachvollziehbar.
+- Fachbezogene Mini-Stile bleiben möglich.
+- Keine Aufgabe benötigt ohne sachlichen Grund eine eigene, abweichende Bedienlogik.
+- Design-Dokumentation und Implementierung stimmen überein.
+
+### EPIC-06 – Asset-Produktion, Integration und Gesamt-QA
+
+**Priorität:** 6  
+**Ziel:** Freigegebene Visuals als eigenständige, produktionsfähige Assets integrieren und die gesamte Aufgabenstrecke prüfen.  
+**Verantwortlich:** ChatGPT (Art Direction/Assets), Claude Code (Integration/Optimierung), Nina (Abnahme).
+
+**Arbeitsschritte:**
+
+- [ ] Freigegebene Prompt-Ideen und finale Motive im Asset-Katalog dokumentieren.
+- [ ] Einzelassets mit stabilen Dateinamen und eindeutiger Verwendung ablegen.
+- [ ] Transparenz, Zuschnitt, Auflösung, Dateigröße und Format prüfen.
+- [ ] Bilder für die tatsächlichen UI-Flächen optimieren.
+- [ ] Ladeverhalten und Layout-Stabilität prüfen.
+- [ ] DEV1–DEV3 und D1–D5 in echten App-Ansichten kontrollieren.
+- [ ] Smartphone-Hochformat auf kleinen und großen Viewports prüfen.
+- [ ] Tablet und Desktop prüfen.
+- [ ] Touch, Tastaturfokus und Reduced Motion prüfen.
+- [ ] Lernabläufe und bestehende Spielstände auf Regressionen prüfen.
+- [ ] Finale Screenshots und Prüfergebnisse dokumentieren.
+- [ ] Offene Punkte und bekannte Einschränkungen ausdrücklich festhalten.
+
+**Abnahmekriterien:**
+
+- Alle freigegebenen Assets sind einzeln eingebunden und im Asset-Katalog dokumentiert.
+- Die Aufgaben sind fachlich korrekt, lesbar und visuell konsistent.
+- Es gibt keine unbeabsichtigten Änderungen an Belohnungs- oder Speicherlogik.
+- Automatisierte und manuelle Prüfungen sind dokumentiert.
+- Nina kann die fertigen Aufgaben in der Preview abnehmen.
+
+---
+
+## 5. Inhaltliche Leitplanken und redaktionelle Qualität
+
+ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der Wortlisten, Sätze und Aufgabenformulierungen. Das ersetzt keine spätere Abstimmung mit dem Unterrichtsmaterial, verhindert aber, dass offensichtlich mehrdeutige oder sprachlich fehlerhafte Beispiele in die App gelangen.
+
+### 5.1 DEV1 – Wort- und Bildzuordnung
+
+- Die Handlung muss eindeutig erkennbar sein.
+- Verben müssen zur gezeigten Handlung passen.
+- Distraktoren dürfen nicht ebenfalls das Bild korrekt beschreiben.
+- Reptilien- und Schlangenbezug ist willkommen, aber kein Selbstzweck.
+- Keine Bildtexte, die die richtige Antwort verraten.
+
+### 5.2 DEV2 – Groß-/Kleinschreibung
+
+- Satzkontexte müssen genau eine Schreibweise verlangen.
+- Keine isolierten Wörter ohne Kontext, wenn dadurch mehrere Deutungen möglich sind.
+- Keine doppelten Hinweise.
+- Grammatik und Bedeutung müssen kindgerecht und korrekt sein.
+
+### 5.3 DEV3 – Verben im Satz
+
+- Pro Aufgabe genau ein gesuchtes Verb.
+- Satz muss natürlich und verständlich sein.
+- Satzlänge und Wortschatz müssen zur Schwierigkeit passen.
+- Die Aufgabe prüft das Erkennen des Verbs, nicht die Beugung.
+- Keine Sätze, die ohne Zusatzwissen mehrere vertretbare Zielwörter haben.
+
+### 5.4 Grundform und Personalform – spätere Erweiterung
+
+- Beide Inhalte bleiben im Backlog.
+- Konkrete Aufgabenformate werden erst nach Sichtung des Unterrichtsmaterials festgelegt.
+- Zeitformen sind nicht Bestandteil dieser Vormerkung.
+- Keine zusätzlichen Typen oder Sternschwellen in den aktuellen DEV-MVP aufnehmen.
+
+---
+
+## 6. Backlog – bewusst zurückgestellt
+
+| ID | Thema | Warum zurückgestellt | Wiederaufnahmebedingung |
+|---|---|---|---|
+| BL-001 | Grundform als eigener Aufgabentyp | Aktuelle drei Typen zuerst fertigstellen | Unterrichtsmaterial abgeglichen |
+| BL-002 | Personalform als eigener Aufgabentyp | Unterrichtsmaterial und Lernstand noch nicht abgeglichen | Unterrichtsmaterial abgeglichen |
+| BL-003 | Weitere Wortarten in DEV3 markieren | Mehrfachauswahl wäre eine Änderung des Antwortmodells und nicht MVP | Eigenständige Produktentscheidung |
+| BL-004 | Nomen und Artikel | Eigenes Lernfeld mit eigenen Inhalten und Sternkriterien | Separater Konzept- und Freigabeschritt |
+| BL-005 | Zeitformen | Von Nina aktuell nicht freigegeben | Neue fachliche Entscheidung |
+| BL-006 | Vorlesefunktion im Deutschbereich | Geräteabhängigkeit und Aussprache müssen separat getestet werden | Separater Testauftrag |
+| BL-007 | Neue Deutsch-Fächer und Lernfelder | Nicht Teil der aktuellen Aufgabenüberarbeitung | Fachkonzept und Requirements erstellt |
+
+---
+
+## 7. Fortschrittsübersicht
+
+| Arbeitspaket | Status | Abnahme |
+|---|---|---|
+| EPIC-00 Anforderungen und Bestand | In Arbeit | Dokumentation vorhanden; technischer Bestandsabgleich offen |
+| EPIC-01 DEV3 | Offen | Nicht begonnen |
+| EPIC-02 DEV1 | Offen | Prompt-Ideen noch nicht vorgelegt |
+| EPIC-03 DEV2 | Offen | Nicht begonnen |
+| EPIC-04 Mathe D1–D5 | Offen | Nicht begonnen |
+| EPIC-05 Designsystem | Offen | Konsolidierung nach Aufgabenpaketen |
+| EPIC-06 Assets und Gesamt-QA | Offen | Abhängig von Freigaben und Implementierung |
+
+### Änderungsprotokoll
+
+| Datum | Änderung |
+|---|---|
+| 09.12.2026 | Erstfassung nach Abstimmung mit Nina. DEV1–DEV3, Mathe D1–D5, Sternkriterien, Prompt-Freigabe, Rollen, Branch-Schutz, Out-of-Scope und Abnahmeregeln festgehalten. |
+| 09.12.2026 | Sternkriterien DEV zusätzlich in \`docs/REWARD_SYSTEM.md\` und \`docs/DEUTSCH_KONZEPT.md\` als freigegeben dokumentiert. |
+
