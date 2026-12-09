@@ -122,7 +122,7 @@ Entscheidung dazu: DE-11.
 
 ### 6.2 Vorlesen (DE-7)
 
-In Mathe gibt es schon Vorlesen über die Browser-Sprachausgabe (`src/ui/stimme.ts`): einen Schalter "Auto-Vorlesen" (`TaskView.tsx`, Schlüssel `mathe-schlange-vorlesen`) und einen Vorlesen-Knopf. Das lässt sich für Deutsch übernehmen. Drei Einschränkungen, die ich vor der Umsetzung klären würde:
+**Implementiert:** Die gemeinsame Aufgabenansicht `TaskView.tsx` bietet den Vorlesen-Knopf und den Schalter „immer“ für die Browser-Sprachausgabe (`src/ui/stimme.ts`, Schlüssel `mathe-schlange-vorlesen`). Damit ist die Funktion auch für Deutsch-Aufgaben verfügbar. Die gerätespezifische Aussprache von Umlauten und Buchstaben ist noch nicht geprüft. Die folgenden fachlichen Leitplanken bleiben gültig:
 
 - Bei "Lesen und Verstehen" darf der Text nicht automatisch vorgelesen werden, weil Lesen das Lernziel ist. Vorgelesen würde nur die Frage.
 - Bei Rechtschreibaufgaben darf die Sprachausgabe nicht die Lösung verraten, etwa durch Vorlesen der Auswahlwörter.
@@ -223,7 +223,7 @@ Hintergrund der Recherche (09.12.2026), falls die Schriftart später doch gewün
 
 Quellen: [Schulschriften Download (Medienwerkstatt)](https://www.medienwerkstatt-online.de/products/fonts/schriftdl?fid_SFG1=), [Lizenzbestimmungen Schulschriften (Medienwerkstatt)](http://www.medienwerkstatt-online.de/products/fonts/Schulschriften-Lizenzbestimmungen.php), [Bienchen (Peter Wiegel)](http://www.peter-wiegel.de/Bienchen.html), [SIL Open Font License](https://openfontlicense.org/), [Jo-Jo Sprachbuch Arbeitsheft in Schulausgangsschrift (Cornelsen)](https://www.cornelsen.de/produkte/jo-jo-sprachbuch-arbeitsheft-in-schulausgangsschrift-2-jahrgangsstufe-9783060831128).
 
-## 11. Fach-Plug-in-Architektur (DE-12, Vorschlag)
+## 11. Fach-Plug-in-Architektur (DE-12, ursprünglicher Vorschlag; Umsetzung siehe Abschnitt 14)
 
 Ziel (Nina): so nah wie möglich an Mathe, der Spielkern unabhängig von einem konkreten Fach, neue Fächer ohne Probleme hinzufügbar.
 
