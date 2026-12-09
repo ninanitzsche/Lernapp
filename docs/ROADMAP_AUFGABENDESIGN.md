@@ -92,6 +92,8 @@ Die folgenden IDs dienen der Rückverfolgbarkeit. Sie werden in den Arbeitspaket
 | DEC-010 | Bilder werden als eigenständige Assets produziert, nicht als generierte Screenshots. | Freigegeben |
 | DEC-011 | Die Reihenfolge wird durch ChatGPT innerhalb des Umfangs festgelegt. Die gewählte Reihenfolge ist Arbeitsorganisation und ändert nicht den vereinbarten Umfang. | Freigegeben |
 | DEC-012 | Die Arbeit erfolgt auf Branch `deutsch`; `main` bleibt unangetastet. | Freigegeben |
+| DEC-013 | Der genaue Titel und die Ausgabe des Jo-Jo-Materials werden später nachgereicht. Die aktuellen Arbeitspakete starten mit den bereits vorhandenen Entwürfen und werden dadurch nicht blockiert. | Freigegeben |
+| DEC-014 | Die aktuelle App bleibt in ihrer visuellen Identität schlangenspezifisch. Fachbezogene Mini-Stile dürfen variieren, aber die App wird im aktuellen Umfang nicht zu einer generischen Lernwelt umgestaltet. Andere Tier- und Umgebungswelten für weitere Fächer sind spätere Produktentwicklung. | Freigegeben |
 
 ### 2.1 Aktueller MVP-Umfang
 
@@ -419,7 +421,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 ## 5. Inhaltliche Leitplanken und redaktionelle Qualität
 
-ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der Wortlisten, Sätze und Aufgabenformulierungen. Das ersetzt keine spätere Abstimmung mit dem Unterrichtsmaterial, verhindert aber, dass offensichtlich mehrdeutige oder sprachlich fehlerhafte Beispiele in die App gelangen.
+ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der Wortlisten, Sätze und Aufgabenformulierungen. Das ersetzt keine spätere Abstimmung mit dem Unterrichtsmaterial, verhindert aber, dass offensichtlich mehrdeutige oder sprachlich fehlerhafte Beispiele in die App gelangen. Der genaue Titel und die Ausgabe des Jo-Jo-Materials sind noch offen; gemäß DEC-013 blockiert das die Arbeit mit den vorhandenen Entwürfen nicht.
 
 ### 5.1 DEV1 – Wort- und Bildzuordnung
 
