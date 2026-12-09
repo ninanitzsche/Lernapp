@@ -290,7 +290,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **Prompt-Freigabe – Pflicht vor jeder Bildgenerierung:**
 
 - [x] Vorhandene Motivliste übernehmen: 20 freigegebene Verben aus `docs/CHATGPT_PROMPTS_LERNBILDER.md` (12 Kinderhandlungen: lesen, schlafen, essen, weinen, lachen, tanzen, tragen, sitzen, niesen, frieren, schwitzen, schreiben; 8 Tierhandlungen: hüpfen/Frosch, summen/Biene, quaken/Frosch oder Ente, fliegen/Vogel, tauchen/Wal, piepsen/Küken, muhen/Kuh, blöken/Schaf).
-- [x] Vorhandene Promptvorgaben übernehmen: ein klares Hauptmotiv, genau eine Handlung, keine zweite Handlung im Hintergrund, Stilblock „Luminous Fantasy Adventure“, Einzelasset ohne Text, quadratisch 1024 × 1024, transparenter Hintergrund bzw. Creme-Fallback.
+- [x] Promptvorgaben übernehmen und an das verbindliche `docs/DESIGN_SYSTEM.md` angleichen: hochwertige stilisierte 3D-Fantasy-Spielgrafik, warme Lichtführung, räumliche Tiefe und gezielte biolumineszente Akzente; Einzelmotiv ohne Text, quadratisch 1024 × 1024.
+- [x] Figurenentscheidung ergänzt: Der Junge aus der ersten Bildstudie bleibt als wiederkehrende Lernmotiv-Figur; ein Mädchen kommt gleichwertig hinzu. Die Figuren werden vielfältig und frei von stereotypen Zuordnungen gestaltet. Sie sind keine Maskottchen und verändern nicht Nicos Schlangenwelt.
 - [x] Nina hat am 09.12.2026 ausdrücklich bestätigt, dass die hier dokumentierten Motivideen und Promptvorgaben freigegeben sind. Diese Freigabe ist in `docs/CHATGPT_PROMPTS_LERNBILDER.md` festgehalten.
 - [ ] Bilder der freigegebenen Serie generieren und jedes Einzelbild auf Eindeutigkeit, Qualität und Stil-Konsistenz prüfen.
 - [x] Erste Produktionsrunde als vier separate WebP-Kandidaten erzeugt: `lesen`, `schlafen`, `essen`, `lachen` (je 512 × 512 px). Die Dateien liegen zunächst außerhalb des Repositories im Paket `DEV1_Motivkandidaten_01.zip`; sie sind noch nicht als Produktionsassets freigegeben oder in die App integriert.
