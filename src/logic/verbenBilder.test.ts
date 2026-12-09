@@ -6,7 +6,7 @@ import { createRng } from './rng.ts'
 import { generateTask } from './tasks.ts'
 import type { Stufe } from './tasks.ts'
 import { NOMEN, VERBEN } from './verbenDaten.ts'
-import { TAFELN, VERB_BILDER } from './verbenBilder.ts'
+import { DEV1_FREIGEGEBENE_VERBEN, DEV1_ZURUECKGESTELLTE_BILDER, TAFELN, VERB_BILDER } from './verbenBilder.ts'
 
 const STUFEN: Stufe[] = [1, 2, 3]
 const SEEDS = 200
@@ -22,11 +22,16 @@ test('Bilder: jede Zuordnung zeigt auf eine vorhandene Datei, keine doppelten ID
   }
 })
 
-test('Bilder: jede Bilddatei in public/images/verben hat eine Zuordnung', () => {
-  const zugeordnet = new Set(VERB_BILDER.map((b) => b.datei))
-  for (const datei of readdirSync(ORDNER_VERBEN).filter((d) => d.endsWith('.webp'))) {
-    assert.ok(zugeordnet.has(datei), `Bild ohne Zuordnung: ${datei}`)
-  }
+test('Bilder: alle gelieferten Dateien sind entweder aktiv oder ausdrücklich zurückgestellt', () => {
+  const aktiv = new Set(VERB_BILDER.map((b) => b.datei))
+  const zurueckgestellt = new Set(DEV1_ZURUECKGESTELLTE_BILDER)
+  assert.equal(aktiv.size, VERB_BILDER.length, 'doppelte aktive Datei')
+  assert.equal(zurueckgestellt.size, DEV1_ZURUECKGESTELLTE_BILDER.length, 'doppelte zurückgestellte Datei')
+  for (const datei of aktiv) assert.ok(!zurueckgestellt.has(datei), `Datei zugleich aktiv und zurückgestellt: ${datei}`)
+  for (const datei of [...aktiv, ...zurueckgestellt]) assert.ok(existsSync(new URL(datei, ORDNER_VERBEN)), `Datei fehlt: ${datei}`)
+  const geliefert = new Set(readdirSync(ORDNER_VERBEN).filter((d) => d.endsWith('.webp')))
+  for (const datei of geliefert) assert.ok(aktiv.has(datei) || zurueckgestellt.has(datei), `Bild weder aktiv noch dokumentiert zurückgestellt: ${datei}`)
+  assert.equal(aktiv.size, 20, 'DEV1 muss genau 20 freigegebene Motive nutzen')
 })
 
 test('Bilder: Verb steht in VERBEN und ist klein, der Dateiname nennt das Verb', () => {
@@ -35,9 +40,15 @@ test('Bilder: Verb steht in VERBEN und ist klein, der Dateiname nennt das Verb',
     assert.equal(b.verb, b.verb.toLowerCase())
     // Der Dateiname enthält das Verb ohne Umlaute, bei mehrdeutigen Motiven (tanzenHuepfen) steht es am Anfang des Motivnamens.
     const motiv = b.datei.split('_')[2].toLowerCase()
-    const ohneUmlaut = b.verb.replace('ö', 'oe').replace('ü', 'ue').replace('ä', 'ae')
+    const ohneUmlaut = (b.dateiVerb ?? b.verb).toLowerCase().replace('ö', 'oe').replace('ü', 'ue').replace('ä', 'ae')
     assert.ok(motiv.startsWith(ohneUmlaut), `${b.id}: Dateiname ${b.datei} passt nicht zum Verb ${b.verb}`)
   }
+})
+
+test('DEV1: aktiver Bildpool deckt exakt die 20 freigegebenen Verben ab', () => {
+  const verben = [...new Set(VERB_BILDER.map((b) => b.verb))].sort()
+  assert.deepEqual(verben, [...DEV1_FREIGEGEBENE_VERBEN].sort())
+  assert.equal(VERB_BILDER.length, DEV1_FREIGEGEBENE_VERBEN.length)
 })
 
 test('Bilder: Ausschluss-Nomen stammen aus NOMEN, Alt-Text ist vorhanden und verrät das Verb nicht', () => {
