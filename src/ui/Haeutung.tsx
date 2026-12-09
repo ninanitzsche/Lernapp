@@ -8,6 +8,7 @@ import { konfetti } from './feier.ts'
 import { spruch } from './reaktion.ts'
 import { klang } from './klang.ts'
 import { sprich } from './stimme.ts'
+import { Szene } from './Szene.tsx'
 
 export const ART_SYMBOL: Record<MeilensteinArt | 'mehrere', string> = {
   entwicklung: '🐍', runden: '🏁', stern: '⭐', lernfeld: '🏆', knobel: '🧠', relikt: '🗝️', woche: '📅', mehrere: '🎉',
@@ -42,6 +43,8 @@ export function Haeutung({ state, neu, onFertig }: Props) {
   }
 
   return (
+    <>
+    <Szene bild="waldtal" dichte="warm" />
     <main className="start haeutung">
       <div className="haut-buehne" aria-hidden="true">
         <motion.img
@@ -64,11 +67,12 @@ export function Haeutung({ state, neu, onFertig }: Props) {
         {karte.art === 'lernfeld' && <p className="haut-zeilen">Dein Pokal steht jetzt im Terrarium und dein Eintrag im Wissensalbum. Neue Relikte warten auf dich.</p>}
         {karte.muenzen > 0 && <p className="haut-muenzen"><span aria-hidden="true">🪙</span> +{karte.muenzen} {karte.muenzen === 1 ? 'Münze' : 'Münzen'}</p>}
       </motion.section>
-      <p className="haut-spruch" role="status">{text}</p>
+      <p className="haut-spruch szenen-karte" role="status">{text}</p>
       <button className="knopf klein vorlesen-klein" type="button" onClick={() => sprich(`${karte.titel}. ${karte.zeilen.join(' ')}`)}>Vorlesen</button>
       <button className="knopf gross hauptknopf" type="button" autoFocus onClick={weiter}>
         {nr + 1 < karten.length ? 'Weiter' : 'Ins Album'}
       </button>
     </main>
+    </>
   )
 }

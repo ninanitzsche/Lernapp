@@ -177,7 +177,7 @@ export function RundenSchlange({ state, reaktion, ruheText }: { state: GameState
         ? [['standard', 0], ['surprised', 0.6], ['happy', 2.1]]
         : [['standard', 0], ['surprised', 0.6], ['standard', 3.2]]
   return (
-    <div className="runden-schlange">
+    <div className={reaktion === null ? 'runden-schlange' : 'runden-schlange aktiv'}>
       <SchlangenBild
         key={reaktion?.nonce ?? 0} stufe={stage.stage} alt={`${state.name} die Schlange`} ruhe="stimmung-froh" extra="klein"
         ablauf={ablauf} art={reaktion?.art} fluege={reaktion?.fluege} gefuehl={reaktion?.gefuehl}

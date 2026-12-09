@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
 import type { Response, Task } from '../logic/tasks.ts'
-import { VisualView, Zahlbild, Zahlenstrahl } from './Visuals.tsx'
+import { Pergament, VisualView, Zahlbild, Zahlenstrahl } from './Visuals.tsx'
+import { tafelFuer, tafelRolle } from '../logic/tafel.ts'
 import { sprich } from './stimme.ts'
 import { Figur } from './Figuren.tsx'
 
@@ -8,6 +9,8 @@ interface Props {
   task: Task
   attempt: 1 | 2
   onSubmit: (response: Response) => void
+  /** Wenn gesetzt, steht der Denkimpuls-Knopf in der Werkzeugzeile unter der Tafel. Die Logik liegt beim Aufrufer. */
+  onDenkimpuls?: () => void
 }
 
 const AUTO_KEY = 'mathe-schlange-vorlesen'
@@ -26,10 +29,15 @@ function parseZahl(text: string): number | null {
   return /^\d{1,3}$/.test(t) ? Number(t) : null
 }
 
-export function TaskView({ task, attempt, onSubmit }: Props) {
+export function TaskView({ task, attempt, onSubmit, onDenkimpuls }: Props) {
   const tipp = attempt === 2
   const kannSprechen = 'speechSynthesis' in window
   const [auto, setAuto] = useState(autoVorlesenAn)
+  const rolle = tafelRolle(task)
+  const tafel = tafelFuer(task.prompt)
+  const ansicht = task.visual
+    ? <VisualView visual={task.visual} verdeckteKanten={attempt === 2 && (task.type === 'D3' || task.type === 'D4')} zaehlhilfe={attempt === 2 && task.type === 'D2' ? (task.prompt.includes('Ecken') ? 'ecken' : 'seiten') : undefined} />
+    : null
 
   // Beim ersten Versuch liest die App die Aufgabe vor, wenn das Kind es so eingestellt hat.
   useEffect(() => {
@@ -48,21 +56,38 @@ export function TaskView({ task, attempt, onSubmit }: Props) {
 
   return (
     <div className="aufgabe">
-      <div className="aufgabe-kopf">
-        <p className="aufgabe-text">{task.prompt}</p>
-        {kannSprechen && (
+      <div className={rolle === null ? 'aufgabe-kopf' : 'aufgabe-kopf mit-tafel'}>
+        {rolle === null
+          ? <p className="aufgabe-text">{task.prompt}</p>
+          : (
+            <Pergament tafel={tafel} fokus>
+              <p className={rolle === 'frageBild' ? 'pergament-frage mit-bild' : 'pergament-frage'}>{task.prompt}</p>
+              {rolle === 'frageBild' && task.visual && ansicht}
+            </Pergament>
+          )}
+        {(kannSprechen || onDenkimpuls) && (
           <div className="vorlesen-box">
-            <button className="knopf vorlesen" type="button" onClick={() => vorlesen(task.prompt)} aria-label="Aufgabe vorlesen">
-              <span aria-hidden="true">🔊</span> Vorlesen
-            </button>
-            <label className="auto-vorlesen">
-              <input type="checkbox" checked={auto} onChange={umschalten} /> immer
-            </label>
+            {kannSprechen && (
+              <>
+                <button className="knopf vorlesen" type="button" onClick={() => vorlesen(task.prompt)} aria-label="Aufgabe vorlesen">
+                  <span aria-hidden="true">🔊</span> Vorlesen
+                </button>
+                <label className="auto-vorlesen">
+                  <input type="checkbox" checked={auto} onChange={umschalten} /> immer
+                </label>
+              </>
+            )}
+            {onDenkimpuls && (
+              <button className="knopf klein denkimpuls" type="button" onClick={onDenkimpuls}>
+                <span aria-hidden="true">💡</span> Denkimpuls
+                <small className="denkimpuls-kosten">weniger Futter</small>
+              </button>
+            )}
           </div>
         )}
       </div>
       {attempt === 2 && <p className="hinweis"><span className="gluehbirne" aria-hidden="true">💡</span> Tipp: {task.hint}</p>}
-      {task.visual && <VisualView visual={task.visual} verdeckteKanten={tipp && (task.type === 'D3' || task.type === 'D4')} zaehlhilfe={tipp && task.type === 'D2' ? (task.prompt.includes('Ecken') ? 'ecken' : 'seiten') : undefined} />}
+      {task.visual && rolle !== 'frageBild' && ansicht}
       <Eingabe task={task} onSubmit={onSubmit} verdeckt={tipp && task.type === 'D3'} />
     </div>
   )

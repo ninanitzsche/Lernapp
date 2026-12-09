@@ -1046,3 +1046,83 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
   color: var(--color-deep-forest);
   font-weight: 800;
 }
+
+/* ---------- Szenenhintergründe (Luminous Fantasy Adventure) ---------- */
+/* Das Bild liegt fest hinter der Ansicht, der Schleier sichert die Lesbarkeit, der Vordergrund liegt auf Karten. */
+:root {
+  --szene-flaeche: rgba(7, 29, 22, .74);
+  --szene-rand: rgba(255, 255, 255, .16);
+  --szene-schatten: 0 8px 24px rgba(0, 0, 0, .35);
+  --szene-schleier-ruhig: linear-gradient(180deg, rgba(4, 22, 16, .42) 0%, rgba(4, 22, 16, .58) 45%, rgba(4, 22, 16, .8) 100%);
+  --szene-schleier-warm:
+    radial-gradient(ellipse 80% 40% at 50% 28%, var(--effect-detail-rgba-255-196-80-28), transparent 70%),
+    linear-gradient(180deg, rgba(4, 22, 16, .22) 0%, rgba(4, 22, 16, .4) 55%, rgba(4, 22, 16, .7) 100%);
+  /* Dunkler Pool hinter dem Logo: Das Original mit seinem eingebrannten dunklen Grund verschmilzt damit. */
+  --szene-schleier-dunkel: radial-gradient(ellipse 72% 46% at 50% 42%, var(--nacht) 0%, var(--nacht) 38%, rgba(4, 22, 16, .86) 70%, rgba(4, 22, 16, .78) 100%);
+}
+.szene { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--nacht); pointer-events: none; }
+.szene-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.szene-schleier { position: absolute; inset: 0; }
+.szene-ruhig .szene-schleier { background: var(--szene-schleier-ruhig); }
+.szene-warm .szene-schleier { background: var(--szene-schleier-warm); }
+.szene-dunkel .szene-schleier { background: var(--szene-schleier-dunkel); }
+.szene + main { position: relative; z-index: 1; }
+.startgruss img { position: relative; z-index: 1; }
+
+.szenen-karte {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+  background: var(--szene-flaeche); border: 1px solid var(--szene-rand); border-radius: var(--radius-panel); box-shadow: var(--szene-schatten);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.szenen-karte.waechst { flex: 1 1 0; min-height: 0; }
+/* Die Startseiten-Karte braucht etwas Platz für Rand und Innenabstand, damit alles weiter in die Bildschirmhöhe passt. */
+.home-karte .terrarium { --th: clamp(140px, calc(100dvh - 590px), 560px); }
+
+/* Lernansichten: Szene nur als ruhige, weichgezeichnete Stimmung. Lerninhalt hat Vorrang vor Dekoration. */
+:root {
+  --szene-schleier-lernen: linear-gradient(180deg, rgba(4, 22, 16, .78) 0%, rgba(4, 22, 16, .9) 100%);
+}
+.szene-lernen .szene-schleier { background: var(--szene-schleier-lernen); }
+.szene-lernen .szene-bild { filter: blur(6px) saturate(.8); transform: scale(1.05); }
+.szenen-karte.reihe { flex-direction: row; justify-content: space-between; }
+.szenen-karte.schmal { padding: var(--space-1) var(--space-3); gap: var(--space-1); }
+
+/* Pergament als Denkfläche: Die Frage steht auf der Tafel, sie ist das zentrale Element der Aufgabe. Antworten bleiben echte Knöpfe darunter. */
+/* Volle Bildschirmbreite: Die Tafel läuft randlos über den Seitenabstand hinaus (mittig in der Spalte), begrenzt nur durch Spaltenbreite und Höhe. */
+.pergament.fokus { width: min(100vw, var(--content-width), calc(44dvh * 1.09)); flex: none; }
+.pergament.fokus .pergament-inhalt { flex-direction: column; gap: var(--space-2); }
+.pergament-frage { margin: 0; max-width: 100%; text-align: center; font-weight: 800; font-size: clamp(1.05rem, 2.9dvh, 1.45rem); line-height: 1.25; color: var(--tinte); overflow-wrap: anywhere; }
+.pergament-frage.mit-bild { font-size: clamp(.9rem, 2.3dvh, 1.15rem); }
+/* Bilder auf der Tafel: ohne eigene Karte, passend zur Schreibfläche skaliert. */
+.pergament-inhalt .figuren, .pergament-inhalt .stellentafel, .pergament-inhalt .zahlbilder, .pergament-inhalt .satzkarte,
+.pergament-inhalt svg.strahl:not(.strahl-eingabe) { background: transparent; padding: 0; border: 0; box-shadow: none; max-width: 100%; }
+.pergament-inhalt .figuren, .pergament-inhalt .zahlbilder { gap: var(--space-2); }
+.pergament-inhalt .figuren .figur { height: clamp(44px, 8dvh, 72px); }
+.pergament-inhalt .figuren .figur:only-of-type { height: clamp(60px, 11dvh, 100px); }
+.pergament-inhalt .zahlbilder svg { height: clamp(50px, 9dvh, 80px); max-width: 100%; }
+.pergament-inhalt .satztext { font-size: 1.05rem; line-height: 1.6; text-align: center; }
+.pergament-inhalt .stellentafel { font-size: 1.4rem; }
+.pergament-inhalt .stellentafel th, .pergament-inhalt .stellentafel td { width: 60px; height: clamp(30px, 5dvh, 44px); }
+.aufgabe-kopf.mit-tafel { flex-direction: column; align-items: center; gap: var(--space-1-5); }
+.aufgabe-kopf.mit-tafel .vorlesen-box { flex-direction: row; gap: var(--space-3); }
+
+/* Aufgabenansicht: Die Tafel ist der Mittelpunkt, alles andere ordnet sich darum. Entwurf in docs/PLAN_AUFGABENANSICHT_LAYOUT.md. */
+:root {
+  /* Geschätzte feste Höhe aller Elemente außer der Tafel (Kopf, Schlange, Fortschritt, Werkzeuge, Eingabe, Abstände). */
+  --runde-feste-hoehe: 560px;
+}
+.runde-kopf .thema { flex: 1; min-width: 0; line-height: 1.15; }
+.fortschrittszeile .treppe { flex: 0 0 auto; }
+.fortschrittszeile .treppe-stufe { width: 10px; }
+.fortschrittszeile .live-balken { flex: 1; min-width: 0; }
+.runden-schlange { padding-block: var(--space-1); }
+.runden-schlange .schlange-bild.klein { height: clamp(48px, 8dvh, 90px); }
+/* Tafel: volle Breite, aber nicht höher als der Platz, der nach allen anderen Elementen übrig bleibt. */
+.pergament.fokus { width: min(100vw, var(--content-width), max(260px, calc((100dvh - var(--runde-feste-hoehe)) * 1.09))); }
+.denkimpuls-kosten { display: block; font-size: .7rem; font-weight: 700; line-height: 1.1; }
+.aufgabe-kopf.mit-tafel .vorlesen-box { flex-wrap: wrap; justify-content: center; }
+/* Kurze Bildschirme: Die Schlangenleiste erscheint nur noch, wenn die Schlange reagiert. Mehr Platz für die Tafel. */
+@media (max-height: 700px) {
+  .runde { --runde-feste-hoehe: 470px; }
+  .runden-schlange:not(.aktiv) { display: none; }
+}

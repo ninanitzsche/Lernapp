@@ -24,6 +24,7 @@ import { neueReaktion, spruch, startSpruch } from './reaktion.ts'
 import type { Reaktion } from './reaktion.ts'
 import { sprich, stoppe } from './stimme.ts'
 import { klang } from './klang.ts'
+import { Szene } from './Szene.tsx'
 
 interface Props {
   state: GameState
@@ -173,38 +174,45 @@ export function Round({ state, topic, quelle, schwer = false, fortsetzen, onFini
   const basisTask = !istWiederholung
 
   return (
+    <>
+    <Szene bild="wald" dichte="lernen" />
     <main className="runde">
-      <header className="runde-kopf">
+      <header className="runde-kopf szenen-karte reihe schmal">
         <button className="knopf klein" type="button" onClick={() => { setFrageVerlassen(true); sprich(abbruchText) }}>← Pause</button>
-        <Treppe stufen={aufgaben.map((t) => t.stufe)} index={index} />
+        <p className="thema">
+          {schwer ? '🧠 Knobelrunde: ' : ''}{TYPE_NAMES[task.type]}{istWiederholung ? ' (noch einmal)' : ''}
+          <Schuppen stufe={task.stufe} mitWort />
+        </p>
         <Muenzen n={kontostand(state)} />
         <TonKnopf />
       </header>
       <RundenSchlange state={state} reaktion={reaktion} ruheText={index === 0 && erklaerSchuppen ? spruch('schuppen') : startSpruch(index)} />
-      {!satt && (
-        <div className="live-balken" role="progressbar" aria-label="Futter in dieser Runde" aria-valuemin={0} aria-valuemax={100} aria-valuenow={anteil}>
-          <div className="balken">
-            <motion.div className="balken-fuellung live" initial={false} animate={{ width: `${anteil}%` }} transition={{ type: 'spring', stiffness: 140, damping: 16 }} />
+      <div className="fortschrittszeile szenen-karte reihe schmal">
+        <Treppe stufen={aufgaben.map((t) => t.stufe)} index={index} />
+        {!satt && (
+          <div className="live-balken" role="progressbar" aria-label="Futter in dieser Runde" aria-valuemin={0} aria-valuemax={100} aria-valuenow={anteil}>
+            <div className="balken">
+              <motion.div className="balken-fuellung live" initial={false} animate={{ width: `${anteil}%` }} transition={{ type: 'spring', stiffness: 140, damping: 16 }} />
+            </div>
+            <motion.span
+              key={gewonnen} className="live-futter" initial={{ scale: gewonnen > 0 ? 1.8 : 1, y: gewonnen > 0 ? -6 : 0 }} animate={{ scale: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 500, damping: 12 }}
+            >
+              <span aria-hidden="true">🐭</span> +{gewonnen}
+            </motion.span>
           </div>
-          <motion.span
-            key={gewonnen} className="live-futter" initial={{ scale: gewonnen > 0 ? 1.8 : 1, y: gewonnen > 0 ? -6 : 0 }} animate={{ scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 12 }}
-          >
-            <span aria-hidden="true">🐭</span> +{gewonnen}
-          </motion.span>
-        </div>
-      )}
-      <p className="thema">
-        {schwer ? '🧠 Knobelrunde: ' : ''}{TYPE_NAMES[task.type]}{istWiederholung ? ' (noch einmal)' : ''}
-        <Schuppen stufe={task.stufe} mitWort />
-      </p>
+        )}
+      </div>
 
       {ergebnis === null ? (
         <motion.div
           key={index} className="aufgabe-huelle"
           initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}
         >
-          <TaskView key={`${index}-${versuch}`} task={task} attempt={versuch} onSubmit={abgeben} />
+          <TaskView
+            key={`${index}-${versuch}`} task={task} attempt={versuch} onSubmit={abgeben}
+            onDenkimpuls={versuch === 1 && !denkimpuls ? () => { setDenkimpuls(true); sprich(`Denkimpuls: ${task.hint}`) } : undefined}
+          />
         </motion.div>
       ) : (
         <motion.div
@@ -232,11 +240,6 @@ export function Round({ state, topic, quelle, schwer = false, fortsetzen, onFini
           <button className="knopf gross" type="button" onClick={weiter} autoFocus>Weiter</button>
         </motion.div>
       )}
-      {ergebnis === null && versuch === 1 && !denkimpuls && (
-        <button className="knopf klein denkimpuls" type="button" onClick={() => { setDenkimpuls(true); sprich(`Denkimpuls: ${task.hint}`) }}>
-          <span aria-hidden="true">💡</span> Denkimpuls (weniger Futter)
-        </button>
-      )}
       {ergebnis === null && denkimpuls && <p className="hinweis" role="status"><span className="gluehbirne" aria-hidden="true">💡</span> Denkimpuls: {task.hint}</p>}
       {ergebnis === null && richtigerTipp && <p className="ermutigung">Fast! Versuche es noch einmal.</p>}
       <p className="sr-only" aria-live="polite">{reaktion?.text}</p>
@@ -263,5 +266,6 @@ export function Round({ state, topic, quelle, schwer = false, fortsetzen, onFini
         )}
       </AnimatePresence>
     </main>
+    </>
   )
 }
