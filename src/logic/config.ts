@@ -31,7 +31,12 @@ export const CONFIG = {
   /** Münze für die erste starke Knobelrunde. */
   ersteKnobelMuenze: 1,
   /**
-   * Kompetenzsterne je Lernfeld (Startwerte, noch nicht fachlich freigegeben). Stern n setzt Stern n minus 1 voraus.
+   * Kompetenzsterne je Lernfeld. Stern n setzt Stern n minus 1 voraus.
+   * Die Zahlenwerte entsprechen den am 09.12.2026 freigegebenen Kriterien für Deutsch/DEV
+   * (siehe docs/REWARD_SYSTEM.md, Abschnitt 4.1). WICHTIG: Diese Konfiguration wird derzeit
+   * global von allen Lernfeldern verwendet. Die fachliche Freigabe gilt ausschließlich für DEV
+   * und ist keine neue Freigabe dieser Kriterien für andere Lernfelder. Bestehende Startwerte
+   * anderer Lernfelder bleiben bis zu einer eigenen fachlichen Entscheidung unverändert.
    * Nachweis = Aufgabe im ersten Versuch richtig, mindestens auf `stufe`. `typen`: so viele Aufgabentypen des Lernfeldes ('alle' = jeder),
    * `treffer`: so viele Nachweise insgesamt, `runden`: aus so vielen verschiedenen Runden.
    */
