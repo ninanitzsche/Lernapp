@@ -105,3 +105,17 @@ test('Deutsch ist nicht in Mischrunden und trägt das Fach deutsch', () => {
   assert.equal(TOPIC_OF.DEV2, 'DEV')
   assert.equal(TOPIC_OF.DEV3, 'DEV')
 })
+
+
+test('DEV3: Satzzeichen bleiben außerhalb der auswählbaren Wortliste', () => {
+  for (const stufe of STUFEN) {
+    for (let seed = 1; seed <= SEEDS; seed++) {
+      const t = generateTask('DEV3', createRng(seed), stufe)
+      assert.equal(t.input.kind, 'woerter')
+      if (t.input.kind !== 'woerter') continue
+      assert.ok(t.input.woerter.every((wort) => !/[.!?]$/.test(wort)), 'Satzzeichen dürfen nicht Teil eines antippbaren Wortes sein')
+      assert.ok(t.input.answer >= 0 && t.input.answer < t.input.woerter.length)
+      assert.equal(t.input.woerter[t.input.answer], VERB_SAETZE.find((s) => s.woerter.join(' ') === t.input.woerter.join(' '))?.woerter[t.input.answer])
+    }
+  }
+})
