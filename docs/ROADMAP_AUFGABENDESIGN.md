@@ -545,4 +545,5 @@ ChatGPT übernimmt für den aktuellen Umfang die redaktionelle Vorprüfung der W
 |---|---|
 | 09.12.2026 | Erstfassung nach Abstimmung mit Nina. DEV1–DEV3, Mathe D1–D5, Sternkriterien, Prompt-Freigabe, Rollen, Branch-Schutz, Out-of-Scope und Abnahmeregeln festgehalten. |
 | 09.12.2026 | Sternkriterien DEV zusätzlich in `docs/REWARD_SYSTEM.md` und `docs/DEUTSCH_KONZEPT.md` als freigegeben dokumentiert. |
+| 09.12.2026 | EPIC-00-Bestandsaufnahme ergänzt: Mathe D1–D5, Assets/Designvorlagen, Regression-/Golden-Testbestand und Dateiabhängigkeiten geprüft; DEV-Kompetenztests ergänzt und `config.ts`-Kommentar präzisiert. Preview-Sichtprüfung und tatsächliche Testausführung bleiben offen; EPIC-00 daher noch nicht als abgeschlossen markiert. |
 
