@@ -172,7 +172,7 @@ Nina hat die folgenden fünf Kompetenzstufen am 09.12.2026 ausdrücklich freigeg
 - Die drei vorhandenen Typen DEV1–DEV3 sind die Grundlage für diese Kriterien.
 - Für weitere Deutsch-Lernfelder werden eigene fachliche Kriterien festgelegt; diese Tabelle wird nicht automatisch übertragen.
 
-Die fachliche Einstufung der Aufgaben in leicht, mittel und knifflig muss je Typ dokumentiert werden. Bei DEV1–DEV3 werden dafür klare, kindgerechte und eindeutige Inhaltsregeln verwendet. Die Kriterien sind freigegeben; die technische Übereinstimmung von `CONFIG.kompetenz` und den Nachweistests muss im Arbeitsplan noch separat geprüft werden.
+Die fachliche Einstufung der Aufgaben in leicht, mittel und knifflig muss je Typ dokumentiert werden. Bei DEV1–DEV3 werden dafür klare, kindgerechte und eindeutige Inhaltsregeln verwendet. Die Zahlenwerte in `CONFIG.kompetenz` wurden am 09.12.2026 per Quelltextabgleich geprüft und stimmen mit der Tabelle überein. Die Konfiguration ist derzeit global und gilt damit technisch für alle Lernfelder. Die fachliche Freigabe hier bezieht sich auf DEV; für andere oder künftige Lernfelder werden keine abweichenden Kriterien unterstellt. Automatisierte Tests und Laufzeitverhalten bleiben zu prüfen.
 
 ## 8. Vorgeschlagene Reihenfolge
 
