@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { GameState } from '../logic/game.ts'
 import { rueckblickZeilen, titelVon } from '../logic/rueckblick.ts'
 import { ART_SYMBOL } from './Haeutung.tsx'
-import { TOPICS, TOPIC_NAMES } from '../logic/tasks.ts'
+import { TOPIC_NAMES, lernfelderJeFach } from '../logic/tasks.ts'
 import { MAX_STERNE, fehltText, fortschritt } from '../logic/kompetenz.ts'
 import { pokalId } from '../logic/shop.ts'
 import { pokalBild } from './pokal.ts'
@@ -20,8 +20,11 @@ export function Wissensalbum({ state }: { state: GameState }) {
   return (
     <section className="wissensalbum" aria-label="Wissensalbum">
       <h3>Wissensalbum</h3>
+      {lernfelderJeFach().map(({ fach, topics }) => (
+      <div key={fach.id} className="fachgruppe">
+      <h4 className="fach-titel szenen-karte schmal">{fach.name}</h4>
       <ul className="album">
-        {TOPICS.map((t) => {
+        {topics.map((t) => {
           const sterne = state.sterneErreicht[t]
           const fertig = sterne >= MAX_STERNE
           const abschluss = state.meilensteine.find((m) => m.id === `lernfeld-${t}`)
@@ -43,6 +46,8 @@ export function Wissensalbum({ state }: { state: GameState }) {
           )
         })}
       </ul>
+      </div>
+      ))}
     </section>
   )
 }

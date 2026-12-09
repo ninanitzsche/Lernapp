@@ -1,6 +1,8 @@
 // Alle Spielwerte an einer Stelle (Spec Abschnitt 4). Startwerte, nach dem Praxistest anpassen.
 export const CONFIG = {
   roundLength: 10,
+  /** Anteil jeder gemischten Runde und Knobelrunde, der aus abgeschlossenen Lernfeldern (Wiederholung) kommt. Bei zehn Aufgaben sind das zwei. */
+  wiederholungsAnteil: 0.2,
   roundBonus: 5,
   foodRoundsPerDay: 3,
   maxRepeatsPerRound: 3,

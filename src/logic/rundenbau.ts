@@ -20,7 +20,8 @@ export interface Bauplan {
 
 export function baueAufgaben(p: Bauplan): Task[] {
   const rng = createRng(p.seed)
-  const typen = selectTypes(rng, p.skill, CONFIG.roundLength, p.topic)
+  // Buchaufgaben gibt es nur zu den abgeschlossenen Lernfeldern, deshalb zieht der Buchmodus aus der Wiederholung.
+  const typen = selectTypes(rng, p.skill, CONFIG.roundLength, p.topic, p.quelle === 'buch' ? 'wiederholung' : 'aktuell')
   const benutzt = new Set<string>()
   return typen.map((typ, position) => {
     const stufe = stufeFuerAufgabe(p.knobel, position, p.skill[typ], p.abgeschlosseneRunden)

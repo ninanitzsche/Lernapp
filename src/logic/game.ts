@@ -1,5 +1,5 @@
 import { CONFIG, STAGES } from './config.ts'
-import { TASK_TYPES, TOPIC_OF, TOPICS, MIX_TOPICS, jeLernfeld } from './tasks.ts'
+import { TASK_TYPES, TOPIC_OF, TOPICS, AKTUELLE_MIX_TOPICS, WIEDERHOLUNG_TOPICS, jeLernfeld } from './tasks.ts'
 import type { Stufe, TaskType, Topic } from './tasks.ts'
 import { futterFuer, futterFuerAntwort } from './belohnung.ts'
 import { istPokal } from './shop.ts'
@@ -133,9 +133,6 @@ export function updateSkill(level: number, outcome: Outcome, stufe: Stufe = 2): 
 
 const TYPES_OF_TOPIC: Record<Topic, TaskType[]> = jeLernfeld((topic) => TASK_TYPES.filter((t) => TOPIC_OF[t] === topic))
 
-/** Aufgabentypen der Lernfelder, die in gemischten Runden, Knobelrunden und im Buchmodus vorkommen. */
-const MIX_TYPES: TaskType[] = TASK_TYPES.filter((t) => MIX_TOPICS.includes(TOPIC_OF[t]))
-
 /** Altstände ohne gespeicherte Sterne: 0 bis 3 Sterne je Thema aus dem Lernstand. Neue Sterne laufen über `kompetenz.ts`. */
 export function topicStars(skill: Record<TaskType, number>, topic: Topic): 0 | 1 | 2 | 3 {
   const levels = TYPES_OF_TOPIC[topic].map((t) => skill[t])
@@ -148,20 +145,17 @@ export function topicStars(skill: Record<TaskType, number>, topic: Topic): 0 | 1
 
 // ---------- Aufgabenauswahl ----------
 
-/** Wählt `count` Aufgabentypen: ca. 60 % schwache (Stufe 0/1), 30 % mittlere (2), 10 % starke (3). */
-export function selectTypes(rng: Rng, skill: Record<TaskType, number>, count: number, topic?: Topic): TaskType[] {
-  const pool = topic ? TYPES_OF_TOPIC[topic] : [...MIX_TYPES]
+/** Zieht `count` Typen aus `pool`: zuerst je Pflicht-Lernfeld einen, den Rest nach 60/30/10 je Lernstand (schwach, mittel, stark). */
+function waehleTypen(rng: Rng, skill: Record<TaskType, number>, count: number, pool: TaskType[], pflicht: Topic[]): TaskType[] {
   const result: TaskType[] = []
-  if (!topic) {
-    for (const t of MIX_TOPICS) result.push(pick(rng, TYPES_OF_TOPIC[t]))
-  }
+  for (const t of pflicht) if (result.length < count) result.push(pick(rng, TYPES_OF_TOPIC[t]))
   const buckets = [
     { weight: 0.6, types: pool.filter((t) => skill[t] <= 1) },
     { weight: 0.3, types: pool.filter((t) => skill[t] === 2) },
     { weight: 0.1, types: pool.filter((t) => skill[t] >= 3) },
   ].filter((b) => b.types.length > 0)
   const total = buckets.reduce((s, b) => s + b.weight, 0)
-  while (result.length < count) {
+  while (result.length < count && buckets.length > 0) {
     let r = rng() * total
     let gewaehlt = buckets[buckets.length - 1]
     for (const b of buckets) {
@@ -169,6 +163,35 @@ export function selectTypes(rng: Rng, skill: Record<TaskType, number>, count: nu
       r -= b.weight
     }
     result.push(pick(rng, gewaehlt.types))
+  }
+  return result
+}
+
+function typenVon(topics: Topic[]): TaskType[] {
+  return TASK_TYPES.filter((t) => topics.includes(TOPIC_OF[t]))
+}
+
+/**
+ * Wählt `count` Aufgabentypen: ca. 60 % schwache (Stufe 0/1), 30 % mittlere (2), 10 % starke (3).
+ * Mit `topic`: nur Typen dieses Lernfelds. Ohne `topic`:
+ * - `modus` 'aktuell' (Hauptrunde, Knobelrunde): hauptsächlich aus den aktuellen Lernfeldern, ein Anteil `CONFIG.wiederholungsAnteil`
+ *   (bei zehn Aufgaben zwei) aus den abgeschlossenen. Gibt es keine abgeschlossenen, kommt alles aus den aktuellen.
+ * - `modus` 'wiederholung' (Buchmodus): nur aus den abgeschlossenen Lernfeldern, denn nur dazu gibt es Buchaufgaben.
+ */
+export function selectTypes(rng: Rng, skill: Record<TaskType, number>, count: number, topic?: Topic, modus: 'aktuell' | 'wiederholung' = 'aktuell'): TaskType[] {
+  let result: TaskType[]
+  if (topic) {
+    result = waehleTypen(rng, skill, count, TYPES_OF_TOPIC[topic], [])
+  } else if (modus === 'wiederholung') {
+    result = waehleTypen(rng, skill, count, typenVon(WIEDERHOLUNG_TOPICS), WIEDERHOLUNG_TOPICS)
+  } else if (WIEDERHOLUNG_TOPICS.length === 0) {
+    result = waehleTypen(rng, skill, count, typenVon(AKTUELLE_MIX_TOPICS), AKTUELLE_MIX_TOPICS)
+  } else {
+    const nWieder = Math.round(count * CONFIG.wiederholungsAnteil)
+    result = [
+      ...waehleTypen(rng, skill, count - nWieder, typenVon(AKTUELLE_MIX_TOPICS), AKTUELLE_MIX_TOPICS),
+      ...waehleTypen(rng, skill, nWieder, typenVon(WIEDERHOLUNG_TOPICS), []),
+    ]
   }
   // Reihenfolge mischen, aber die Typen bleiben erhalten
   for (let i = result.length - 1; i > 0; i--) {

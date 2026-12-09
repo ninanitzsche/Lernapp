@@ -8,7 +8,7 @@ export const DEUTSCH_KATALOG = {
   id: 'deutsch',
   name: 'Deutsch',
   lernfelder: [
-    { id: 'DEV', name: 'Verben', imMix: false },
+    { id: 'DEV', name: 'Verben', imMix: false, phase: 'aktuell' },
   ],
   typen: [
     { id: 'DEV1', lernfeld: 'DEV', name: 'Verb erkennen' },

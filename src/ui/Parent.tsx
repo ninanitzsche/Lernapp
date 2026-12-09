@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { TOPIC_NAMES, TOPICS, TASK_TYPES, TYPE_NAMES } from '../logic/tasks.ts'
+import { TOPIC_NAMES, TOPICS, TASK_TYPES, TYPE_NAMES, lernfelderJeFach } from '../logic/tasks.ts'
 import { TRANSPARENZPAPIER } from '../logic/coverage.ts'
 import { parseState, serializeState } from '../logic/game.ts'
 import { MAX_STERNE } from '../logic/kompetenz.ts'
@@ -93,17 +93,22 @@ export function Parent({ state, onChange, onReset, onClose }: Props) {
       <h2>Testbereitschaft</h2>
       <p className="klein-text">Das ist eine Schätzung aus den Daten der App und kein Testergebnis. Buch und Arbeitsheft bleiben maßgeblich.</p>
       {tageBis !== null && <p>{tageBis > 0 ? `Der Test ist in ${tageBis} ${tageBis === 1 ? 'Tag' : 'Tagen'}.` : tageBis === 0 ? 'Der Test ist heute.' : 'Das Testdatum liegt in der Vergangenheit.'}</p>}
-      <ul className="bereitschaft">
-        {TOPICS.map((t) => {
-          const b = themaBereitschaft(state.verlauf, t)
-          return (
-            <li key={t} className={`ampel ${b}`}>
-              <span>{TOPIC_NAMES[t]}</span>
-              <strong><span aria-hidden="true">{BEREITSCHAFT_SYMBOL[b]}</span> {BEREITSCHAFT_TEXT[b]}</strong>
-            </li>
-          )
-        })}
-      </ul>
+      {lernfelderJeFach().map(({ fach, topics }) => (
+        <div key={fach.id}>
+          <h3>{fach.name}</h3>
+          <ul className="bereitschaft">
+            {topics.map((t) => {
+              const b = themaBereitschaft(state.verlauf, t)
+              return (
+                <li key={t} className={`ampel ${b}`}>
+                  <span>{TOPIC_NAMES[t]}</span>
+                  <strong><span aria-hidden="true">{BEREITSCHAFT_SYMBOL[b]}</span> {BEREITSCHAFT_TEXT[b]}</strong>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
 
       <h2>Aufgabentypen</h2>
       <table className="tabelle">

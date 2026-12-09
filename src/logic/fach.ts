@@ -10,8 +10,12 @@ import type { Stufe, Task } from './tasks.ts'
 export interface FachKatalog {
   readonly id: string
   readonly name: string
-  /** `imMix`: Das Lernfeld taucht in gemischten Runden, Knobelrunden und im Buchmodus auf. */
-  readonly lernfelder: readonly { readonly id: string; readonly name: string; readonly imMix: boolean }[]
+  /**
+   * `imMix`: Das Lernfeld taucht in gemischten Runden, Knobelrunden und im Buchmodus auf.
+   * `phase`: `aktuell` steht im Mittelpunkt (Hauptrunde, Abschnitt "Jetzt dran"). `wiederholung` ist im Unterricht abgeschlossen,
+   * bleibt spielbar (Abschnitt "Schon geschafft", ein Teil jeder Mischrunde, Buchmodus). Sterne, Pokale und Münzen hängen nicht an der Phase.
+   */
+  readonly lernfelder: readonly { readonly id: string; readonly name: string; readonly imMix: boolean; readonly phase: 'aktuell' | 'wiederholung' }[]
   /** `lernfeld` muss die ID eines Lernfelds dieses Fachs sein (prüft `faecher.test.ts`). */
   readonly typen: readonly { readonly id: string; readonly lernfeld: string; readonly name: string }[]
 }
