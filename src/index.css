@@ -936,12 +936,15 @@ button,input,textarea,select,summary,[role="button"] { touch-action: manipulatio
 .figur .fig-verdeckt line { stroke: var(--color-deep-forest); stroke-width: 3; stroke-dasharray: 5 4; stroke-linecap: round; }
 .figur .fig-ecken circle { fill: var(--color-warm-gold); stroke: var(--color-deep-forest); stroke-width: 2; }
 .zaehl-ziel { cursor: pointer; outline: none; }
-.figur .zaehl-treffer { fill: transparent; stroke: transparent; stroke-width: 16; }
+.figur.zaehl-figur { height: clamp(112px, 24dvh, 160px); }
+.figur .zaehl-treffer-ecke { fill: transparent; pointer-events: all; }
+.figur .zaehl-treffer-seite { stroke: transparent; stroke-linecap: round; pointer-events: stroke; }
 .figur .zaehl-punkt { fill: var(--papier); stroke: var(--color-deep-forest); stroke-width: 3; }
 .figur .zaehl-punkt.markiert { fill: var(--color-warm-gold); }
 .figur .zaehl-seite.markiert { stroke: var(--color-warm-gold); stroke-width: 8; stroke-linecap: round; }
 .zaehl-ziel:focus-visible .zaehl-punkt { stroke-width: 5; }
-.zaehl-ziel:focus-visible .zaehl-treffer { stroke: var(--color-deep-forest); stroke-width: 3; stroke-dasharray: 3 3; }
+.zaehl-ziel:focus-visible .zaehl-treffer-ecke { stroke: var(--color-deep-forest); stroke-width: 3; stroke-dasharray: 3 3; }
+.zaehl-ziel:focus-visible .zaehl-treffer-seite { stroke: var(--color-deep-forest); stroke-width: 3; stroke-dasharray: 3 3; }
 .zaehl-stand { flex-basis: 100%; margin: 0; text-align: center; font-weight: 700; color: var(--tinte); }
 .figuren { display: flex; gap: var(--space-8); justify-content: center; align-items: center; flex-wrap: wrap; background: var(--papier); padding: var(--space-3-5) var(--space-5); border-radius: 20px; }
 .figurenkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-3-5); width: 100%; }
