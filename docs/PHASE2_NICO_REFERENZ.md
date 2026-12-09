@@ -222,3 +222,27 @@ Erst nach Freigabe der fünf neutralen Basen werden die sieben Emotionen abgelei
 Der Projektinhaber hat die zweite neutrale Nico-Konzeptiteration ausdrücklich freigegeben. Damit ist diese Konzeptfassung die verbindliche visuelle Richtung für die fünf Entwicklungsstufen.
 
 Die Freigabe gilt für den dargestellten Entwicklungsbogen und die gestalterische Richtung. Sie ist **keine** pauschale Freigabe der bestehenden App-Bilddateien oder eines einzelnen Produktionskandidaten. Vor der Integration müssen die fünf Stufen weiterhin als separate, freigestellte Einzelassets vorliegen und anhand der Produktionsregeln dieses Dokuments geprüft werden. Insbesondere bleiben die Ausrichtung der erwachsenen/legendären Form am unveränderten Logo sowie die technische und visuelle Einzelbildabnahme erforderlich.
+
+
+## 14. Visuelle Bestandsprüfung der tatsächlichen App-Dateien – 09.12.2026
+
+Die fünf in Abschnitt 2 genannten Standardbilder sowie das unveränderte Logo wurden direkt aus dem Arbeitsbranch visuell nebeneinander geprüft. Diese Prüfung dokumentiert den sichtbaren Ist-Zustand; sie ist keine Freigabe der Dateien als finale Produktionsassets.
+
+### Beobachtungen
+
+- **Baby:** Sehr kompakte, runde Silhouette, große grüne Augen, freundlicher Ausdruck und klar erkennbare Schuppenstruktur. Gute Arbeitsbasis für die jüngste Stufe.
+- **Kleinkind:** Gleiche grüne Augen- und Materialfamilie; Hals und Körper sind gegenüber dem Baby sichtbar gestreckt. Die Weiterentwicklung ist nachvollziehbar.
+- **Kind:** Die längere, aufgerichtete Haltung vermittelt mehr Eigenständigkeit. Die bernsteinfarbene Iris weicht jedoch deutlich von der grünen Augenfamilie der übrigen App-Stufen ab. Das ist die auffälligste Kontinuitätsabweichung und sollte vor der finalen Freigabe harmonisiert werden.
+- **Teenager:** Die lange, schlanke Silhouette ist klar reifer und weniger niedlich. Kopf und Augen wirken im Verhältnis zum Körper kleiner; die Pose und der Bildausschnitt unterscheiden sich deutlich von Baby, Kleinkind und Kind. Für die Familienfreigabe muss deshalb besonders die Kopf-/Augenidentität geprüft werden.
+- **Erwachsen / legendär:** Das App-Bild wirkt bereits reifer und kräftiger als die frühen Stufen. Gegenüber dem Logo fehlen aber noch dessen ikonisch breite, markante Kopf- und Augenpartie sowie die deutlichere Cobra-Anmutung. Das Logo bleibt die maßgebliche Identitätsreferenz; seine Schrift und fest integrierten Dekorationen werden nicht übernommen.
+- **Logo:** Es zeigt die stärkste und markanteste Ausprägung von Nicos erwachsener Identität: dunklere Smaragdflächen, leuchtende grüne Akzente, eine breite Kopfpartie und eine deutlich gefährlichere, aber souveräne Wirkung.
+
+### Konsequenzen für Paket A
+
+1. Baby und Kleinkind bleiben die bevorzugten Arbeitsbasen; kein unnötiges Redesign.
+2. Beim Kind wird die Iris-/Augenfarbe als gezielte Kontinuitätskorrektur priorisiert.
+3. Beim Teenager werden Kopfgröße, Augenpartie und Übergang zur erwachsenen Form gezielt geprüft; die schlanke Silhouette bleibt erhalten.
+4. Die erwachsene/legendäre App-Pose wird am Logo ausgerichtet und benötigt eine eigenständige Begleiterpose.
+5. Die fünf finalen Einzelreferenzen müssen in vergleichbarer Perspektive und Darstellungsgröße beurteilt werden. Die derzeitigen Bestandsbilder haben unterschiedliche Posen und Bildausschnitte; ein direkter Größenvergleich ist daher nur eingeschränkt aussagekräftig.
+
+**Status nach dieser Prüfung:** Der visuelle Bestandsvergleich ist durchgeführt. Keine der fünf vorhandenen App-Dateien wird dadurch als finales Produktionsasset freigegeben. Bestehende Dateien, Laufzeitreferenzen und das Original-Logo bleiben unverändert. Der nächste Freigabeschritt bleibt Gate A: fünf abgestimmte neutrale Einzelreferenzen.
