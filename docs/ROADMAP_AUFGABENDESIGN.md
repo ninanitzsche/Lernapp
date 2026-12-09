@@ -3,7 +3,7 @@
 > **Projekt:** Nico's Snake App  
 > **Arbeitsbranch:** `deutsch`  
 > **Stand:** 09.12.2026  
-> **Status:** DEV3 ist implementiert; technische Tests und visuelle Abnahme stehen noch aus  
+> **Status:** DEV3 ist implementiert; TypeScript-/Produktionsbuild erfolgreich; automatisierte Tests und visuelle Abnahme offen  
 > **Schutzregel:** `main` bleibt unangetastet. Kein Merge ohne ausdrückliche Freigabe von Nina.
 
 Diese Datei ist der verbindliche Aufgaben- und Anforderungs-Tracker für die Überarbeitung der Deutsch-Aufgaben DEV1–DEV3 und der Mathe-Aufgaben D1–D5. Sie hält fest, **was umgesetzt wird, was ausdrücklich nicht umgesetzt wird, wer wofür verantwortlich ist und woran die Abnahme erkennbar ist**.
@@ -189,7 +189,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
 - Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
 
-**Prüfstatus nach Implementierung:** Die DEV3-Komponente und die zugehörigen Styles sind auf `deutsch` geändert und committet. Eine laufende App/Preview wurde noch nicht visuell geprüft; ebenso wurden Tests, TypeScript und Build in dieser Umgebung nicht ausgeführt. Diese Punkte bleiben ausdrücklich offen.
+**Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente, Styles und ein zusätzlicher Datentest sind auf `deutsch` committet. Der Vercel-Preview-Build für Commit `dcfffabe` ist **READY**; damit sind TypeScript-Prüfung und Produktionsbuild erfolgreich. Die Preview ist unter https://lernapp-97dtdu96h-ninanitzsches-projects.vercel.app erreichbar. Die automatisierten Tests (`npm test`) wurden noch nicht ausgeführt. Eine visuelle Prüfung der laufenden App auf Smartphone sowie Tablet/Desktop steht ebenfalls noch aus. Deshalb ist DEV3 implementiert, aber noch nicht verifiziert oder abgeschlossen.
 
 **UX-Anforderungen:**
 
@@ -240,7 +240,9 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Inline-Verhalten für Wort, Leerraum, Satzzeichen, Umbruch und Auswahl definiert (siehe oben).
 - [x] Verhalten bei Tipp auf falsches Wort und richtiges Verb festlegen: Jeder Wort-Tipp wird sofort mit seinem vorhandenen Index über `onSubmit(index)` ausgewertet; die bestehende Rückmeldung und der zweite Versuch bleiben unverändert.
 - [x] Implementierung im vorhandenen Antwortmodell umsetzen; keine Mehrfachauswahl einführen. `WoerterSatz` rendert jetzt eine helle Satzkarte mit Inline-Wortbuttons; der abschließende Punkt ist nicht antippbarer Text.
-- [x] Einen zusätzlichen Datentest ergänzen, der sicherstellt, dass Satzzeichen nicht Teil der antippbaren Wortdaten sind und der Zielwortindex gültig bleibt. Die Ausführung der Tests ist noch offen.
+- [x] Einen zusätzlichen Datentest ergänzen, der sicherstellt, dass Satzzeichen nicht Teil der antippbaren Wortdaten sind und der Zielwortindex gültig bleibt.
+- [x] TypeScript-Prüfung und Vite-Produktionsbuild über Vercel Preview erfolgreich (Commit `dcfffabe`).
+- [ ] Automatisierte Tests (`npm test`) ausführen und Ergebnis dokumentieren.
 - [ ] Auf Smartphone visuell prüfen; Tablet/Desktop auf Layoutfehler prüfen.
 - [ ] Screenshots und Dokumentation aktualisieren.
 
