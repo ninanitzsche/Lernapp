@@ -197,12 +197,12 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 
 **Bestandsaufnahme (Codeprüfung, 09.12.2026):**
 
-- DEV1 verwendet das Bild-Visual mit Pergamenttafel und genau einem Verb als richtiger Antwort. Aktuell sind 19 der 20 freigegebenen Motive aktiv; „tanzen“ bleibt bis zu einem geeigneten Bild aus dem Pool.
-- DEV2 zeigt das Zielwort als kleingeschriebenen Text im Prompt und lässt die Schreibweise wählen. Auf Stufe 1 steht die Regelerklärung bereits im Prompt; zusätzlich gibt es bei Versuch 2 einen separaten Hinweis. Die Redundanz ist damit im Generator angelegt.
-- DEV3 liefert `input.kind: 'woerter'` mit genau einem korrekten Index. Die Antwortlogik unterstützt bereits die gewünschte Einzelauswahl.
-- Die UI rendert DEV3 derzeit als mehrere große Buttons in einer zentrierten, umbrechenden Flexbox (`.auswahl`). Das wirkt strukturell wie ein Button-Raster und nicht wie ein natürlicher Satz. In den Wortdaten sind Satzzeichen derzeit nicht als eigene Datenbestandteile enthalten; die UI ergänzt sie auch nicht.
-- Die Tests prüfen Generatoren, Satzlängen, Zielwortindex und Antwortlogik über Seeds. Es gibt bislang keine Tests für Inline-Layout, Satzzeichen oder responsive Umbrüche.
-- Die Wort- und Satzlisten sind weiterhin als Entwurf gekennzeichnet und noch nicht mit dem Jo-Jo-Unterrichtsmaterial abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
+- DEV1 nutzt das Visual bild mit Pergamenttafel. 19 von 20 freigegebenen Lernzielen sind aktiv bebildert; nur „tanzen“ fehlt als eindeutiges Motiv. Alle 31 gelieferten Bilddateien liegen im Repository. Die zwölf zurückgestellten Dateien sind bereits vorhanden; elf davon sind Zusatzvarianten, nicht fehlende Assets.
+- DEV2 rendert einen Satz mit Lücke über LueckenSatz und das Visual luecke. Die Aufgabenaufforderung ist neutral; die Regel steht im Tipp bei Versuch 2. Das Lösungsbild füllt die Lücke mit der korrekten Form.
+- DEV3 nutzt input.kind woerter und WoerterSatz: jedes Wort ist inline antippbar, genau ein Index ist korrekt, der Satzpunkt ist nicht antippbar. Nina hat die Darstellung visuell abgenommen.
+- Gemeinsame Darstellung und Eingabemuster sind in docs/AUFGABEN_DESIGNSYSTEM.md dokumentiert; die Code-Zuordnung steht dort.
+- Die automatisierten Tests prüfen Generatoren, Antwortlogik, Bildzuordnung, D1–D5 und die D2-Trefferflächen. Der aktuelle Lauf vom 09.12.2026: 233/233 bestanden; TypeScript und Vercel-Produktionsbuild für d98e61d erfolgreich.
+- Wort- und Satzlisten sind weiterhin redaktionelle Entwürfe und noch nicht mit der konkreten Jo-Jo-Ausgabe abgeglichen. Dieser Abgleich ist gemäß DEC-013 für den aktuellen Start nicht blockierend.
 
 **Prüfstatus nach Implementierung (09.12.2026):** Die DEV3-Komponente und Styles sind auf deutsch committet. Nina hat die Darstellung in ihrer Preview geprüft und mit „Super, fertig“ abgenommen. Die technische Pipeline ist im aktuellen Code-Stand zusätzlich durch 233/233 Tests, TypeScript und den READY-Vercel-Build für d98e61d belegt. DEV3 gilt aus Produktsicht als abgenommen. Eine separate Tablet/Desktop-Regression ist nicht dokumentiert und bleibt Teil der späteren Gesamt-QA.
 
@@ -318,7 +318,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Sechs Verben ergänzt, die nur über Bilder vorkommen (niesen, schwitzen, piepen, muhen, blöken, liegen); `VERBEN` bleibt die Hauptliste, `VERB_BILDER` bestimmt den DEV1-Pool.
 - [ ] Pergamenttafel nur in DEV1 verwendet; Einsatz in DEV2 und DEV3 offen (Fläche der Tafel ist schmal, langer Satz müsste auf Smartphone geprüft werden).
 - [ ] Smartphone-Sichtprüfung und Ladeverhalten prüfen (Bilder nur 302 Pixel breit, Wirkung auf hochauflösenden Displays offen).
-- [x] TypeScript (`tsc -b`) und Tests (`npm test`, 228 von 228) erfolgreich am 09.12.2026. Produktionsbuild (`vite build`) in der Sandbox nicht lauffähig, daher offen.
+- [x] TypeScript (`tsc -b`) und Tests (`npm test`, 233 von 233) erfolgreich am 09.12.2026. Vercel-Produktionsbuild für Code-Commit d98e61d war READY.
 
 **Abnahmekriterien:**
 
@@ -456,7 +456,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Designsystem-Regeln und Beispiele aktualisieren.
 - [x] Prüfen, welche Muster tatsächlich wiederverwendet werden und welche bewusst fachbezogen bleiben.
 - [x] Keine unnötige Abstraktion oder generische Komponentenarchitektur einführen.
-- [x] Dokumentation gegen den realen Code und die finalen Screens abgleichen.
+- [x] Dokumentation gegen den realen Code und die tatsächlich vorhandenen Komponenten abgleichen.
+- [ ] Finale Screenshots und visuelle Gesamt-QA sind separat in EPIC-06 offen.
 
 **Abnahmekriterien:**
 
