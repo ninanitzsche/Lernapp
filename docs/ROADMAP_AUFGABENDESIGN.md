@@ -245,7 +245,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - Richtig/falsch und der zweite Versuch bleiben in der bestehenden Rückmelde- und Hinweislogik. Diese Logik wird in diesem Arbeitspaket nicht neu erfunden.
 - Bei schmalen Viewports darf der Satz auf mehrere Zeilen umbrechen; einzelne Wörter dürfen nicht auseinandergerissen werden.
 
-**Abgrenzung:** Die UX-Spezifikation ist umgesetzt. Die finale Darstellung ist noch nicht visuell abgenommen; Preview-Prüfung und technische Checks bleiben offen.
+**Abgrenzung:** Die UX-Spezifikation ist umgesetzt und die Darstellung wurde von Nina visuell abgenommen. Tablet/Desktop-Regression bleibt Teil der übergreifenden QA.
 
 **Arbeitsschritte:**
 
@@ -258,7 +258,8 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 - [x] Einen zusätzlichen Datentest ergänzen, der sicherstellt, dass Satzzeichen nicht Teil der antippbaren Wortdaten sind und der Zielwortindex gültig bleibt.
 - [x] TypeScript-Prüfung und Vite-Produktionsbuild über Vercel Preview erfolgreich (Commit `dcfffabe`).
 - [x] Automatisierte Tests ausgeführt: Beim ersten Lauf war ein Designsystem-Test rot (`.wort-im-satz` nutzte `padding: 2px 3px`). Behoben mit `padding: 0 var(--space-1)`. Danach `npm test` 214 von 214 bestanden, `tsc -b` ohne Fehler (nicht-visuelle Prüfung).
-- [x] Smartphone-Darstellung von Nina visuell abgenommen.\n- [ ] Separate Tablet/Desktop-Regression im Rahmen der Gesamt-QA prüfen.
+- [x] Smartphone-Darstellung von Nina visuell abgenommen.
+- [ ] Separate Tablet/Desktop-Regression im Rahmen der Gesamt-QA prüfen.
 - [ ] Screenshots und Dokumentation aktualisieren.
 
 **Abnahmekriterien:**
@@ -332,7 +333,7 @@ Die Reihenfolge priorisiert zunächst die Satzinteraktion, danach die beiden wei
 **Status:** Implementiert. Die Lückensatz-Visualisierung, Satzkarte, unterstrichene Lücke und das gefüllte Lösungsbild sind im gemeinsamen Visual-Renderer eingebunden. Der bestehende ruhige Stil ist für das Lernziel ausreichend; keine zusätzliche Dekoration wird ohne sichtbaren Mehrwert ergänzt. Manuelle Sichtprüfung bleibt offen.
 
 **Priorität:** 3  
-**Status:** Implementiert (09.12.2026, Entwurf der Inhalte), nicht verifiziert: `npm test` und `tsc -b` erfolgreich, Produktionsbuild und Sichtprüfung auf Smartphone offen.  
+**Inhaltsstatus:** Satz- und Wortlisten bleiben ein redaktioneller Entwurf; die Implementierung ist vorhanden. 
 **Ziel:** Die bisherige isolierte Auswahl zur Groß-/Kleinschreibung wird als Satzlücke mit Antwortoptionen umgesetzt.  
 **Verantwortlich:** ChatGPT (Aufgaben- und UX-Konzept), Claude Code (Implementierung).
 
