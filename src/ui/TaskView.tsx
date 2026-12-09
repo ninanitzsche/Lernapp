@@ -181,8 +181,9 @@ function WoerterSatz({ woerter, onSubmit }: { woerter: string[]; onSubmit: (r: R
               aria-label={wort}
             >
               {wort}
-            </button>{' '}
+            </button>
           </span>
+          {index < woerter.length - 1 ? ' ' : null}
         ))}
         <span aria-hidden="true">.</span>
       </p>
