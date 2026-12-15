@@ -106,6 +106,18 @@ test('Lernfelder nach Fach gruppiert: Mathe mit A bis E, Deutsch mit Verben, jed
   const gruppen = lernfelderJeFach()
   assert.deepEqual(gruppen.map((g) => g.fach.id), ['mathe', 'deutsch'])
   assert.deepEqual(gruppen[0].topics, ['A', 'B', 'C', 'D', 'E'])
-  assert.deepEqual(gruppen[1].topics, ['DEV'])
+  assert.deepEqual(gruppen[1].topics, ['DEV', 'DEN', 'DEA'])
   assert.deepEqual(gruppen.flatMap((g) => g.topics), TOPICS)
+})
+
+
+test('Nomen und Artikel sind als eigene Deutsch-Übungsfelder registriert, ohne ungeprüfte Sternregeln', () => {
+  const deutsch = lernfelderJeFach().find((g) => g.fach.id === 'deutsch')!
+  assert.deepEqual(deutsch.topics, ['DEV', 'DEN', 'DEA'])
+  assert.equal(LERNFELDER.find((f) => f.id === 'DEN')?.sterneAktiv, false)
+  assert.equal(LERNFELDER.find((f) => f.id === 'DEA')?.sterneAktiv, false)
+  for (const typ of ['DEN1', 'DEN2', 'DEN3', 'DEA1', 'DEA2', 'DEA3'] as const) {
+    assert.ok(TASK_TYPES.includes(typ))
+    assert.ok(!MIX_TOPICS.includes(TOPIC_OF[typ]), `${typ} darf nicht in Mathe-Mischrunden auftauchen`)
+  }
 })
