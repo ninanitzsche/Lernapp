@@ -106,7 +106,7 @@ test('Rückblick wird aus gespeicherten Daten berechnet', () => {
 })
 
 test('Altstand ohne neue Felder lädt, Meilensteine werden ohne Münzen nachgetragen, Kontostand bleibt', () => {
-  const basis = { ...initialState('Alt'), totalFood: 120, rounds: { '2026-11-01': 12 }, sterneErreicht: { A: 2, B: 0, C: 0, D: 0, E: 0, DEV: 0 }, bonusMuenzen: 3 }
+  const basis = { ...initialState('Alt'), totalFood: 120, rounds: { '2026-11-01': 12 }, sterneErreicht: { A: 2, B: 0, C: 0, D: 0, E: 0, DEV: 0, DEN: 0, DEA: 0 }, bonusMuenzen: 3 }
   const alt = JSON.parse(serializeState(basis))
   delete alt.verlauf; delete alt.statistik; delete alt.meilensteine
   const neu = parseState(JSON.stringify(alt))
