@@ -293,7 +293,7 @@ Das passt zur Fach-Schicht aus Abschnitt 11: E wäre das erste Lernfeld, das als
 | 4 | Lernfeld E "Rechnen bis 100": Nina hat zugestimmt (09.12.2026). Offen: Ob die Klasse den Zehnerübergang schon übt. Umsetzung noch nicht gestartet. | Nina | Zehnerübergang-Aufgaben |
 | 5 | Erledigt (09.12.2026): Fach-Schicht freigegeben und umgesetzt, siehe Abschnitt 14 | Nina, Claude | |
 | 6 | Erledigt (09.12.2026): `deutsch` setzt auf `design/luminous-fantasy-adventure` auf (Merge, siehe Abschnitt 14). Offen bleibt, ob `deutsch` später in den Design-Branch übernommen wird. | Nina | Design und Lernfelder auf einem Stand |
-| 7 | Sterne-Kriterien Deutsch (DE-5), Pokalmotive (DE-10), App-Name (DE-8) | Nina, ChatGPT | später, Vorschläge liegen vor |
+| 7 | Sterne-Kriterien für Nomen (DEN) und Artikel (DEA), Pokalmotive (DE-10), App-Name (DE-8) | Nina, ChatGPT | Sterne für DEN/DEA bleiben bis zur Freigabe deaktiviert |
 | 8 | Bildmotive für "Was macht ...?" und Lesespur | ChatGPT (Creative Director) | Bildaufgaben. Ohne Bilder sind Wortkarten und Satzlücken möglich. |
 | 9 | Vorlesen für Deutsch: Test auf dem Gerät (Umlaute, Buchstaben) | Claude, Nina am Gerät | Vorlesen in Deutsch |
 | 10 | Münzbilanz beobachten und `REWARD_SYSTEM.md` ergänzen | Claude, Nina | Livegang von Deutsch |
@@ -352,3 +352,26 @@ Nina hat die Umsetzung beauftragt ("setze um") und als Umfang die Typen "Verb er
 **Änderung an bestehenden Tests (benannt):** Sieben Testdateien erwarteten genau die Lernfelder A bis D. Dort wurde nur `DEV: 0` bzw. `DEV: []` ergänzt, wie damals beim Lernfeld D (`f86145f`). Der Satz aus 11.3, die Mathe-Golden-Tests blieben unverändert, gilt deshalb nur für ihre Inhalte, nicht für die Form der Spielstandobjekte.
 
 **Nicht geprüft:** `vite build`, Sichtprüfung der Themenkarte mit zwei Fächern, Darstellung der antippbaren Wörter auf Smartphone, Tablet und Desktop, Verhalten der Sprachausgabe bei Umlauten.
+
+
+## 16. Ergänzung: spielbare Übungsfelder Nomen und Artikel (15.12.2026)
+
+Auf Wunsch von Nina wurden auf `main` zwei zusätzliche Deutsch-Lernfelder mit je drei Aufgabentypen ergänzt. Sie sind direkt über „Themen und Buch“ → „Deutsch“ → „Jetzt dran“ spielbar. Beide bleiben aus gemischten Runden ausgeschlossen (`imMix: false`).
+
+**Nomen (DEN)**
+
+- `DEN1` – Nomen zwischen Verben und anderen Wörtern erkennen (Auswahl).
+- `DEN2` – Das Nomen in einem kurzen Satz antippen.
+- `DEN3` – Die Großschreibung eines Nomens in einem Lückensatz anwenden.
+
+**Artikel (DEA)**
+
+- `DEA1` – Den bestimmten Artikel der/die/das zum Nomen auswählen.
+- `DEA2` – Den unbestimmten Artikel ein/eine auswählen.
+- `DEA3` – Im kurzen Zusammenhang vom unbestimmten zum bestimmten Artikel wechseln („Ein Hund kommt. Der Hund bleibt stehen.“).
+
+**Didaktische Grenzen:** Die Wortlisten sind eigene Beispieldaten, keine aus dem Lehrwerk übernommenen Aufgaben. Nomen werden mit ihrem grammatischen Artikel gelernt; das grammatische Geschlecht wird nicht aus dem biologischen Geschlecht abgeleitet. Es gibt keine unbestimmte Mehrzahl und noch keine Fälle oder Deklinationstabellen. Alle drei Schwierigkeitsstufen erzeugen Aufgaben mit denselben klaren Lernzielen und variierter Satz-/Auswahlkomplexität.
+
+**Belohnung:** DEN und DEA sind spielbare Übungsfelder, aber ihre Sternvergabe ist vorerst deaktiviert. Die freigegebenen DEV-Sternkriterien werden nicht übernommen. Es gibt für diese Felder daher noch keine Kompetenzsterne, Sternmünzen oder Pokale. Die Sternkriterien müssen separat fachlich festgelegt und in `REWARD_SYSTEM.md` freigegeben werden.
+
+**Technik:** Die vorhandenen Eingabearten `choice` und `woerter` sowie die vorhandene Lückendarstellung werden wiederverwendet; keine neue UI-Eingabeart wurde eingeführt. Neue Module: `src/logic/wortarten.ts` und `src/logic/wortarten.test.ts`. Die Tests prüfen Aufgaben in allen drei Schwierigkeitsstufen, eindeutige Auswahloptionen und die Zuordnung der Artikel.
