@@ -4,7 +4,7 @@ import type { Rng } from './rng.ts'
 import type { Stufe, Task } from './tasks.ts'
 
 type Wort = { wort: string; artikel: 'der' | 'die' | 'das' }
-const NOMEN: readonly Wort[] = [
+export const NOMEN: readonly Wort[] = [
   { wort: 'Hund', artikel: 'der' }, { wort: 'Ball', artikel: 'der' }, { wort: 'Baum', artikel: 'der' },
   { wort: 'Tisch', artikel: 'der' }, { wort: 'Vogel', artikel: 'der' }, { wort: 'Frosch', artikel: 'der' },
   { wort: 'Gecko', artikel: 'der' }, { wort: 'Korb', artikel: 'der' }, { wort: 'Stein', artikel: 'der' },
