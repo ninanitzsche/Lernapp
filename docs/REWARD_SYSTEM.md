@@ -127,6 +127,17 @@ Nina hat diese fünf Stufen am 09.12.2026 ausdrücklich freigegeben. Sie gelten 
 - Knifflige Aufgaben sind freiwilliger Bonus und für keinen Stern erforderlich.
 - Die Zahlenwerte in `src/logic/config.ts` wurden am 09.12.2026 per Quelltextabgleich geprüft und stimmen mit dieser Tabelle überein. `CONFIG.kompetenz` ist derzeit global und wird von allen Lernfeldern verwendet. Diese Freigabe dokumentiert die fachlichen Kriterien für DEV; sie ist keine neue Freigabe abweichender Kriterien für andere oder künftige Lernfelder. Eine spätere Differenzierung je Lernfeld benötigt eine eigene Produktentscheidung und eine passende technische Konfiguration. Automatisierte Tests und Laufzeitverhalten sind im Rahmen der Roadmap weiterhin zu prüfen.
 
+### 4.2 Freigegebene Ergänzungen für Deutsch (Entscheidung Nina, 15.12.2026)
+
+- **Weitere Lernfelder:** Nomen (DEN), Artikel (DEA) und Wortarten (DEW) mit je drei Aufgabentypen. Nina hat bestätigt, dass für sie dieselben fünf Sterne wie in 4.1 gelten (gleiche Tabelle, jeweils alle drei Typen). Die Wort- und Satzlisten sind Entwürfe und warten auf die fachliche Freigabe.
+- **Eigenes Tempo für das Fach Deutsch** (`CONFIG.fachTempo.deutsch`, gilt für DEV, DEN, DEA und DEW):
+  - Mittlere Aufgaben (Stufe 2) gibt es nach einer abgeschlossenen Runde und einem ersten Erfolg im Aufgabentyp (Mathe: nach drei Runden).
+  - Knifflige Aufgaben (Stufe 3) gibt es auch in normalen Runden, nach zwei abgeschlossenen Runden und Lernstand 2 im Aufgabentyp (Mathe: nur in der Knobelrunde).
+  - Eine normale Deutsch-Runde hat 2 leichte, 4 mittlere und 4 knifflige Aufgaben (Mathe: 4 leichte, 6 mittlere). Die Knobelrunde ist unverändert.
+- Futter richtet sich weiter nach der Schwierigkeit der einzelnen Aufgabe, knifflige Aufgaben geben also auch in normalen Deutsch-Runden mehr Futter.
+- Nachweise zählen für eine Sternstufe, wenn die Aufgabe mindestens so schwer war. Knifflige Treffer können also für Sterne zählen, sind aber nicht erforderlich: Alle Sterne sind mit mittleren Aufgaben erreichbar.
+- Mathe ist von diesen Änderungen nicht betroffen, die Mathe-Golden-Tests laufen unverändert.
+
 ## 5. Münzen – Terrarium-Währung
 
 - Münzen sind ausschließlich eine Spielwährung für Shop und Terrarium.
