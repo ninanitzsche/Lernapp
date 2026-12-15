@@ -21,7 +21,7 @@ import { reliktBereichSichtbar } from './logic/relikte.ts'
 import { MAX_STERNE, fehltText, fortschritt } from './logic/kompetenz.ts'
 import { Schuppen } from './ui/Schuppen.tsx'
 import { hoechsteStufe } from './logic/stufen.ts'
-import { TASK_TYPES, TOPIC_OF } from './logic/tasks.ts'
+import { TASK_TYPES, TOPIC_OF, LERNFELDER } from './logic/tasks.ts'
 import type { Stufe } from './logic/tasks.ts'
 import { Muenzen, Shop } from './ui/Shop.tsx'
 import { kontostand } from './logic/shop.ts'
@@ -192,7 +192,8 @@ function Seitenkopf({ titel, onClose }: { titel: string; onClose: () => void }) 
 /** Auf welcher Stufe das Kind in einem Thema gerade übt: die höchste freigeschaltete Stufe über die Typen des Themas. */
 function themenStufe(state: GameState, t: Topic): Stufe {
   const runden = Object.values(state.rounds).reduce((s, n) => s + n, 0)
-  return Math.max(...TASK_TYPES.filter((x) => TOPIC_OF[x] === t).map((x) => hoechsteStufe(state.skill[x], runden))) as Stufe
+  const fach = LERNFELDER.find((f) => f.id === t)?.fach
+  return Math.max(...TASK_TYPES.filter((x) => TOPIC_OF[x] === t).map((x) => hoechsteStufe(state.skill[x], runden, fach))) as Stufe
 }
 
 function AlbumAnsicht({ state, onClose }: { state: GameState; onClose: () => void }) {

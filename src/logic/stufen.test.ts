@@ -120,3 +120,20 @@ test('Leichte Aufgaben: gültig, lösbar, kleine Zahlen, Stufe gesetzt', () => {
     }
   }
 })
+
+test('Fach-Tempo: Deutsch schaltet nach einer Runde frei und hat nur zwei leichte Aufgaben, Mathe bleibt unverändert', () => {
+  assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i, 'deutsch')), [1, 1, 2, 2, 2, 2, 2, 2, 2, 2])
+  assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i, 'mathe')), [...CONFIG.rampeNormal])
+  assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i)), [...CONFIG.rampeNormal])
+  assert.equal(hoechsteStufe(1, 1, 'deutsch'), 2)
+  assert.equal(hoechsteStufe(1, 0, 'deutsch'), 1, 'ohne eine abgeschlossene Runde bleibt es leicht')
+  assert.equal(hoechsteStufe(0, 5, 'deutsch'), 1, 'ohne ersten Erfolg im Typ bleibt es leicht')
+  assert.equal(hoechsteStufe(1, 1, 'mathe'), 1)
+  assert.equal(hoechsteStufe(1, 1), 1)
+  assert.equal(stufeFuerAufgabe(false, 2, 1, 1, 'deutsch'), 2)
+  assert.equal(stufeFuerAufgabe(false, 2, 1, 1, 'mathe'), 1)
+})
+
+test('Fach-Tempo: Die Knobelrunde ist in jedem Fach gleich', () => {
+  for (let pos = 0; pos < 10; pos++) assert.equal(rampeFuer(true, pos, 'deutsch'), rampeFuer(true, pos))
+})

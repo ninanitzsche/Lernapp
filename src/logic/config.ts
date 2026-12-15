@@ -15,6 +15,14 @@ export const CONFIG = {
   leichtRunden: 3,
   /** Stufen der Aufgaben 1 bis 10 einer Runde. */
   rampeNormal: [1, 1, 1, 1, 2, 2, 2, 2, 2, 2],
+  /**
+   * Eigenes Tempo je Fach (Wunsch Nina, 15.12.2026): Deutsch kommt schneller zu mittleren Aufgaben.
+   * Gilt für die normale Runde, die Knobelrunde bleibt gleich. Fächer ohne Eintrag nutzen `leichtRunden` und `rampeNormal`.
+   * Mathe hat bewusst keinen Eintrag, sein Verhalten bleibt unverändert.
+   */
+  fachTempo: {
+    deutsch: { leichtRunden: 1, rampeNormal: [1, 1, 2, 2, 2, 2, 2, 2, 2, 2] },
+  } as Readonly<Record<string, { readonly leichtRunden: number; readonly rampeNormal: readonly number[] }>>,
   rampeKnobel: [2, 2, 3, 3, 3, 3, 3, 3, 3, 3],
   /** Futter je Stufe (Index 0 ist Stufe 1). */
   futterErsterVersuch: [2, 2, 5],

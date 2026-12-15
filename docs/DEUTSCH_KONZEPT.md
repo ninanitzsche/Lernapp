@@ -377,3 +377,40 @@ Nina hat die Fach-Schicht freigegeben ("passt") und verlangt, auf `design/lumino
 - Die fünf Sternkriterien für DEV sind freigegeben und durch Tests gegen die Konfiguration abgesichert. Sie gelten nicht automatisch für andere Lernfelder.
 - Automatisierter Stand vom 09.12.2026: npm test 233/233 bestanden, tsc -b erfolgreich; der Vercel-Preview-Build für den aktuellen Code-Stand war READY. Diese Prüfungen ersetzen keine manuelle Sichtprüfung der noch offenen Typen.
 
+
+## 16. Lernfelder Nomen, Artikel und Wortarten (Entwurf, 15.12.2026)
+
+Auslöser: Ninas Wunsch, dass "Was sind Nomen", "Was sind Verben" und "Was sind bestimmte und unbestimmte Artikel" in den Deutschteil kommen, im gleichen Stil und mit Spaß. Nachträglich kamen Wahr-oder-falsch-Aussagen und das Einordnen einzelner Wörter in Nomen, Verb oder Adjektiv dazu. Verben (DEV) gab es schon. Branch `deutsch`, Stand nicht committet, nicht gepusht.
+
+**Neue Lernfelder** (alle `imMix: false`, nur über die Themenkarte, DE-3), je genau drei Aufgabentypen, damit die Sternlogik wie bei DEV greift:
+
+| Lernfeld | Typ | Aufgabe |
+|---|---|---|
+| DEN Nomen | DEN1 | Nomen unter Verben und kleinen Wörtern wählen |
+| | DEN2 | Nomen im Satz antippen (Eingabeart `woerter`) |
+| | DEN3 | Welches Nomen ist ein Tier, eine Pflanze, ein Ding oder ein Mensch? Alle Optionen sind Nomen, die Großschreibung hilft nicht |
+| DEA Artikel | DEA1 | der, die oder das? |
+| | DEA2 | ein oder eine? (unbestimmter Artikel) |
+| | DEA3 | Artikel im Satz antippen. Leicht: ein Artikel im Satz. Ab mittel: der bestimmte oder der unbestimmte Artikel von zweien |
+| DEW Wortarten | DEW1 | Einzelnes Wort: Nomen, Verb oder Adjektiv? |
+| | DEW2 | Wahr oder falsch. Leicht und mittel: Aussage über ein Wort. Knifflig: Regel-Aussage |
+| | DEW3 | Nomen, Verb oder Adjektiv im Satz antippen |
+
+**Dateien:** `nomenDaten.ts`, `nomen.ts`, `artikelDaten.ts`, `artikel.ts`, `wortartenDaten.ts`, `wortarten.ts`, `faecher/deutsch.ts`, Elterntipps in `lernstand.ts`, Tests in `nomenArtikel.test.ts`. Neue Eingabearten oder Oberflächen gibt es nicht, es werden `choice` und `woerter` genutzt. Die Tipps nach dem ersten Fehlversuch sind im Schlangenton gehalten, bei DEN1 gibt es drei Varianten.
+
+**Fachliche Leitplanken:** Nur Nominativ (keine Formen wie den, dem, einen). Kein "Das ist ..." (dort ist "Das" ein Fürwort). Sätze haben je Aufgabe genau eine richtige Antwort und keine Eigennamen. Bei DEN3 sind falsche Kategorien eingeschränkt, damit es nie zwei vertretbare Antworten gibt (Mensch und Tier, Baum und Ding kommen nicht zusammen vor). Das Geschlecht der Nomen folgt dem Duden.
+
+**Abweichungen von bisherigen Entscheidungen, die Nina bestätigen muss:**
+
+1. **Adjektive** waren bisher bewusst nicht im Umfang (Q-011, offen). Auf Ninas Wunsch sind sie jetzt in DEW. Sie sind außerhalb von DEW nicht verwendet.
+2. **Sternkriterien:** DE-5 gilt ausdrücklich nur für DEV. `CONFIG.kompetenz` ist technisch global, die neuen Lernfelder bekommen also dieselben fünf Stufen (Tabelle in Abschnitt 7), weil jedes genau drei Typen hat. Das ist ein Vorschlag und **nicht freigegeben**. Nina muss die Tabelle für DEN, DEA und DEW bestätigen oder ändern.
+3. **Münzen (DE-4):** Drei weitere Lernfelder mit je fünf Sternen bringen bis zu 15 Münzen zusätzlich. Das ist im Praxistest zu beobachten.
+4. DEN3 (Tier, Pflanze, Ding, Mensch) ist ein Vorschlag und steht nicht im Rahmenlehrplan-Auszug aus Abschnitt 2.
+
+**Geprüft (ausgeführt, 15.12.2026):** `npm test` 254 von 254 bestanden (vorher 241), `tsc -b` ohne Fehler. Sieben bestehende Testdateien erwarteten genau die bisherigen Lernfelder. Dort wurden nur `DEN`, `DEA` und `DEW` ergänzt, wie damals bei D und E.
+
+**Nicht geprüft:** `vite build`, Sichtprüfung der Themenkarte mit vier Deutsch-Lernfeldern auf Smartphone, Tablet und Desktop, Vorlesen bei Umlauten, Abgleich mit Jo-Jo. Die Wort- und Satzlisten sind Entwürfe und warten auf Ninas fachliche Freigabe. Pokalmotive je Lernfeld (DE-10) fehlen weiterhin, es gilt der Platzhalter.
+
+**Tempo (Wunsch Nina, 15.12.2026: "schneller zu schweren Aufgaben"):** Für alle Deutsch-Lernfelder (DEV, DEN, DEA, DEW) gilt ein eigenes Tempo in `CONFIG.fachTempo`. Stufe 2 wird nach einer abgeschlossenen Runde und einem ersten Erfolg im Typ freigeschaltet (Mathe: nach drei Runden). Die normale Runde hat zwei leichte und acht mittlere Aufgaben (Mathe: vier und sechs). Die Knobelrunde, die Sternkriterien (Abschnitt 7) und Mathe bleiben unverändert, die Mathe-Golden-Tests laufen unverändert grün. Das ändert die Freischaltung von DEV und muss in `REWARD_SYSTEM.md` nachgeführt werden, sobald Nina das bestätigt hat.
+
+**Geprüft (15.12.2026):** `npm test` 256 von 256, `tsc -b` ohne Fehler. Zwei neue Tests in `stufen.test.ts`.

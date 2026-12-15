@@ -78,6 +78,15 @@ export const TIPPS: Record<TaskType, string> = {
   DEV1: 'Fragt beim Vorlesen: Welches Wort sagt, was jemand tut? Sammelt gemeinsam Verben wie laufen, lachen oder essen.',
   DEV2: 'Schreibt Verben und Nomen auf Zettel und sortiert sie: Verben klein, Nomen groß. Fragt: Kann man es tun, oder ist es ein Ding?',
   DEV3: 'Lest einen kurzen Satz aus dem Lieblingsbuch und tippt gemeinsam mit dem Finger auf das Wort, das sagt, was jemand tut.',
+  DEN1: 'Geht durchs Zimmer und nennt alles, was ihr seht: Tisch, Lampe, Teddy. Das sind Nomen. Schreibt drei davon groß auf einen Zettel.',
+  DEN2: 'Lest einen kurzen Satz und tippt auf das Wort, das ein Ding, ein Tier oder einen Menschen benennt.',
+  DEN3: 'Spielt Sortieren: Nennt ein Nomen und lasst raten, ob es ein Tier, eine Pflanze, ein Ding oder ein Mensch ist.',
+  DEA1: 'Sagt beim Aufräumen zu jedem Ding den Artikel: der Löffel, die Tasse, das Messer. Klingt es komisch, probiert einen anderen.',
+  DEA2: 'Verwandelt zusammen: der Löffel wird zu ein Löffel, die Tasse zu eine Tasse, das Messer zu ein Messer.',
+  DEA3: 'Sucht in einem Kinderbuch auf einer Seite alle Artikel: der, die, das, ein, eine. Wer findet die meisten?',
+  DEW1: 'Nennt ein Wort und lasst raten: Nomen, Verb oder Adjektiv? Tipp: Nomen sind Namen, Verben sind Tun-Wörter, Adjektive sagen, wie etwas ist.',
+  DEW2: 'Denkt euch gemeinsam Aussagen aus wie "Ein Gecko ist ein Verb" und lasst entscheiden, ob sie wahr oder falsch sind.',
+  DEW3: 'Nehmt einen Satz und malt das Nomen rot, das Verb blau und das Adjektiv grün an.',
 }
 
 export interface Empfehlung {

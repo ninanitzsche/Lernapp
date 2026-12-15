@@ -102,10 +102,10 @@ test('Mathe-IDs sind eingefroren, weil sie in gespeicherten Spielständen stehen
   assert.equal(TYPE_NAMES.C4, 'Nachbarzehner')
 })
 
-test('Lernfelder nach Fach gruppiert: Mathe mit A bis E, Deutsch mit Verben, jedes Lernfeld genau einmal', () => {
+test('Lernfelder nach Fach gruppiert: Mathe mit A bis E, Deutsch mit Verben, Nomen, Artikel und Wortarten, jedes Lernfeld genau einmal', () => {
   const gruppen = lernfelderJeFach()
   assert.deepEqual(gruppen.map((g) => g.fach.id), ['mathe', 'deutsch'])
   assert.deepEqual(gruppen[0].topics, ['A', 'B', 'C', 'D', 'E'])
-  assert.deepEqual(gruppen[1].topics, ['DEV'])
+  assert.deepEqual(gruppen[1].topics, ['DEV', 'DEN', 'DEA', 'DEW'])
   assert.deepEqual(gruppen.flatMap((g) => g.topics), TOPICS)
 })
