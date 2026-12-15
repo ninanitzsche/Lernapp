@@ -88,7 +88,7 @@ test('Fortschritt zum nächsten Stern beruht auf gespeicherten Nachweisen', () =
 
 test('Gespeicherte Nachweise werden geprüft, Fremdes fällt weg', () => {
   const ok = parseNachweise({ A: [{ r: 2, t: 'A1', s: 2 }, { r: 'x', t: 'A1', s: 2 }, { r: 1, t: 'B1', s: 2 }, { r: 1, t: 'A2', s: 7 }], B: 'kaputt' })
-  assert.deepEqual(ok, { A: [{ r: 2, t: 'A1', s: 2 }], B: [], C: [], D: [], E: [], DEV: [] })
+  assert.deepEqual(ok, { A: [{ r: 2, t: 'A1', s: 2 }], B: [], C: [], D: [], E: [], DEV: [], DEN: [], DEA: [] })
   assert.deepEqual(parseNachweise(null), leereNachweise())
 })
 
@@ -136,4 +136,15 @@ test('DEV: fünf Sterne werden mit freigegebenen Kriterien nur nacheinander verg
 
   const mittel: Nachweis[] = Array.from({ length: 14 }, (_, i) => ({ r: 1 + (i % 6), t: typ[i % typ.length], s: 2 as Stufe }))
   assert.equal(sterneNach(0, mittel, 'DEV'), 5, '14 mittlere Nachweise über sechs Runden und alle drei Typen erfüllen alle Sterne')
+})
+
+
+test('Nomen und Artikel bleiben spielbar, vergeben aber keine ungeprüften Kompetenzsterne', () => {
+  for (const topic of ['DEN', 'DEA'] as const) {
+    const typen = typenDesFeldes(topic)
+    const nachweise: Nachweis[] = Array.from({ length: 30 }, (_, i) => ({ r: 1 + (i % 6), t: typen[i % typen.length], s: 3 }))
+    assert.equal(sternErbracht(nachweise, topic, 1), false)
+    assert.equal(sterneNach(0, nachweise, topic), 0)
+    assert.equal(fortschritt(0, nachweise, topic), null)
+  }
 })
