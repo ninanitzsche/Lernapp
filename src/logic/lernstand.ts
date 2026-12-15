@@ -78,6 +78,12 @@ export const TIPPS: Record<TaskType, string> = {
   DEV1: 'Fragt beim Vorlesen: Welches Wort sagt, was jemand tut? Sammelt gemeinsam Verben wie laufen, lachen oder essen.',
   DEV2: 'Schreibt Verben und Nomen auf Zettel und sortiert sie: Verben klein, Nomen groß. Fragt: Kann man es tun, oder ist es ein Ding?',
   DEV3: 'Lest einen kurzen Satz aus dem Lieblingsbuch und tippt gemeinsam mit dem Finger auf das Wort, das sagt, was jemand tut.',
+  DEN1: 'Sammelt Wörter für Menschen, Tiere, Pflanzen und Dinge. Sortiert sie von Wörtern, die sagen, was jemand tut.',
+  DEN2: 'Lest einen kurzen Satz und sucht das Wort, das eine Person, ein Tier oder eine Sache benennt.',
+  DEN3: 'Schreibt einen Satz auf und markiert die Namenwörter. Prüft, ob sie mit einem Großbuchstaben beginnen.',
+  DEA1: 'Sprecht Nomen immer mit ihrem Begleiter: der Hund, die Katze, das Buch. So prägt sich der bestimmte Artikel ein.',
+  DEA2: 'Übt mit Gegenständen: ein Ball, eine Tasche, ein Buch. Fragt: Heißt es ein oder eine?',
+  DEA3: 'Erzählt eine Mini-Geschichte: Ein Hund kommt. Der Hund bellt. Sprecht darüber, warum es zuerst ein und dann der heißt.',
 }
 
 export interface Empfehlung {
