@@ -26,14 +26,27 @@ function ziehWort(rng: Rng, stufe: Stufe): { wort: string; art: Wortart } {
   return { wort: pick(rng, LISTEN[art]), art }
 }
 
-// DEW1: Ein einzelnes Wort einordnen. Die Optionen sind immer alle drei Wortarten.
+// DEW1: Ein Wort einordnen. Der Tipp zeigt alle drei Wortarten, der Aufgabentext verrät nichts.
+// Stufe 1 und 2: ein einzelnes Wort. Stufe 3: ein Wort in einem Satz, das Kind muss es selbst zuordnen (auch gebeugte Formen wie "hungrige").
 export function genDEW1(rng: Rng, stufe: Stufe = 2): Task {
-  const { wort, art } = ziehWort(rng, stufe)
   const optionen = ARTEN.map((a) => WORTART_NAME[a])
+  const alle = `${TIPP.nomen} ${TIPP.verb} ${TIPP.adjektiv}`
+  if (stufe === 3) {
+    const satz = pick(rng, WORTART_SAETZE)
+    const art = pick(rng, ARTEN)
+    const wort = satz.woerter[satz[art]]
+    return make('DEW1', {
+      prompt: `Was ist das Wort "${wort}" im Satz "${satz.woerter.join(' ')}."?`,
+      input: { kind: 'choice', options: optionen, answer: ARTEN.indexOf(art) },
+      hint: alle,
+      solution: `"${wort}" ist ${WORTART_MIT_ARTIKEL[art]}. ${TIPP[art]}`,
+    })
+  }
+  const { wort, art } = ziehWort(rng, stufe)
   return make('DEW1', {
     prompt: `Was ist das Wort "${wort}"?`,
     input: { kind: 'choice', options: optionen, answer: ARTEN.indexOf(art) },
-    hint: `${TIPP.nomen} ${TIPP.verb} ${TIPP.adjektiv}`,
+    hint: alle,
     solution: `"${wort}" ist ${WORTART_MIT_ARTIKEL[art]}. ${TIPP[art]}`,
   })
 }

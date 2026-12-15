@@ -1,5 +1,5 @@
 // Inhalte für das Lernfeld Nomen (Fach Deutsch, Lernfeld DEN). Eigene Wörter und Sätze, nicht aus dem Lehrwerk übernommen.
-// STATUS: ENTWURF. Die Listen sind noch nicht von Nina fachlich freigegeben (docs/DEUTSCH_KONZEPT.md, Abschnitt 16).
+// STATUS: fachlich freigegeben von Nina am 15.12.2026 (docs/DEUTSCH_KONZEPT.md, Abschnitt 16). Änderungen an den Listen brauchen ihre Freigabe.
 // Inhalte stehen als Daten hier und nicht in den Generatoren, damit Seeds, Golden-Tests und Pausenstand stabil bleiben.
 
 /** Wofür ein Nomen steht. "Mensch" statt "Person", weil Kinder das Wort so kennen. */

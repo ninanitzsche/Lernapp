@@ -1,5 +1,5 @@
 // Inhalte für das Lernfeld Artikel (Fach Deutsch, Lernfeld DEA): bestimmter Artikel (der, die, das) und unbestimmter Artikel (ein, eine).
-// STATUS: ENTWURF. Die Listen sind noch nicht von Nina fachlich freigegeben (docs/DEUTSCH_KONZEPT.md, Abschnitt 16).
+// STATUS: fachlich freigegeben von Nina am 15.12.2026 (docs/DEUTSCH_KONZEPT.md, Abschnitt 16). Änderungen an den Listen brauchen ihre Freigabe.
 // Nur der Nominativ. Formen wie "den", "dem", "einen" und "einem" kommen nicht vor, sie gehören zu den Fällen und sind nicht Teil des Plans für Klasse 2.
 
 export type Genus = 'der' | 'die' | 'das'

@@ -1,5 +1,5 @@
 // Inhalte für das Lernfeld Wortarten (Fach Deutsch, Lernfeld DEW): Nomen, Verb, Adjektiv.
-// STATUS: ENTWURF. Die Listen sind noch nicht von Nina fachlich freigegeben (docs/DEUTSCH_KONZEPT.md, Abschnitt 16).
+// STATUS: fachlich freigegeben von Nina am 15.12.2026 (docs/DEUTSCH_KONZEPT.md, Abschnitt 16). Änderungen an den Listen brauchen ihre Freigabe.
 // Adjektive sind neu (Wunsch Nina, 15.12.2026). Sie waren bisher bewusst nicht im Umfang (Q-011).
 
 export type Wortart = 'nomen' | 'verb' | 'adjektiv'

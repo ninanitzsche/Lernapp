@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { checkAnswer, TYPE_NAMES } from '../logic/tasks.ts'
+import { checkAnswer, LERNFELDER, TOPIC_NAMES, TYPE_NAMES } from '../logic/tasks.ts'
 import type { Response, Task, Topic } from '../logic/tasks.ts'
 import { CONFIG } from '../logic/config.ts'
 import { baueAufgaben } from '../logic/rundenbau.ts'
@@ -180,7 +180,7 @@ export function Round({ state, topic, quelle, schwer = false, fortsetzen, onFini
       <header className="runde-kopf szenen-karte reihe schmal">
         <button className="knopf klein" type="button" onClick={() => { setFrageVerlassen(true); sprich(abbruchText) }}>← Pause</button>
         <p className="thema">
-          {schwer ? '🧠 Knobelrunde: ' : ''}{TYPE_NAMES[task.type]}{istWiederholung ? ' (noch einmal)' : ''}
+          {schwer ? '🧠 Knobelrunde: ' : ''}{LERNFELDER.find((f) => f.id === task.topic)?.fach === 'deutsch' ? <strong>{TOPIC_NAMES[task.topic]}: </strong> : null}{TYPE_NAMES[task.type]}{istWiederholung ? ' (noch einmal)' : ''}
           <Schuppen stufe={task.stufe} mitWort />
         </p>
         <Muenzen n={kontostand(state)} />

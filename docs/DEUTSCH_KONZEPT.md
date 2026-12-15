@@ -418,3 +418,10 @@ Auslöser: Ninas Wunsch, dass "Was sind Nomen", "Was sind Verben" und "Was sind 
 **Tempo, Ergänzung (Nina, 15.12.2026: "nur schneller die schweren Aufgaben"):** Deutsch stellt knifflige Aufgaben (Stufe 3) jetzt auch in normalen Runden, nicht nur in der Knobelrunde. Bedingung: mindestens zwei abgeschlossene Runden und Lernstand 2 im Aufgabentyp, also schon ein erster Treffer bei einer mittleren Aufgabe. Die normale Deutsch-Runde läuft dann 2 leicht, 4 mittel, 4 knifflig (`CONFIG.fachTempo.deutsch`). Mathe bekommt in normalen Runden weiterhin nie knifflige Aufgaben. Knifflige Aufgaben geben mehr Futter (Stufe 3: 5 statt 2 beim ersten Versuch) und zählen für die Sterne, weil Nachweise "mindestens auf Stufe" gelten. Das berührt `REWARD_SYSTEM.md` (Knobelrunde als bewusste Wahl) und ist von Nina zu bestätigen. `npm test` 257 von 257, `tsc -b` ohne Fehler.
 
 **Bestätigt (Nina, 15.12.2026):** Sternkriterien für DEN, DEA und DEW (gleiche Tabelle wie DEV), das schnellere Tempo und die knifflige Stufe in normalen Runden. Eingetragen in `REWARD_SYSTEM.md`, Abschnitt 4.2. Offen bleiben die fachliche Freigabe der Wort- und Satzlisten, Sichtprüfung, `vite build` und die Pokalmotive.
+
+**Fachliche Freigabe (Nina, 15.12.2026):** Die Wort- und Satzlisten für DEN, DEA und DEW sind fachlich freigegeben. Die Verben-Listen (`verbenDaten.ts`) waren nicht Gegenstand dieser Freigabe und gelten weiter als Entwurf, bis Nina sie ausdrücklich bestätigt.
+
+**Fokus auf die Wortart (Nina, 15.12.2026: "er sagt: das ist zu leicht", "gehört das gerade zu Nomen oder Verben?", "er soll das selbst zuordnen"):**
+
+1. Die Kopfzeile der Runde zeigt bei Deutsch-Aufgaben jetzt das Lernfeld fett vor dem Aufgabentyp, zum Beispiel "**Nomen:** Nomen im Satz finden". Nur Text in der bestehenden Kopfzeile (`Round.tsx`), keine neue Oberfläche. Mathe ist unverändert. Das Design ist Sache des Creative Directors und sollte von ChatGPT noch gesichtet werden.
+2. Selbst zuordnen muss das Kind im Lernfeld Wortarten (DEW), dort verrät nichts die Wortart. Neu: DEW1 knifflig ordnet ein Wort **in einem Satz** zu (auch gebeugte Formen wie "hungrige").

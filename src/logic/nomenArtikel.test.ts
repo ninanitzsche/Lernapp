@@ -141,13 +141,20 @@ test('Daten Wortarten: Adjektive klein und frei von Doppelten, Sätze haben die 
   assert.ok(REGELN.some((r) => r.wahr) && REGELN.some((r) => !r.wahr))
 })
 
-test('DEW1: Die richtige Wortart passt zum Wort, Adjektive erst ab Stufe 2', () => {
+test('DEW1: Die richtige Wortart passt zum Wort, Adjektive erst ab Stufe 2, Stufe 3 ordnet ein Wort im Satz zu', () => {
   const gesehen = new Set<string>()
   for (const stufe of STUFEN) for (let seed = 1; seed <= SEEDS; seed++) {
     const t = generateTask('DEW1', createRng(seed), stufe)
     if (t.input.kind !== 'choice') throw new Error('choice erwartet')
     const wort = /"(.+?)"/.exec(t.prompt)![1]
-    const art = NOMEN.includes(wort) ? 'Nomen' : VERBEN.includes(wort) ? 'Verb' : ADJEKTIVE.includes(wort) ? 'Adjektiv' : null
+    let art: string | null
+    if (stufe === 3) {
+      const satz = WORTART_SAETZE.find((s) => t.prompt.includes(`"${s.woerter.join(' ')}."`))
+      assert.ok(satz, 'Satz stammt aus den Daten')
+      art = satz.woerter[satz.nomen] === wort ? 'Nomen' : satz.woerter[satz.verb] === wort ? 'Verb' : satz.woerter[satz.adjektiv] === wort ? 'Adjektiv' : null
+    } else {
+      art = NOMEN.includes(wort) ? 'Nomen' : VERBEN.includes(wort) ? 'Verb' : ADJEKTIVE.includes(wort) ? 'Adjektiv' : null
+    }
     assert.ok(art, `Unbekanntes Wort ${wort}`)
     assert.equal(t.input.options[t.input.answer], art)
     if (stufe === 1) assert.notEqual(art, 'Adjektiv')
