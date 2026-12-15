@@ -1,7 +1,7 @@
 // Kompetenzsterne je Lernfeld: Nachweise sammeln, Sterne der Reihe nach vergeben, Fortschritt zum nächsten Stern.
 // Reine Logik ohne React. Importiert aus game.ts nur Typen, damit es keine Kreisabhängigkeit gibt.
 import { CONFIG } from './config.ts'
-import { TASK_TYPES, TOPICS, TOPIC_OF, jeLernfeld } from './tasks.ts'
+import { TASK_TYPES, TOPICS, TOPIC_OF, LERNFELDER, jeLernfeld } from './tasks.ts'
 import type { Stufe, TaskType, Topic } from './tasks.ts'
 import type { RoundAnswer } from './game.ts'
 
@@ -22,6 +22,10 @@ export const STERN_ZIEL: readonly string[] = [
 
 export function leereNachweise(): Nachweise {
   return jeLernfeld(() => [])
+}
+
+export function sterneAktiv(topic: Topic): boolean {
+  return LERNFELDER.find((f) => f.id === topic)?.sterneAktiv ?? true
 }
 
 export function typenDesFeldes(topic: Topic): TaskType[] {
@@ -53,7 +57,7 @@ function typenNoetig(topic: Topic, stern: number): number {
 
 /** Ist der Nachweis für genau diesen Stern erbracht (ohne die Reihenfolge zu prüfen)? */
 export function sternErbracht(liste: Nachweis[], topic: Topic, stern: number): boolean {
-  if (stern < 1 || stern > MAX_STERNE) return false
+  if (stern < 1 || stern > MAX_STERNE || !sterneAktiv(topic)) return false
   const k = CONFIG.kompetenz[stern - 1]
   const s = standFuer(liste, k.stufe)
   return s.typen >= typenNoetig(topic, stern) && s.treffer >= k.treffer && s.runden >= k.runden
@@ -62,6 +66,7 @@ export function sternErbracht(liste: Nachweis[], topic: Topic, stern: number): b
 /** Neue Sternzahl: Sterne werden der Reihe nach vergeben und gehen nie verloren. */
 export function sterneNach(bisher: number, liste: Nachweis[], topic: Topic): number {
   let n = Math.max(0, Math.min(MAX_STERNE, bisher))
+  if (!sterneAktiv(topic)) return n
   while (n < MAX_STERNE && sternErbracht(liste, topic, n + 1)) n += 1
   return n
 }
@@ -78,7 +83,7 @@ export interface Fortschritt {
 
 /** Fortschritt zum nächsten Stern. Null, wenn alle fünf Sterne verdient sind. */
 export function fortschritt(bisher: number, liste: Nachweis[], topic: Topic): Fortschritt | null {
-  if (bisher >= MAX_STERNE) return null
+  if (bisher >= MAX_STERNE || !sterneAktiv(topic)) return null
   const stern = bisher + 1
   const k = CONFIG.kompetenz[stern - 1]
   const s = standFuer(liste, k.stufe)
