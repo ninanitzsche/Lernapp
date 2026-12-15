@@ -15,7 +15,7 @@ export interface FachKatalog {
    * `phase`: `aktuell` steht im Mittelpunkt (Hauptrunde, Abschnitt "Jetzt dran"). `wiederholung` ist im Unterricht abgeschlossen,
    * bleibt spielbar (Abschnitt "Schon geschafft", ein Teil jeder Mischrunde, Buchmodus). Sterne, Pokale und Münzen hängen nicht an der Phase.
    */
-  readonly lernfelder: readonly { readonly id: string; readonly name: string; readonly imMix: boolean; readonly phase: 'aktuell' | 'wiederholung' }[]
+  readonly lernfelder: readonly { readonly id: string; readonly name: string; readonly imMix: boolean; readonly phase: 'aktuell' | 'wiederholung'; readonly sterneAktiv?: boolean }[]
   /** `lernfeld` muss die ID eines Lernfelds dieses Fachs sein (prüft `faecher.test.ts`). */
   readonly typen: readonly { readonly id: string; readonly lernfeld: string; readonly name: string }[]
 }
