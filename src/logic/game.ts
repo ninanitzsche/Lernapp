@@ -283,6 +283,7 @@ export function finishRound(state: GameState, answers: RoundAnswer[], now: Date,
   const sterneErreicht: Record<Topic, number> = jeLernfeld((t) => state.sterneErreicht?.[t] ?? 0)
   let neueSterne = 0
   for (const t of TOPICS) {
+    // Neue Übungsfelder bleiben spielbar, bis ihre fachlichen Sternkriterien freigegeben sind.
     const jetzt = sterneNach(sterneErreicht[t], nachweise[t], t)
     if (jetzt > sterneErreicht[t]) { neueSterne += jetzt - sterneErreicht[t]; sterneErreicht[t] = jetzt }
   }
