@@ -9,7 +9,7 @@ import { FALSCH_AUS, KATEGORIE_NOMEN, NOMEN_SAETZE } from './nomenDaten.ts'
 import type { Kategorie } from './nomenDaten.ts'
 import { ARTIKEL_NOMEN, SAETZE_EIN_ARTIKEL, SAETZE_LANG, SAETZE_ZWEI_ARTIKEL, UNBESTIMMT } from './artikelDaten.ts'
 import { ADJEKTIVE, REGELN, WORTART_SAETZE } from './wortartenDaten.ts'
-import { NOMEN_SATZ_ANZAHL_JE_STUFE } from './nomen.ts'
+import { NOMEN_SATZ_ANZAHL_JE_STUFE, nomenSaetze } from './nomen.ts'
 
 const STUFEN: Stufe[] = [1, 2, 3]
 const SEEDS = 200
@@ -45,7 +45,7 @@ test('DEN1: Genau ein Nomen unter den Optionen, die Antwort ist es', () => {
     assert.equal(t.input.options[t.input.answer], nomen[0])
     assert.equal(new Set(t.input.options).size, t.input.options.length)
     assert.equal(t.input.options.length, stufe === 1 ? 3 : stufe === 2 ? 4 : 5)
-    for (const o of t.input.options) assert.ok(NOMEN.includes(o) || VERBEN.includes(o) || KLEINWOERTER.includes(o))
+    for (const o of t.input.options) assert.ok(NOMEN.includes(o) || VERBEN.includes(o) || ADJEKTIVE.includes(o) || KLEINWOERTER.includes(o))
   }
 })
 
@@ -55,9 +55,9 @@ test('DEN2: Die Antwort ist das Nomen des Satzes, Satzlänge folgt der Stufe', (
     assert.equal(t.input.kind, 'woerter')
     if (t.input.kind !== 'woerter') continue
     const n = t.input.woerter.length
-    assert.ok(stufe === 1 ? n <= 3 : stufe === 2 ? n >= 4 && n <= 5 : n >= 6)
+    assert.ok(stufe === 1 ? n <= 3 : stufe === 2 ? n >= 4 && n <= 5 : n >= 4, `Stufe ${stufe}: ${n} Wörter`)
     const text = t.input.woerter.join(' ')
-    const satz = NOMEN_SAETZE.find((s) => s.woerter.join(' ') === text)
+    const satz = nomenSaetze(stufe).find((s) => s.woerter.join(' ') === text)
     assert.ok(satz, 'Satz stammt aus den Daten')
     assert.equal(t.input.answer, satz.nomen)
   }
@@ -193,4 +193,19 @@ test('DEW3: Die Antwort ist das gefragte Wort des Satzes', () => {
     if (gefragt === 'Adjektiv') assert.ok(wort.endsWith('e') && wort === wort.toLowerCase())
     if (stufe === 1) assert.notEqual(gefragt, 'Adjektiv')
   }
+})
+
+test('DEN1 und DEN2: Ab Stufe 2 muss das Nomen von Adjektiven unterschieden werden', () => {
+  let adjektive = 0
+  let adjektivSatz = 0
+  for (let seed = 1; seed <= SEEDS; seed++) {
+    const t = generateTask('DEN1', createRng(seed), 2)
+    if (t.input.kind === 'choice') adjektive += t.input.options.filter((o) => ADJEKTIVE.includes(o)).length
+    const u = generateTask('DEN1', createRng(seed), 1)
+    if (u.input.kind === 'choice') assert.ok(!u.input.options.some((o) => ADJEKTIVE.includes(o)), 'Stufe 1 ohne Adjektive')
+    const s = generateTask('DEN2', createRng(seed), 3)
+    if (s.input.kind === 'woerter' && s.input.woerter.some((w) => ADJEKTIVE.some((a) => w.startsWith(a.slice(0, 4)) && w !== a) || ADJEKTIVE.includes(w))) adjektivSatz++
+  }
+  assert.ok(adjektive > 0, 'Adjektive kommen in DEN1 vor')
+  assert.ok(adjektivSatz > 0, 'Sätze mit Adjektiv kommen in DEN2 knifflig vor')
 })

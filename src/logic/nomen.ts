@@ -4,8 +4,9 @@ import { pick, shuffle } from './rng.ts'
 import type { Rng } from './rng.ts'
 import type { Stufe, Task } from './tasks.ts'
 import { KLEINWOERTER, NOMEN, VERBEN } from './verbenDaten.ts'
+import { ADJEKTIVE, WORTART_SAETZE } from './wortartenDaten.ts'
 import { FALSCH_AUS, KATEGORIE_FRAGE, KATEGORIE_NOMEN, NOMEN_SAETZE } from './nomenDaten.ts'
-import type { Kategorie } from './nomenDaten.ts'
+import type { Kategorie, NomenSatz } from './nomenDaten.ts'
 
 function make(type: Task['type'], rest: Omit<Task, 'type' | 'topic' | 'stufe'>): Task {
   return { type, topic: 'DEN', stufe: 2, ...rest }
@@ -27,12 +28,12 @@ const NOMEN_TIPPS = [
   'Zisch-Tipp: Setz "der", "die" oder "das" davor. Bei einem Nomen klingt das richtig, bei einem Verb klingt es komisch.',
 ]
 
-// DEN1: Nomen erkennen. Die Großschreibung hilft hier bewusst. Sie ist die Regel, die das Kind lernen soll (Nomen schreibt man groß).
-// Die Aufgabe prüft aber auch das Verstehen: Verben und kleine Wörter stehen daneben, und der Tipp nennt die Wortart.
+// DEN1: Nomen erkennen. Die Großschreibung hilft hier bewusst, sie ist die Regel, die das Kind lernen soll (Nomen schreibt man groß).
+// Ab Stufe 2 stehen auch Adjektive unter den Optionen, das Kind muss das Nomen also selbst von Verben und Adjektiven unterscheiden.
 export function genDEN1(rng: Rng, stufe: Stufe = 2): Task {
   const nomen = pick(rng, NOMEN)
-  const klein = stufe === 1 ? 0 : stufe === 2 ? 1 : 2
-  const optionen = shuffle(rng, [nomen, ...ziehe(rng, VERBEN, 2), ...ziehe(rng, KLEINWOERTER, klein)])
+  const [verben, adjektive, klein] = stufe === 1 ? [2, 0, 0] : stufe === 2 ? [1, 1, 1] : [1, 2, 1]
+  const optionen = shuffle(rng, [nomen, ...ziehe(rng, VERBEN, verben), ...ziehe(rng, ADJEKTIVE, adjektive), ...ziehe(rng, KLEINWOERTER, klein)])
   return make('DEN1', {
     prompt: 'Welches Wort ist ein Nomen?',
     input: { kind: 'choice', options: optionen, answer: optionen.indexOf(nomen) },
@@ -42,8 +43,15 @@ export function genDEN1(rng: Rng, stufe: Stufe = 2): Task {
 }
 
 // DEN2: Nomen im Satz antippen. Jeder Satz hat genau ein Nomen. Der Satzanfang ist ein Artikel und kein Nomen.
+// Stufe 3 nimmt zusätzlich Sätze mit einem Adjektiv vor dem Nomen ("Der hungrige Frosch quakt"), damit das Kind es von Adjektiv und Verb trennen muss.
+const SAETZE_MIT_ADJEKTIV = WORTART_SAETZE.map((s) => ({ woerter: s.woerter, nomen: s.nomen }))
+export function nomenSaetze(stufe: Stufe): readonly NomenSatz[] {
+  const passend = NOMEN_SAETZE.filter((s) => passtZurStufe(s.woerter.length, stufe))
+  return stufe === 3 ? [...passend, ...SAETZE_MIT_ADJEKTIV] : passend
+}
+
 export function genDEN2(rng: Rng, stufe: Stufe = 2): Task {
-  const satz = pick(rng, NOMEN_SAETZE.filter((s) => passtZurStufe(s.woerter.length, stufe)))
+  const satz = pick(rng, nomenSaetze(stufe))
   const nomen = satz.woerter[satz.nomen]
   return make('DEN2', {
     prompt: 'Tippe das Nomen im Satz an.',
