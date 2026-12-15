@@ -19,8 +19,8 @@ export type FachId = Katalog['id']
  * `phase`: `aktuell` oder `wiederholung` (im Unterricht abgeschlossen, bleibt spielbar).
  */
 export type Phase = 'aktuell' | 'wiederholung'
-export const LERNFELDER: readonly { readonly id: Topic; readonly name: string; readonly imMix: boolean; readonly fach: FachId; readonly phase: Phase }[] =
-  KATALOGE.flatMap((k) => k.lernfelder.map((f) => ({ id: f.id as Topic, name: f.name as string, imMix: f.imMix as boolean, fach: k.id as FachId, phase: f.phase as Phase })))
+export const LERNFELDER: readonly { readonly id: Topic; readonly name: string; readonly imMix: boolean; readonly fach: FachId; readonly phase: Phase; readonly sterneAktiv: boolean }[] =
+  KATALOGE.flatMap((k) => k.lernfelder.map((f) => ({ id: f.id as Topic, name: f.name as string, imMix: f.imMix as boolean, fach: k.id as FachId, phase: f.phase as Phase, sterneAktiv: f.sterneAktiv !== false })))
 
 /** Die Fächer des Spiels (Mathe und Deutsch). */
 export const FAECHER: readonly { readonly id: FachId; readonly name: string }[] =
