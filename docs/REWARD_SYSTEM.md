@@ -127,6 +127,9 @@ Nina hat diese fünf Stufen am 09.12.2026 ausdrücklich freigegeben. Sie gelten 
 - Knifflige Aufgaben sind freiwilliger Bonus und für keinen Stern erforderlich.
 - Die Zahlenwerte in `src/logic/config.ts` wurden am 09.12.2026 per Quelltextabgleich geprüft und stimmen mit dieser Tabelle überein. `CONFIG.kompetenz` ist derzeit global und wird von allen Lernfeldern verwendet. Diese Freigabe dokumentiert die fachlichen Kriterien für DEV; sie ist keine neue Freigabe abweichender Kriterien für andere oder künftige Lernfelder. Eine spätere Differenzierung je Lernfeld benötigt eine eigene Produktentscheidung und eine passende technische Konfiguration. Automatisierte Tests und Laufzeitverhalten sind im Rahmen der Roadmap weiterhin zu prüfen.
 
+
+**Zusätzliche Deutsch-Übungsfelder (Stand 15.12.2026):** `DEN – Nomen` und `DEA – Artikel` sind als spielbare Übungsfelder ergänzt. Sie verwenden vorerst keine Kompetenzsterne, Pokale oder Sternmünzen. Die Kriterien aus DEV werden ausdrücklich nicht übertragen. Beide Felder bleiben aus gemischten Runden ausgeschlossen. Erst nach fachlicher Freigabe eigener Sternkriterien werden Sterne für diese Felder aktiviert.
+
 ## 5. Münzen – Terrarium-Währung
 
 - Münzen sind ausschließlich eine Spielwährung für Shop und Terrarium.
