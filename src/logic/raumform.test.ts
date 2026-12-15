@@ -17,7 +17,7 @@ const tag = (n: number) => new Date(2026, 10, 1 + n, 10, 0, 0)
 const skill0 = initialState('S').skill
 
 test('Raum und Form ist registriert und aktuell, also in der Hauptrunde (Entscheidung Nina, 09.12.2026)', () => {
-  assert.deepEqual(TOPICS, ['A', 'B', 'C', 'D', 'E', 'DEV'])
+  assert.deepEqual(TOPICS, ['A', 'B', 'C', 'D', 'E', 'DEV', 'DEN', 'DEA'])
   assert.deepEqual(MIX_TOPICS, ['A', 'B', 'C', 'D', 'E'])
   assert.deepEqual(AKTUELLE_MIX_TOPICS, ['D', 'E'])
   assert.deepEqual(WIEDERHOLUNG_TOPICS, ['A', 'B', 'C'])
