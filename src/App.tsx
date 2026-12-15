@@ -18,7 +18,7 @@ import { Haeutung } from './ui/Haeutung.tsx'
 import { Album, Wissensalbum } from './ui/Album.tsx'
 import { Reliktbereich } from './ui/Relikt.tsx'
 import { reliktBereichSichtbar } from './logic/relikte.ts'
-import { MAX_STERNE, fehltText, fortschritt } from './logic/kompetenz.ts'
+import { MAX_STERNE, fehltText, fortschritt, sterneAktiv } from './logic/kompetenz.ts'
 import { Schuppen } from './ui/Schuppen.tsx'
 import { hoechsteStufe } from './logic/stufen.ts'
 import { TASK_TYPES, TOPIC_OF } from './logic/tasks.ts'
@@ -211,6 +211,7 @@ function AlbumAnsicht({ state, onClose }: { state: GameState; onClose: () => voi
 
 /** Nächste Kompetenz und echter Fortschritt aus den gespeicherten Nachweisen, ohne erfundene Prozentwerte. */
 function NaechstesZiel({ state, topic }: { state: GameState; topic: Topic }) {
+  if (!sterneAktiv(topic)) return <span className="thema-ziel">Übungsbereich – Sterne folgen nach fachlicher Festlegung.</span>
   const f = fortschritt(state.sterneErreicht[topic], state.nachweise[topic], topic)
   if (!f) return <span className="thema-ziel">Gemeistert! Der Pokal steht im Terrarium.</span>
   const fehlt = fehltText(f)
@@ -248,9 +249,9 @@ function Themen({ state, pausiert, onStart, onClose }: { state: GameState; pausi
                 <span className="thema-name">{TOPIC_NAMES[t]}<Schuppen stufe={themenStufe(state, t)} klein /></span>
                 <NaechstesZiel state={state} topic={t} />
               </span>
-              <span className="sterne" aria-label={`${state.sterneErreicht[t]} von ${MAX_STERNE} Sternen`}>
+              {sterneAktiv(t) && <span className="sterne" aria-label={`${state.sterneErreicht[t]} von ${MAX_STERNE} Sternen`}>
                 {Array.from({ length: MAX_STERNE }, (_, i) => i + 1).map((n) => <span key={n} className={n <= state.sterneErreicht[t] ? 'stern an' : 'stern'} />)}
-              </span>
+              </span>}
             </button>
           </motion.div>
         )
@@ -281,8 +282,8 @@ function Themen({ state, pausiert, onStart, onClose }: { state: GameState; pausi
       <div className="szenen-karte"><Info titel="Was bedeuten Schuppen, Knobelrunde und Sterne?">
         Schuppen zeigen, wie knifflig eine Aufgabe ist: eine ist leicht, zwei sind mittel, drei sind knifflig. Knifflige Aufgaben geben viel mehr Futter.
         Schaffst du in der Knobelrunde 7 von 10 gleich richtig, gibt es zwei Extra-Münzen.
-        Jedes Thema hat fünf Sterne. Du verdienst sie nacheinander, wenn du Aufgaben in mehreren Runden gleich beim ersten Mal richtig löst.
-        Jeder Stern bringt eine Münze. Hast du alle fünf, bekommst du einen Pokal für dein Terrarium.
+        Bei Themen mit freigeschalteten Sternen verdienst du sie nacheinander, wenn du Aufgaben in mehreren Runden gleich beim ersten Mal richtig löst.
+        Jeder verdiente Stern bringt eine Münze. Hast du alle fünf, bekommst du einen Pokal für dein Terrarium. Neue Übungsbereiche können schon gespielt werden, bevor ihre Sternziele festgelegt sind.
       </Info></div>
     </main>
     </>
