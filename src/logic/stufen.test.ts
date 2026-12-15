@@ -122,7 +122,7 @@ test('Leichte Aufgaben: gültig, lösbar, kleine Zahlen, Stufe gesetzt', () => {
 })
 
 test('Fach-Tempo: Deutsch schaltet nach einer Runde frei und hat nur zwei leichte Aufgaben, Mathe bleibt unverändert', () => {
-  assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i, 'deutsch')), [1, 1, 2, 2, 2, 2, 2, 2, 2, 2])
+  assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i, 'deutsch')), [1, 1, 2, 2, 2, 2, 3, 3, 3, 3])
   assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i, 'mathe')), [...CONFIG.rampeNormal])
   assert.deepEqual(Array.from({ length: 10 }, (_, i) => rampeFuer(false, i)), [...CONFIG.rampeNormal])
   assert.equal(hoechsteStufe(1, 1, 'deutsch'), 2)
@@ -136,4 +136,15 @@ test('Fach-Tempo: Deutsch schaltet nach einer Runde frei und hat nur zwei leicht
 
 test('Fach-Tempo: Die Knobelrunde ist in jedem Fach gleich', () => {
   for (let pos = 0; pos < 10; pos++) assert.equal(rampeFuer(true, pos, 'deutsch'), rampeFuer(true, pos))
+})
+
+test('Fach-Tempo: Deutsch stellt knifflige Aufgaben schon in normalen Runden, aber erst nach Erfolgen im Typ', () => {
+  assert.equal(hoechsteStufe(2, 2, 'deutsch'), 3)
+  assert.equal(hoechsteStufe(1, 5, 'deutsch'), 2, 'Lernstand 1 reicht nicht für knifflig')
+  assert.equal(hoechsteStufe(2, 1, 'deutsch'), 2, 'zu wenige Runden')
+  assert.equal(hoechsteStufe(3, 50, 'mathe'), 2, 'Mathe bekommt in normalen Runden nie knifflig')
+  assert.equal(stufeFuerAufgabe(false, 9, 2, 2, 'deutsch'), 3)
+  assert.equal(stufeFuerAufgabe(false, 5, 2, 2, 'deutsch'), 2)
+  assert.equal(stufeFuerAufgabe(false, 9, 1, 5, 'deutsch'), 2)
+  assert.equal(stufeFuerAufgabe(false, 9, 3, 50, 'mathe'), 2)
 })

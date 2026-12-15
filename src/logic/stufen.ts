@@ -1,17 +1,20 @@
 // Schwierigkeitsstufen: Rampe in der Runde, Freischaltung je Aufgabentyp, Lernstand nach Stufe.
 import { CONFIG } from './config.ts'
+import type { FachTempo } from './config.ts'
 import type { Stufe } from './tasks.ts'
 
 export type Ausgang = 'first' | 'second' | 'failed'
 
 /** Tempo eines Fachs: Eintrag in `CONFIG.fachTempo`, sonst die allgemeinen Werte. */
-function tempo(fach?: string): { leichtRunden: number; rampeNormal: readonly number[] } {
+function tempo(fach?: string): FachTempo {
   return (fach !== undefined ? CONFIG.fachTempo[fach] : undefined) ?? { leichtRunden: CONFIG.leichtRunden, rampeNormal: CONFIG.rampeNormal }
 }
 
-/** Höchste Stufe, die für einen Typ in normalen Runden gestellt wird: 1, oder 2 nach den leichten Startrunden und einem ersten Erfolg. */
-export function hoechsteStufe(lernstand: number, abgeschlosseneRunden: number, fach?: string): 1 | 2 {
-  return abgeschlosseneRunden >= tempo(fach).leichtRunden && lernstand >= 1 ? 2 : 1
+/** Höchste Stufe, die für einen Typ in normalen Runden gestellt wird: 1, oder 2 nach den leichten Startrunden und einem ersten Erfolg. Ein Fach mit `kniffligAb` erreicht auch 3. */
+export function hoechsteStufe(lernstand: number, abgeschlosseneRunden: number, fach?: string): Stufe {
+  const t = tempo(fach)
+  if (t.kniffligAb && abgeschlosseneRunden >= t.kniffligAb.runden && lernstand >= t.kniffligAb.lernstand) return 3
+  return abgeschlosseneRunden >= t.leichtRunden && lernstand >= 1 ? 2 : 1
 }
 
 /** Stufe laut Rampenplan für die Aufgabe an Position `position` (0 beginnt). Hinter dem Plan gilt der letzte Wert. */

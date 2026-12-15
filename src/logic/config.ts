@@ -1,3 +1,6 @@
+/** `kniffligAb`: Ab so vielen abgeschlossenen Runden und diesem Lernstand des Typs gibt es auch in normalen Runden knifflige Aufgaben (Stufe 3). */
+export interface FachTempo { readonly leichtRunden: number; readonly rampeNormal: readonly number[]; readonly kniffligAb?: { readonly runden: number; readonly lernstand: number } }
+
 // Alle Spielwerte an einer Stelle (Spec Abschnitt 4). Startwerte, nach dem Praxistest anpassen.
 export const CONFIG = {
   roundLength: 10,
@@ -21,8 +24,8 @@ export const CONFIG = {
    * Mathe hat bewusst keinen Eintrag, sein Verhalten bleibt unverändert.
    */
   fachTempo: {
-    deutsch: { leichtRunden: 1, rampeNormal: [1, 1, 2, 2, 2, 2, 2, 2, 2, 2] },
-  } as Readonly<Record<string, { readonly leichtRunden: number; readonly rampeNormal: readonly number[] }>>,
+    deutsch: { leichtRunden: 1, rampeNormal: [1, 1, 2, 2, 2, 2, 3, 3, 3, 3], kniffligAb: { runden: 2, lernstand: 2 } },
+  } as Readonly<Record<string, FachTempo>>,
   rampeKnobel: [2, 2, 3, 3, 3, 3, 3, 3, 3, 3],
   /** Futter je Stufe (Index 0 ist Stufe 1). */
   futterErsterVersuch: [2, 2, 5],
